@@ -1,2 +1,24 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Markdown files
+*.md text eol=lf
+*.mdx text eol=lf
+
+# Config files
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+
+# Scripts
+*.sh text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=lf
+
+# Documentation
+LICENSE text eol=lf
+*.txt text eol=lf
+
+# Diff behavior
+*.md diff=markdown

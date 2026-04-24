@@ -1,0 +1,43 @@
+# Git Cheatsheet (Beginner → Advanced)
+
+## Beginner
+
+| Comando | Descrição |
+|---------|-----------|
+| `git init` | Iniciar novo repositório |
+| `git clone <url>` | Copiar repositório remoto |
+| `git status` | Verificar alterações |
+| `git add <ficheiro>` | Adicionar ficheiro ao stage |
+| `git add .` | Adicionar todos os ficheiros |
+| `git commit -m "mensagem"` | Guardar alterações |
+| `git log` | Ver histórico de commits |
+| `git diff` | Ver alterações não staged |
+
+## Intermediate
+
+| Comando | Descrição |
+|---------|-----------|
+| `git branch` | Listar branches |
+| `git branch <nome>` | Criar nova branch |
+| `git checkout <nome>` | Mudar de branch |
+| `git switch <nome>` | Alternativa moderna ao checkout |
+| `git merge <branch>` | Fundir branch na atual |
+| `git stash` | Guardar alterações não commitadas |
+| `git stash pop` | Restaurar alterações guardadas |
+| `git reset --soft <commit>` | Desfazer mas manter alterações staged |
+| `git reset --hard <commit>` | Resetar e apagar alterações |
+| `git pull` | Buscar e fundir alterações remotas |
+| `git push` | Enviar commits para remoto |
+
+## Advanced
+
+| Comando | Descrição |
+|---------|-----------|
+| `git rebase <branch>` | Reaplicar commits noutra branch |
+| `git cherry-pick <commit>` | Aplicar commit específico |
+| `git revert <commit>` | Desfazer commit com novo commit |
+| `git reflog` | Histórico de todas as ações |
+| `git bisect` | Encontrar commit que introduziu bug |
+| `git blame <ficheiro>` | Ver quem editou cada linha |
+| `git tag <nome>` | Marcar commit |
+| `git push origin --tags` | Enviar tags para remoto |
