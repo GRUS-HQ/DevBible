@@ -41,3 +41,15 @@
 | `git blame <ficheiro>` | Ver quem editou cada linha |
 | `git tag <nome>` | Marcar commit |
 | `git push origin --tags` | Enviar tags para remoto |
+
+## Mirror
+
+| Comando | Descrição |
+|---------|-----------|
+| `git clone --mirror <url>` | Clonar repositório completo (inclui todos os refs) |
+| `git remote update` | Atualizar mirror com alterações remotas |
+| `git push --mirror <url>` | Push de todos os refs (branches, tags) para novo remoto |
+| `git remote add mirror <url>` | Adicionar segundo remoto como mirror |
+| `git fetch --all` | Buscar de todos os remotos |
+| `git push --all <remote>` | Push de todas as branches |
+| `git push --tags <remote>` | Push de todas as tags |
