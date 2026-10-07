@@ -10,6 +10,8 @@ DevBible/
 ├── resources/
 │   ├── ARQUITETURA.md     # Conceitos de arquitetura de software
 │   ├── GIT.md             # Comandos Git (beginner → advanced)
+│   ├── SYSTEM_DESIGN.md   # 20 tópicos essenciais de System Design
+│   ├── PROJECTS.md        # 15 projetos práticos para Backend Engineering
 │   └── images/
 └── README.md
 ```
@@ -21,6 +23,8 @@ DevBible/
 | [SCROLL.md](./SCROLL.md) | Princípios e boas práticas gerais |
 | [resources/ARQUITETURA.md](./resources/ARQUITETURA.md) | Conceitos de arquitetura |
 | [resources/GIT.md](./resources/GIT.md) | Comandos Git |
+| [resources/SYSTEM_DESIGN.md](./resources/SYSTEM_DESIGN.md) | 20 tópicos essenciais de System Design |
+| [resources/PROJECTS.md](./resources/PROJECTS.md) | 15 projetos práticos para Backend Engineering |
 
 ## Em breve
 
