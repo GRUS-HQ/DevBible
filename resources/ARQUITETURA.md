@@ -18,8 +18,8 @@ Esta arquitetura é uma escolha frequente em softwares de grande escala, pois pe
 
 Nesta organização, o código dispõe-se em camadas empilhadas. Na sua versão mais estrita, cada camada só comunica com a camada imediatamente abaixo. No entanto, na prática, muitos projetos adotam uma versão relaxada, onde a camada de apresentação pode chamar a camada de dados diretamente para operações de leitura, sem passar pela lógica de negócio. As camadas mais comuns são:
 
-- **Camada de Apresentação (Presentation Layer)**: é onde se encontra a interface com o utilizador — páginas web, ecrãs de uma aplicação desktop ou mobile. A sua única responsabilidade consiste em mostrar dados e receber o input do utilizador. Não contém regras de negócio.
-- **Camada de Lógica de Negócio (Business Logic Layer)**: também designada como camada de domínio. Aqui residem todas as regras do negócio — por exemplo, *"um utilizador só pode fazer um empréstimo se não tiver livros em atraso"*. É o coração da aplicação.
+- **Camada de Apresentação (Presentation Layer)**: é onde se encontra a interface com o utilizador, páginas web, ecrãs de uma aplicação desktop ou mobile. A sua única responsabilidade consiste em mostrar dados e receber o input do utilizador. Não contém regras de negócio.
+- **Camada de Lógica de Negócio (Business Logic Layer)**: também designada como camada de domínio. Aqui residem todas as regras do negócio, por exemplo, *"um utilizador só pode fazer um empréstimo se não tiver livros em atraso"*. É o coração da aplicação.
 - **Camada de Acesso a Dados (Data Access Layer)**: responsável pela comunicação com a base de dados ou com APIs externas. Contém as `queries`, os comandos SQL ou as chamadas a serviços externos. A lógica de negócio não precisa de conhecer os detalhes sobre o armazenamento dos dados.
 - **Camada de Infraestrutura (Cross-cutting)**: atravessa todas as anteriores e fornece funcionalidades transversais, como `logging`, autenticação, autorização e gestão de configurações.
 

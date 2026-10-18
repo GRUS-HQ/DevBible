@@ -10,4 +10,4 @@ Every file should start with a header that summarizes: what it contains, what it
 
 ## Decoupling Through Layering
 
-When building a system, split it into as many independent layers as possible. Each layer should have no direct dependency on the others. This way, any layer can be removed or disconnected without breaking the rest — useful for debugging, scaling, or replacing parts independently.
+When building a system, split it into as many independent layers as possible. Each layer should have no direct dependency on the others. This way, any layer can be removed or disconnected without breaking the rest, useful for debugging, scaling, or replacing parts independently.
