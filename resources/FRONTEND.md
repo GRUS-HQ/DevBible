@@ -1,0 +1,33 @@
+# Frontend Architecture
+
+## Folder Structure (React)
+
+```
+src/
+├── api/            # API calls e configuração
+├── assets/         # Imagens, fontes, multimédia estática
+├── components/     # Componentes UI reutilizáveis
+│   ├── layout/
+│   └── ui/
+├── context/        # Estado global (React Context API)
+├── data/           # Dados estáticos ou mock
+├── hooks/          # Custom hooks (lógica reutilizável)
+├── pages/          # Páginas e componentes de rota
+├── redux/          # Estado global avançado (Redux Toolkit)
+├── services/       # Lógica de negócio e funções relacionadas
+└── utils/          # Funções utilitárias e auxiliares
+```
+
+## Plano de Aprendizagem
+
+| Fase | Tópicos |
+|------|---------|
+| 1. Fundamentos | HTML, CSS, JavaScript, DOM, ES6+ |
+| 2. React | Components, Props, State, useEffect, Forms, Routing |
+| 3. Arquitetura | Estrutura de pastas, separação de responsabilidades |
+| 4. Industry Ready | Custom Hooks, Context API, Redux Toolkit, Auth, Protected Routes, API Layer, Error Handling |
+| 5. Avançado | TypeScript, React Query, Next.js, Testing, Performance, CI/CD |
+
+## Regra de Ouro
+
+> Estrutura desorganizada não dói no Dia 1. Destrói a produtividade no Dia 100.
