@@ -14,6 +14,7 @@ DevBible/
 │   ├── GIT.md                   # Comandos Git (básico → avançado)
 │   ├── LEARNING.md              # Recursos de aprendizagem
 │   ├── PROJECTS.md              # 15 projetos práticos
+│   ├── REST_API.md              # 12 regras para desenhar uma REST API
 │   ├── SECURITY.md              # Checklist de segurança
 │   ├── SYSTEM_DESIGN.md         # 20 tópicos essenciais de System Design
 │   └── images/
@@ -31,6 +32,7 @@ DevBible/
 | [resources/GIT.md](./resources/GIT.md) | Comandos Git |
 | [resources/LEARNING.md](./resources/LEARNING.md) | Onde aprender |
 | [resources/PROJECTS.md](./resources/PROJECTS.md) | Projetos práticos |
+| [resources/REST_API.md](./resources/REST_API.md) | Regras para desenhar uma REST API |
 | [resources/SECURITY.md](./resources/SECURITY.md) | Checklist de segurança |
 | [resources/SYSTEM_DESIGN.md](./resources/SYSTEM_DESIGN.md) | System Design |
 
