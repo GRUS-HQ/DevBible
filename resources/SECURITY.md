@@ -1,11 +1,11 @@
-# Security Checklist para Developers
+# Checklist de Segurança para Developers
 
 ## Autenticação & Autorização
 
 | Prática | Descrição |
 |---------|-----------|
 | Hash de palavras-passe | Usar bcrypt, Argon2 ou scrypt, nunca MD5/SHA1 |
-| MFA | Exigir multi-factor authentication em contas sensíveis |
+| MFA | Exigir autenticação multi-factor em contas sensíveis |
 | JWT | Definir expiração curta, usar refresh tokens, assinar com chave forte |
 | RBAC | Princípio do menor privilégio, negar por defeito |
 | Sessões | Cookies com `HttpOnly`, `Secure`, `SameSite=Strict` |

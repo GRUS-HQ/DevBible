@@ -31,7 +31,7 @@ Conceitos essenciais de arquitetura de sistemas distribuídos e escalabilidade q
 
 ## 1. Scalability
 
-Capacidade de um sistema de lidar com um aumento de carga (tráfego, dados, utilizadores) mantendo o desempenho.
+Capacidade de um sistema de lidar com um aumento de carga (tráfego, dados, utilizadores) sem perda de desempenho.
 
 [Referência](https://lnkd.in/g-rawbgj)
 
@@ -127,7 +127,7 @@ Técnica de particionamento horizontal de dados em múltiplas bases de dados par
 
 ## 13. Rate Limiting
 
-Mecanismo para controlar a taxa de pedidos que um cliente pode fazer, protegendo o sistema de abuso e sobrecarga.
+Mecanismo para controlar a taxa de pedidos que um cliente pode fazer, de forma a proteger o sistema de abuso e sobrecarga.
 
 [Referência](https://lnkd.in/gpFX4W2W)
 
@@ -135,7 +135,7 @@ Mecanismo para controlar a taxa de pedidos que um cliente pode fazer, protegendo
 
 ## 14. API Gateways
 
-Ponto de entrada único para múltiplos microserviços, centralizando routing, autenticação, rate limiting e logging.
+Ponto de entrada único para múltiplos microserviços, que centraliza routing, autenticação, rate limiting e logging.
 
 [Referência](https://lnkd.in/g4b_yfUx)
 
@@ -167,7 +167,7 @@ Protocolo de comunicação bidirecional em tempo real entre cliente e servidor, 
 
 ## 18. Circuit Breaker Pattern
 
-Padrão para prevenir falhas em cascata em sistemas distribuídos, parando chamadas a serviços que estão a falhar.
+Padrão para prevenir falhas em cascata em sistemas distribuídos: deixa de chamar serviços que estão a falhar.
 
 [Referência](https://lnkd.in/g6wBRm_w)
 

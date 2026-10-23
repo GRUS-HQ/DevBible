@@ -1,3 +1,3 @@
-# Info sobre o To Be Organized
+# Informação sobre a pasta To Be Organized
 
-- Nesta pasta tem apenas conteudo lido por alto que pode ou nao fazer sentido adicionar ao conteudo principal do DevBible, antes de adicionar em definitivo rever se vale a pena.
+- Esta pasta contém apenas conteúdo lido por alto que pode, ou não, fazer sentido adicionar ao conteúdo principal do DevBible. Antes de o adicionar em definitivo, revê se vale a pena.

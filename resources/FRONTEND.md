@@ -1,10 +1,10 @@
-# Frontend Architecture
+# Arquitetura Frontend
 
-## Folder Structure (React)
+## Estrutura de Pastas (React)
 
 ```
 src/
-├── api/            # API calls e configuração
+├── api/            # Chamadas à API e configuração
 ├── assets/         # Imagens, fontes, multimédia estática
 ├── components/     # Componentes UI reutilizáveis
 │   ├── layout/
@@ -25,7 +25,7 @@ src/
 | 1. Fundamentos | HTML, CSS, JavaScript, DOM, ES6+ |
 | 2. React | Components, Props, State, useEffect, Forms, Routing |
 | 3. Arquitetura | Estrutura de pastas, separação de responsabilidades |
-| 4. Industry Ready | Custom Hooks, Context API, Redux Toolkit, Auth, Protected Routes, API Layer, Error Handling |
+| 4. Nível Profissional | Custom Hooks, Context API, Redux Toolkit, Auth, Protected Routes, API Layer, Error Handling |
 | 5. Avançado | TypeScript, React Query, Next.js, Testing, Performance, CI/CD |
 
 ## Regra de Ouro

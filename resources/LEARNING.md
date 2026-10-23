@@ -1,6 +1,6 @@
-# Learning Resources
+# Recursos de Aprendizagem
 
-## Entry-level
+## Nível de Entrada
 
 | Recurso | Descrição |
 |---------|-----------|
@@ -8,7 +8,7 @@
 | [Developer Roadmaps](https://roadmap.sh/) | Roadmaps por área de desenvolvimento |
 | [Coding Interview University](https://github.com/jwasham/coding-interview-university) | Estruturas de Dados, Algoritmos, CS |
 
-## Practical Developer
+## Developer Prático
 
 | Recurso | Descrição |
 |---------|-----------|
@@ -16,7 +16,7 @@
 | [Build Your Own X](https://github.com/codecrafters-io/build-your-own-x) | Implementar tecnologias core (DB, OS, etc.) |
 | [System Design Academy](https://github.com/donnemartin/system-design-primer) | System design e arquitetura |
 
-## Senior Engineer
+## Engenheiro Sénior
 
 | Recurso | Descrição |
 |---------|-----------|
@@ -24,7 +24,7 @@
 | [Path to Senior Engineer](https://github.com/jordan-cutler/path-to-senior-engineer-handbook) | Conhecimento prático para senior |
 | [Engineering Leadership](https://github.com/ryanburgess/engineer-leadership) | Liderança e gestão técnica |
 
-## Free Books
+## Livros Gratuitos
 
 | Recurso | Descrição |
 |---------|-----------|

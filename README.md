@@ -6,12 +6,16 @@ Coleção de comandos, snippets e referências rápidas para developers.
 
 ```
 DevBible/
-├── SCROLL.md              # Princípios e notas gerais
+├── SCROLL.md                    # Princípios e notas gerais
 ├── resources/
-│   ├── ARQUITETURA.md     # Conceitos de arquitetura de software
-│   ├── GIT.md             # Comandos Git (beginner → advanced)
-│   ├── SYSTEM_DESIGN.md   # 20 tópicos essenciais de System Design
-│   ├── PROJECTS.md        # 15 projetos práticos para Backend Engineering
+│   ├── ARCHITECTURE.md          # Conceitos de arquitetura de software
+│   ├── DISTRIBUTED_PATTERNS.md  # 12 padrões de sistemas distribuídos
+│   ├── FRONTEND.md              # Estrutura e plano de aprendizagem frontend
+│   ├── GIT.md                   # Comandos Git (básico → avançado)
+│   ├── LEARNING.md              # Recursos de aprendizagem
+│   ├── PROJECTS.md              # 15 projetos práticos
+│   ├── SECURITY.md              # Checklist de segurança
+│   ├── SYSTEM_DESIGN.md         # 20 tópicos essenciais de System Design
 │   └── images/
 └── README.md
 ```
@@ -21,10 +25,14 @@ DevBible/
 | Ficheiro | Descrição |
 |----------|-----------|
 | [SCROLL.md](./SCROLL.md) | Princípios e boas práticas gerais |
-| [resources/ARQUITETURA.md](./resources/ARQUITETURA.md) | Conceitos de arquitetura |
+| [resources/ARCHITECTURE.md](./resources/ARCHITECTURE.md) | Conceitos de arquitetura |
+| [resources/DISTRIBUTED_PATTERNS.md](./resources/DISTRIBUTED_PATTERNS.md) | Padrões de sistemas distribuídos |
+| [resources/FRONTEND.md](./resources/FRONTEND.md) | Frontend e React |
 | [resources/GIT.md](./resources/GIT.md) | Comandos Git |
-| [resources/SYSTEM_DESIGN.md](./resources/SYSTEM_DESIGN.md) | 20 tópicos essenciais de System Design |
-| [resources/PROJECTS.md](./resources/PROJECTS.md) | 15 projetos práticos para Backend Engineering |
+| [resources/LEARNING.md](./resources/LEARNING.md) | Onde aprender |
+| [resources/PROJECTS.md](./resources/PROJECTS.md) | Projetos práticos |
+| [resources/SECURITY.md](./resources/SECURITY.md) | Checklist de segurança |
+| [resources/SYSTEM_DESIGN.md](./resources/SYSTEM_DESIGN.md) | System Design |
 
 ## Em breve
 

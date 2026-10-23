@@ -1,6 +1,6 @@
-# Git Cheatsheet (Beginner → Advanced)
+# Git Cheatsheet (Básico → Avançado)
 
-## Beginner
+## Básico
 
 | Comando | Descrição |
 |---------|-----------|
@@ -13,7 +13,7 @@
 | `git log` | Ver histórico de commits |
 | `git diff` | Ver alterações não staged |
 
-## Intermediate
+## Intermédio
 
 | Comando | Descrição |
 |---------|-----------|
@@ -29,7 +29,7 @@
 | `git pull` | Buscar e fundir alterações remotas |
 | `git push` | Enviar commits para remoto |
 
-## Advanced
+## Avançado
 
 | Comando | Descrição |
 |---------|-----------|

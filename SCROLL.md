@@ -1,13 +1,13 @@
 # Scroll
 
-## Project Documentation
+## Documentação do Projeto
 
-Each folder (or the root) should contain a .md file that describes every file and code snippet within it. This acts as a guide for other developers to quickly understand the project structure and purpose.
+Cada pasta (ou a raiz) deve conter um ficheiro `.md` que descreva cada ficheiro e bloco de código que contém. Serve de guia para outros developers perceberem rapidamente a estrutura e o propósito do projeto.
 
-## File Headers
+## Cabeçalhos dos Ficheiros
 
-Every file should start with a header that summarizes: what it contains, what it's for, and what it connects to. This makes it easier to understand the role of each file without reading through the entire code.
+Cada ficheiro deve começar com um cabeçalho que resuma: o que contém, para que serve e a que se liga. Assim é mais fácil perceber o papel de cada ficheiro sem ler o código todo.
 
-## Decoupling Through Layering
+## Desacoplamento por Camadas
 
-When building a system, split it into as many independent layers as possible. Each layer should have no direct dependency on the others. This way, any layer can be removed or disconnected without breaking the rest, useful for debugging, scaling, or replacing parts independently.
+Ao construir um sistema, divide-o no máximo de camadas independentes possível. Cada camada não deve ter dependência direta das outras. Assim, qualquer camada pode ser removida ou desligada sem quebrar o resto — útil para debug, scaling ou substituição de partes de forma independente.
