@@ -26,6 +26,31 @@ Práticas para desenvolvimento, deploy e revisão de código. Complementa [ARCHI
 | 404 | Devolver status HTTP 404 real, não 200 com conteúdo de erro, e aplicar `noindex` |
 | Clock skew | Comparações de tempo tolerantes a pequenos desvios de fuso horário |
 
+## Mobile & Android
+
+| Prática | Descrição |
+|---------|-----------|
+| Release | Sem `DEBUG`, com minify/shrink e assinatura de release |
+| Backup | `allowBackup=false` ou regras que excluam dados sensíveis |
+| Logs | Desativar BODY/headers em release; nunca registar tokens |
+| Segredos no APK | Tratar chaves do cliente como públicas; não autorizar operações sensíveis |
+| Auth | Enviar o token do utilizador e validar no servidor; evitar bearer estático |
+| Rede | Bloquear cleartext e definir URLs de produção |
+
+Ver [ANDROID.md](./ANDROID.md) para o guia completo.
+
+## Firebase & Firestore
+
+| Prática | Descrição |
+|---------|-----------|
+| ID tokens | Validar no servidor com `verifyIdToken` |
+| Rules | Negar por defeito, verificar ownership/roles e testar no emulador |
+| Consultas | Paginar e manter queries compatíveis com as rules |
+| Admin SDK | Apenas no servidor; service account fora do Git |
+| FCM | Validar o destinatário e remover tokens inválidos |
+
+Ver [FIREBASE.md](./FIREBASE.md) para o guia completo.
+
 ## Input & Validação
 
 | Prática | Descrição |
@@ -81,6 +106,16 @@ Práticas para desenvolvimento, deploy e revisão de código. Complementa [ARCHI
 | `GITHUB_TOKEN` | Usar apenas onde necessário e nunca logar em passos de debug |
 | Runners | Manter imagens atualizadas e não perder cobertura de versões suportadas na matriz |
 
+## Build & Repositório
+
+| Prática | Descrição |
+|---------|-----------|
+| `.env.example` | Versionar com placeholders e manter atualizado |
+| Lockfiles | Um por projeto (npm ou pnpm), nunca ambos |
+| Artefactos | Não versionar `.aux`, `.synctex.gz`, `.lck`, `dist/` ou `build/` |
+| Service accounts | Ignorar `admin-sdk.json` e `google-services.json` |
+| Boilerplate | Corrigir nomes de `package.json` e metadata de geradores |
+
 ## SEO, Metadados & PII
 
 | Prática | Descrição |
@@ -119,6 +154,10 @@ Práticas para desenvolvimento, deploy e revisão de código. Complementa [ARCHI
 - [ ] Ações de CI fixadas e com permissões mínimas
 - [ ] Metadados e sitemap sem URLs temporárias ou PII
 - [ ] Licenças de conteúdo e fontes verificadas
+- [ ] Release mobile sem `DEBUG` e com backup desativado
+- [ ] Firestore Rules testadas e deny-by-default
+- [ ] `.env.example` atualizado e `.env` ignorado
+- [ ] Um único lockfile por projeto
 
 ## Diretrizes para Contribuidores
 
@@ -135,4 +174,9 @@ Práticas para desenvolvimento, deploy e revisão de código. Complementa [ARCHI
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — camadas e isolamento de responsabilidades
 - [REST_API.md](./REST_API.md) — autenticação e boas práticas de endpoints
 - [FRONTEND.md](./FRONTEND.md) — estrutura de projeto frontend
+- [NEXTJS.md](./NEXTJS.md) — Next.js, caching e headers
+- [NODE_API.md](./NODE_API.md) — hardening de APIs Express
+- [ANDROID.md](./ANDROID.md) — arquitetura e release Android
+- [FIREBASE.md](./FIREBASE.md) — Auth, Firestore Rules e FCM
+- [CODE_REVIEW.md](./CODE_REVIEW.md) — checklist de revisão de PR
 - [A11Y.md](./A11Y.md) — acessibilidade e qualidade de interface
