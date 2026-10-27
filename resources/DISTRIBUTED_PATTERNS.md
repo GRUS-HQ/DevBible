@@ -134,5 +134,6 @@ Camada de tradução entre o teu domínio e um sistema externo ou legado.
 ## Ver também
 
 - [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md) — fundamentos (CAP, caching, filas, idempotência)
+- [DISTRIBUTED_ALGORITHMS.md](./DISTRIBUTED_ALGORITHMS.md) — algoritmos e estruturas (consistent hashing, Raft, LSMT, Bloom filter, etc.)
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — camadas, MVC e microserviços
 - [PROJECTS.md](./PROJECTS.md) — projetos onde aplicar estes padrões

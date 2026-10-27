@@ -1,5 +1,7 @@
 # Checklist de Segurança para Developers
 
+Práticas para desenvolvimento, deploy e revisão de código. Complementa [ARCHITECTURE.md](./ARCHITECTURE.md), [REST_API.md](./REST_API.md), [FRONTEND.md](./FRONTEND.md) e [A11Y.md](./A11Y.md).
+
 ## Autenticação & Autorização
 
 | Prática | Descrição |
@@ -9,6 +11,20 @@
 | JWT | Definir expiração curta, usar refresh tokens, assinar com chave forte |
 | RBAC | Princípio do menor privilégio, negar por defeito |
 | Sessões | Cookies com `HttpOnly`, `Secure`, `SameSite=Strict` |
+| Enumeração de utilizadores | Mensagens genéricas no login ("Credenciais inválidas"), sem revelar se o email existe |
+| Ownership (IDOR) | Validar no backend que o utilizador só acede aos seus recursos; nunca confiar em IDs enviados pelo cliente |
+
+## Sessão & Frontend
+
+| Prática | Descrição |
+|---------|-----------|
+| Expiração no cliente | Timestamp em `localStorage` é apenas UX; a autorização real é valida pelo backend via `exp` do JWT |
+| Limpeza de sessão | Ao expirar ou falhar, remover todos os dados sensíveis: token, IDs, dados de perfil e timestamp |
+| Tokens em URLs | Nunca enviar tokens em query strings, redirects ou logs |
+| `localStorage` | Guardar apenas preferências não sensíveis (tema, idioma), com valores validados; nunca injetar HTML a partir dele |
+| Erros em produção | Error boundaries sem stack traces ou mensagens internas; detalhes apenas no logger |
+| 404 | Devolver status HTTP 404 real, não 200 com conteúdo de erro, e aplicar `noindex` |
+| Clock skew | Comparações de tempo tolerantes a pequenos desvios de fuso horário |
 
 ## Input & Validação
 
@@ -19,6 +35,7 @@
 | CSRF | Tokens anti-CSRF em formulários e mutações de estado |
 | Carregamento de ficheiros | Validar MIME type, tamanho, renomear, fora do webroot |
 | Rate Limiting | Limitar pedidos por IP/sessão em endpoints sensíveis |
+| Proteção contra força bruta | Limites por rota (`/login` vs `/signup`), lockout progressivo, CAPTCHA e alertas de tentativas falhadas |
 
 ## Dados & Segredos
 
@@ -29,6 +46,17 @@
 | PII | Minimizar dados pessoais armazenados, anonimizar logs |
 | Cópias de segurança | Cópias regulares, testadas, encriptadas e com retenção definida |
 | Registos | Nunca registar palavras-passe, tokens ou dados bancários |
+| Scripts de arranque | Não expor env sensíveis em logs nem usar `shell: true` com input não sanitizado |
+
+## Licenciamento & Conteúdo
+
+| Prática | Descrição |
+|---------|-----------|
+| Dados de terceiros | Confirmar direitos de uso antes de versionar dados, imagens ou ficheiros de terceiros |
+| Fontes | Verificar licença de redistribuição (ex.: SIL OFL) e incluir apenas os pesos usados |
+| Peso | Usar `font-display: swap` ou `optional`; evitar centenas de KB por família |
+| Atribuição | Preservar autor e fonte do conteúdo importado |
+| Dados críticos | Validar IDs e mapeamentos (ex.: clubes, categorias) antes de aplicar substituições em massa |
 
 ## Infraestrutura & Rede
 
@@ -41,6 +69,28 @@
 | WAF | Considerar Web Application Firewall para produção |
 | IoT/OT | Atualizar firmware, remover senhas padrão, acesso remoto apenas por VPN |
 | Interfaces de gestão | Nunca expor à internet pública, usar VPN ou rede protegida |
+
+## Supply Chain & CI/CD
+
+| Prática | Descrição |
+|---------|-----------|
+| Runtime | Usar versões LTS e alinhar o campo `engines`; confirmar suporte no ambiente de deploy |
+| Dependências | Correr auditoria após atualizar (Vite, `source-map-js`, etc.) e verificar breaking changes |
+| GitHub Actions | Fixar tags major estáveis (`actions/checkout@v4`) ou, idealmente, um SHA; tags móveis são vetor de supply chain |
+| Permissões do workflow | Menor privilégio: `contents: read` chega para build e testes; não conceder `write` sem necessidade |
+| `GITHUB_TOKEN` | Usar apenas onde necessário e nunca logar em passos de debug |
+| Runners | Manter imagens atualizadas e não perder cobertura de versões suportadas na matriz |
+
+## SEO, Metadados & PII
+
+| Prática | Descrição |
+|---------|-----------|
+| Metadados | `canonical`, Open Graph, JSON-LD e `sitemap.xml` sem URLs temporárias, previews (`deploy-preview-*`) ou rotas removidas |
+| Dados estruturados | JSON-LD sem email, telefone, morada ou dados pessoais não intencionais |
+| `lang` | Sincronizar `<html lang>` com o idioma efetivo da página |
+| CSP e inline | Recalcular o hash de scripts inline (ex.: JSON-LD) ao alterar HTML; validar em staging |
+| Ficheiros públicos | `TASKS.md`, `SITE-REVIEW.md` e README sem notas privadas, prazos, contactos ou IDs de serviços |
+| Documentação de deploy | Sem tokens de build, IDs de site ou variáveis de ambiente reais; usar placeholders |
 
 ## Observabilidade & Resposta
 
@@ -61,6 +111,14 @@
 - [ ] Dependências atualizadas
 - [ ] Logs sem dados sensíveis
 - [ ] Backup testado
+- [ ] Sem stack traces expostos em produção
+- [ ] 404 devolve status real e `noindex`
+- [ ] `localStorage` sem dados sensíveis
+- [ ] Tokens nunca em URLs ou logs
+- [ ] Hashes de CSP atualizados após alterar HTML inline
+- [ ] Ações de CI fixadas e com permissões mínimas
+- [ ] Metadados e sitemap sem URLs temporárias ou PII
+- [ ] Licenças de conteúdo e fontes verificadas
 
 ## Diretrizes para Contribuidores
 
@@ -68,3 +126,13 @@
 - Verifica se os exemplos não expõem caminhos absolutos do ambiente local nem referências a repositórios privados.
 - Conteúdo temporário não deve ser publicado, usa a pasta `toBeOrganized/` para rascunhos ou adiciona-a ao `.gitignore`.
 - Não incluir alterações de código nas contribuições de documentação.
+- Separa alterações de segurança ou configuração de alterações de documentação em commits distintos, para permitir reversão isolada.
+- Ficheiros internos versionados (`TASKS.md`, `SITE-REVIEW.md`) não devem expor prioridades, prazos pessoais ou notas privadas se o repositório for público.
+- Confirma os direitos de uso de dados e imagens de terceiros antes de os versionar.
+
+## Ver também
+
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — camadas e isolamento de responsabilidades
+- [REST_API.md](./REST_API.md) — autenticação e boas práticas de endpoints
+- [FRONTEND.md](./FRONTEND.md) — estrutura de projeto frontend
+- [A11Y.md](./A11Y.md) — acessibilidade e qualidade de interface

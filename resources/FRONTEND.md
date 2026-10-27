@@ -28,6 +28,10 @@ src/
 | 4. Nível Profissional | Custom Hooks, Context API, Redux Toolkit, Auth, Protected Routes, API Layer, Error Handling |
 | 5. Avançado | TypeScript, React Query, Next.js, Testing, Performance, CI/CD |
 
+## Acessibilidade
+
+Consultar [A11Y.md](./A11Y.md) para navegação por teclado, foco, ARIA, contraste e formulários. Acessibilidade faz parte da definição de concluído de qualquer componente, não é um extra.
+
 ## Regra de Ouro
 
 > Estrutura desorganizada não dói no Dia 1. Destrói a produtividade no Dia 100.

@@ -189,4 +189,12 @@ Técnica para rastrear e monitorizar pedidos através de múltiplos serviços em
 
 ---
 
+## Ver também
+
+- [DISTRIBUTED_ALGORITHMS.md](./DISTRIBUTED_ALGORITHMS.md) — algoritmos e estruturas por trás destes conceitos (Raft, LSM, Bloom filter, etc.)
+- [DISTRIBUTED_PATTERNS.md](./DISTRIBUTED_PATTERNS.md) — padrões de arquitetura distribuída
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — camadas, MVC e microserviços
+
+---
+
 **Nota:** Estes tópicos são fundamentais para entender como sistemas reais se mantêm operacionais sob carga e como desenhar arquiteturas escaláveis. Revê-los antes de entrevistas de system design é altamente recomendado.
