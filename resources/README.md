@@ -7,6 +7,7 @@ Guias de consulta rápida. Cada ficheiro é autónomo e tem um índice no topo.
 | [A11Y.md](./A11Y.md) | Acessibilidade: teclado, foco, ARIA e contraste |
 | [ANDROID.md](./ANDROID.md) | Arquitetura, build e release de apps Android |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Camadas, MVC e microserviços |
+| [ARCHITECTURE_PATTERNS.md](./ARCHITECTURE_PATTERNS.md) | Padrões de arquitetura por nível de experiência |
 | [C.md](./C.md) | Curiosidades e snippets de C |
 | [CODE_REVIEW.md](./CODE_REVIEW.md) | Checklist de revisão de pull requests |
 | [DISTRIBUTED_ALGORITHMS.md](./DISTRIBUTED_ALGORITHMS.md) | Algoritmos e estruturas (consistent hashing, Raft, LSM, Bloom filter, etc.) |

@@ -11,6 +11,7 @@ DevBible/
 │   ├── A11Y.md                  # Acessibilidade (teclado, ARIA, contraste)
 │   ├── ANDROID.md               # Arquitetura e release Android
 │   ├── ARCHITECTURE.md          # Conceitos de arquitetura de software
+│   ├── ARCHITECTURE_PATTERNS.md # Padrões por nível
 │   ├── C.md                     # Curiosidades e snippets de C
 │   ├── CODE_REVIEW.md           # Checklist de revisão de PR
 │   ├── DISTRIBUTED_ALGORITHMS.md # Algoritmos e estruturas distribuídas
@@ -39,6 +40,7 @@ DevBible/
 | [resources/A11Y.md](./resources/A11Y.md) | Acessibilidade e qualidade de interface |
 | [resources/ANDROID.md](./resources/ANDROID.md) | Android: arquitetura, build e release |
 | [resources/ARCHITECTURE.md](./resources/ARCHITECTURE.md) | Conceitos de arquitetura |
+| [resources/ARCHITECTURE_PATTERNS.md](./resources/ARCHITECTURE_PATTERNS.md) | Padrões de arquitetura por nível de experiência |
 │   ├── C.md                     # Curiosidades e snippets de C
 | [resources/CODE_REVIEW.md](./resources/CODE_REVIEW.md) | Checklist de revisão de PR |
 | [resources/DISTRIBUTED_ALGORITHMS.md](./resources/DISTRIBUTED_ALGORITHMS.md) | Algoritmos e estruturas de sistemas distribuídos |
