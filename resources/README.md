@@ -7,6 +7,7 @@ Guias de consulta rápida. Cada ficheiro é autónomo e tem um índice no topo.
 | [A11Y.md](./A11Y.md) | Acessibilidade: teclado, foco, ARIA e contraste |
 | [ANDROID.md](./ANDROID.md) | Arquitetura, build e release de apps Android |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Camadas, MVC e microserviços |
+| [C.md](./C.md) | Curiosidades e snippets de C |
 | [CODE_REVIEW.md](./CODE_REVIEW.md) | Checklist de revisão de pull requests |
 | [DISTRIBUTED_ALGORITHMS.md](./DISTRIBUTED_ALGORITHMS.md) | Algoritmos e estruturas (consistent hashing, Raft, LSM, Bloom filter, etc.) |
 | [DISTRIBUTED_PATTERNS.md](./DISTRIBUTED_PATTERNS.md) | API Gateway, Saga, CQRS, Outbox, etc. |
@@ -20,6 +21,7 @@ Guias de consulta rápida. Cada ficheiro é autónomo e tem um índice no topo.
 | [PYTHON.md](./PYTHON.md) | Snippets e boas práticas de Python |
 | [REST_API.md](./REST_API.md) | Convenções e boas práticas para REST APIs |
 | [SECURITY.md](./SECURITY.md) | Checklist de segurança e pré-deploy |
+| [SQLITE.md](./SQLITE.md) | Padrões e boas práticas com SQLite |
 | [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md) | Fundamentos de escalabilidade e sistemas distribuídos |
 
 ## Ordem sugerida para iniciantes

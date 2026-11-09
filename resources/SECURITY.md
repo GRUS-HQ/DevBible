@@ -168,6 +168,7 @@ Ver [FIREBASE.md](./FIREBASE.md) para o guia completo.
 - Separa alterações de segurança ou configuração de alterações de documentação em commits distintos, para permitir reversão isolada.
 - Ficheiros internos versionados (`TASKS.md`, `SITE-REVIEW.md`) não devem expor prioridades, prazos pessoais ou notas privadas se o repositório for público.
 - Confirma os direitos de uso de dados e imagens de terceiros antes de os versionar.
+- Exemplos de código não devem apresentar antipadrões como recomendados (eval, innerHTML com input não sanitizado, CORS * com credenciais, Firebase permissivo, segredos em NEXT_PUBLIC_*).
 
 ## Ver também
 

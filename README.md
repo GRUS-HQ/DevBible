@@ -11,6 +11,7 @@ DevBible/
 │   ├── A11Y.md                  # Acessibilidade (teclado, ARIA, contraste)
 │   ├── ANDROID.md               # Arquitetura e release Android
 │   ├── ARCHITECTURE.md          # Conceitos de arquitetura de software
+│   ├── C.md                     # Curiosidades e snippets de C
 │   ├── CODE_REVIEW.md           # Checklist de revisão de PR
 │   ├── DISTRIBUTED_ALGORITHMS.md # Algoritmos e estruturas distribuídas
 │   ├── DISTRIBUTED_PATTERNS.md  # 12 padrões de sistemas distribuídos
@@ -24,6 +25,7 @@ DevBible/
 │   ├── PYTHON.md                # Snippets e boas práticas de Python
 │   ├── REST_API.md              # 12 regras para desenhar uma REST API
 │   ├── SECURITY.md              # Checklist de segurança
+│   ├── SQLITE.md                # Padrões e boas práticas com SQLite
 │   ├── SYSTEM_DESIGN.md         # 20 tópicos essenciais de System Design
 │   └── images/
 └── README.md
@@ -37,6 +39,7 @@ DevBible/
 | [resources/A11Y.md](./resources/A11Y.md) | Acessibilidade e qualidade de interface |
 | [resources/ANDROID.md](./resources/ANDROID.md) | Android: arquitetura, build e release |
 | [resources/ARCHITECTURE.md](./resources/ARCHITECTURE.md) | Conceitos de arquitetura |
+│   ├── C.md                     # Curiosidades e snippets de C
 | [resources/CODE_REVIEW.md](./resources/CODE_REVIEW.md) | Checklist de revisão de PR |
 | [resources/DISTRIBUTED_ALGORITHMS.md](./resources/DISTRIBUTED_ALGORITHMS.md) | Algoritmos e estruturas de sistemas distribuídos |
 | [resources/DISTRIBUTED_PATTERNS.md](./resources/DISTRIBUTED_PATTERNS.md) | Padrões de sistemas distribuídos |
@@ -50,6 +53,7 @@ DevBible/
 | [resources/PYTHON.md](./resources/PYTHON.md) | Snippets e boas práticas de Python |
 | [resources/REST_API.md](./resources/REST_API.md) | Regras para desenhar uma REST API |
 | [resources/SECURITY.md](./resources/SECURITY.md) | Checklist de segurança |
+│   ├── SQLITE.md                # Padrões e boas práticas com SQLite
 | [resources/SYSTEM_DESIGN.md](./resources/SYSTEM_DESIGN.md) | System Design |
 
 ## Em breve
