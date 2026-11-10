@@ -12,10 +12,13 @@ Guias de consulta rápida. Cada ficheiro é autónomo e tem um índice no topo.
 | [CODE_REVIEW.md](./CODE_REVIEW.md) | Checklist de revisão de pull requests |
 | [DISTRIBUTED_ALGORITHMS.md](./DISTRIBUTED_ALGORITHMS.md) | Algoritmos e estruturas (consistent hashing, Raft, LSM, Bloom filter, etc.) |
 | [DISTRIBUTED_PATTERNS.md](./DISTRIBUTED_PATTERNS.md) | API Gateway, Saga, CQRS, Outbox, etc. |
+| [DOTNET.md](./DOTNET.md) | Guia de evolução e ferramentas .NET |
+| [EF_CORE.md](./EF_CORE.md) | Performance e armadilhas do Entity Framework |
 | [FIREBASE.md](./FIREBASE.md) | Auth, Firestore Rules, FCM e Admin SDK |
 | [FRONTEND.md](./FRONTEND.md) | Estrutura de projeto React e plano de aprendizagem |
 | [GIT.md](./GIT.md) | Comandos Git do básico ao avançado |
 | [LEARNING.md](./LEARNING.md) | Roadmaps, cursos e livros gratuitos |
+| [LINKED_LISTS.md](./LINKED_LISTS.md) | Padrões essenciais de listas ligadas |
 | [NEXTJS.md](./NEXTJS.md) | App Router, caching, headers e performance |
 | [NODE_API.md](./NODE_API.md) | Hardening de APIs Express |
 | [PROJECTS.md](./PROJECTS.md) | Ideias de projetos para portfólio |
