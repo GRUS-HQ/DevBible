@@ -1,6 +1,6 @@
 # Checklist de Segurança para Developers
 
-Práticas para desenvolvimento, deploy e revisão de código. Complementa [ARCHITECTURE.md](./ARCHITECTURE.md), [REST_API.md](./REST_API.md), [FRONTEND.md](./FRONTEND.md) e [A11Y.md](./A11Y.md).
+Práticas para desenvolvimento, deploy e revisão de código. Complementa [ARCHITECTURE.md](../architecture/ARCHITECTURE.md), [REST_API.md](../web/REST_API.md), [FRONTEND.md](../web/FRONTEND.md) e [A11Y.md](./A11Y.md).
 
 ## Autenticação & Autorização
 
@@ -37,7 +37,7 @@ Práticas para desenvolvimento, deploy e revisão de código. Complementa [ARCHI
 | Auth | Enviar o token do utilizador e validar no servidor; evitar bearer estático |
 | Rede | Bloquear cleartext e definir URLs de produção |
 
-Ver [ANDROID.md](./ANDROID.md) para o guia completo.
+Ver [ANDROID.md](../tools/ANDROID.md) para o guia completo.
 
 ## Firebase & Firestore
 
@@ -49,7 +49,7 @@ Ver [ANDROID.md](./ANDROID.md) para o guia completo.
 | Admin SDK | Apenas no servidor; service account fora do Git |
 | FCM | Validar o destinatário e remover tokens inválidos |
 
-Ver [FIREBASE.md](./FIREBASE.md) para o guia completo.
+Ver [FIREBASE.md](../tools/FIREBASE.md) para o guia completo.
 
 ## Input & Validação
 
@@ -172,12 +172,12 @@ Ver [FIREBASE.md](./FIREBASE.md) para o guia completo.
 
 ## Ver também
 
-- [ARCHITECTURE.md](./ARCHITECTURE.md) — camadas e isolamento de responsabilidades
-- [REST_API.md](./REST_API.md) — autenticação e boas práticas de endpoints
-- [FRONTEND.md](./FRONTEND.md) — estrutura de projeto frontend
-- [NEXTJS.md](./NEXTJS.md) — Next.js, caching e headers
-- [NODE_API.md](./NODE_API.md) — hardening de APIs Express
-- [ANDROID.md](./ANDROID.md) — arquitetura e release Android
-- [FIREBASE.md](./FIREBASE.md) — Auth, Firestore Rules e FCM
-- [CODE_REVIEW.md](./CODE_REVIEW.md) — checklist de revisão de PR
+- [ARCHITECTURE.md](../architecture/ARCHITECTURE.md) — camadas e isolamento de responsabilidades
+- [REST_API.md](../web/REST_API.md) — autenticação e boas práticas de endpoints
+- [FRONTEND.md](../web/FRONTEND.md) — estrutura de projeto frontend
+- [NEXTJS.md](../web/FRONTEND.md) — Next.js, caching e headers
+- [NODE_API.md](../web/NODE_API.md) — hardening de APIs Express
+- [ANDROID.md](../tools/ANDROID.md) — arquitetura e release Android
+- [FIREBASE.md](../tools/FIREBASE.md) — Auth, Firestore Rules e FCM
+- [CODE_REVIEW.md](../CODE_REVIEW.md) — checklist de revisão de PR
 - [A11Y.md](./A11Y.md) — acessibilidade e qualidade de interface

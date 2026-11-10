@@ -1,6 +1,6 @@
 # Python
 
-Snippets e boas práticas de Python para consulta rápida. Complementa [LEARNING.md](./LEARNING.md) (recursos) e [PROJECTS.md](./PROJECTS.md) (prática).
+Snippets e boas práticas de Python para consulta rápida. Complementa [LEARNING.md](../career/LEARNING.md) (recursos) e [PROJECTS.md](../career/PROJECTS.md) (prática).
 
 ## Índice
 
@@ -41,6 +41,6 @@ for i, fruta in enumerate(frutas, start=1):
 
 ## Ver também
 
-- [LEARNING.md](./LEARNING.md) — roadmaps e cursos gratuitos
-- [PROJECTS.md](./PROJECTS.md) — projetos para praticar
-- [GIT.md](./GIT.md) — versionar o código desde o início
+- [LEARNING.md](../career/LEARNING.md) — roadmaps e cursos gratuitos
+- [PROJECTS.md](../career/PROJECTS.md) — projetos para praticar
+- [GIT.md](../tools/GIT.md) — versionar o código desde o início

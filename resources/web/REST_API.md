@@ -87,6 +87,6 @@
 
 ## Ver também
 
-- [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md) — rate limiting, idempotência e API Gateways
-- [SECURITY.md](./SECURITY.md) — autenticação, autorização e validação de input
-- [DISTRIBUTED_PATTERNS.md](./DISTRIBUTED_PATTERNS.md) — API Gateway e padrões de integração
+- [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md) — rate limiting, idempotência e API Gateways
+- [SECURITY.md](../security/SECURITY.md) — autenticação, autorização e validação de input
+- [DISTRIBUTED_PATTERNS.md](../architecture/DISTRIBUTED_SYSTEMS.md) — API Gateway e padrões de integração

@@ -1,6 +1,6 @@
 # Code Review
 
-Checklist para revisão de pull requests. Complementa [SECURITY.md](./SECURITY.md), [NODE_API.md](./NODE_API.md), [NEXTJS.md](./NEXTJS.md) e [ANDROID.md](./ANDROID.md).
+Checklist para revisão de pull requests. Complementa [SECURITY.md](./security/SECURITY.md), [NODE_API.md](./NODE_API.md), [NEXTJS.md](./NEXTJS.md) e [ANDROID.md](./ANDROID.md).
 
 ## Índice
 
