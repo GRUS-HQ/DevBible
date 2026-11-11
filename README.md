@@ -1,4 +1,4 @@
-﻿# DevBible
+# DevBible
 
 Coleção de comandos, snippets e referências rápidas para developers.
 
@@ -28,6 +28,7 @@ DevBible/
 | [Architecture](./resources/architecture/) | Padrões de arquitetura, System Design e Sistemas Distribuídos |
 | [Algorithms](./resources/algorithms/) | Algoritmos e estruturas de dados (Linked Lists, etc.) |
 | [Career](./resources/career/) | Roadmaps de aprendizagem e ideias de projetos |
+| [.NET Interview Checklist](./resources/career/DOTNET_INTERVIEW.md) | 64 skills para testar o teu nível de Sénior .NET |
 | [Database](./resources/database/) | Guias e boas práticas de bases de dados |
 | [Languages](./resources/languages/) | .NET, C# e Python (com snippets e armadilhas) |
 | [Security](./resources/security/) | Checklists de segurança e acessibilidade |
