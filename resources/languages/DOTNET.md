@@ -1,5 +1,7 @@
 # .NET Developer Growth Path
 
+![Imagem](../images/dotnet-growth-path.jfif)
+
 O que esperar e o que aprender em cada fase da carreira com .NET.
 
 ## Índice

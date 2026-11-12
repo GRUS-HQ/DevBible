@@ -1,4 +1,4 @@
-﻿# Resources
+# Resources
 
 Guias de consulta rápida organizados por categoria.
 
@@ -26,6 +26,7 @@ Guias de consulta rápida organizados por categoria.
 
 ## Ferramentas
 - [GIT.md](./tools/GIT.md) — Comandos Git do básico ao avançado
+- [TESTING.md](./tools/TESTING.md) — Testes unitários, mocking e integração
 - [FIREBASE.md](./tools/FIREBASE.md) — Auth, Firestore Rules e FCM
 - [ANDROID.md](./tools/ANDROID.md) — Arquitetura e release Android
 

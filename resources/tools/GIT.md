@@ -1,5 +1,7 @@
 # Git Cheatsheet (Básico → Avançado)
 
+![Imagem](../images/git-workflow.png)
+
 ## Básico
 
 | Comando | Descrição |

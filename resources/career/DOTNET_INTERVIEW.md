@@ -1,4 +1,6 @@
-﻿# .NET Senior Developer Interview Checklist
+# .NET Senior Developer Interview Checklist
+
+![Imagem](../images/dotnet_interview_checklist.jfif)
 
 O que as empresas procuram em 2026 (13 áreas, 64 skills).
 Marca com `[x]` o que consegues explicar com um exemplo real de um projeto. Deixa `[ ]` no que só sabes o nome. Estuda as lacunas primeiro.

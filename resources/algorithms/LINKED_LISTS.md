@@ -1,4 +1,6 @@
-﻿# Linked Lists (Listas Ligadas)
+# Linked Lists (Listas Ligadas)
+
+![Imagem](../images/linkedLists.png)
 
 Padrões essenciais para resolver problemas com listas ligadas em entrevistas técnicas.
 

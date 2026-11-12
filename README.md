@@ -32,7 +32,7 @@ DevBible/
 | [Database](./resources/database/) | Guias e boas práticas de bases de dados |
 | [Languages](./resources/languages/) | .NET, C# e Python (com snippets e armadilhas) |
 | [Security](./resources/security/) | Checklists de segurança e acessibilidade |
-| [Tools](./resources/tools/) | Comandos Git, Android e Firebase |
+| [Tools](./resources/tools/) | Comandos Git, Android, Firebase e Testes |
 | [Web](./resources/web/) | React, Next.js, REST APIs e Express |
 | [Code Review](./resources/CODE_REVIEW.md) | Checklist de revisão de pull requests |
 | [Scroll](./SCROLL.md) | Princípios e boas práticas gerais |
