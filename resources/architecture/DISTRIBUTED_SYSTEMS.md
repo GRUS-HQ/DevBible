@@ -294,3 +294,54 @@ Camada de tradução entre o teu domínio e um sistema externo ou legado.
 ---
 
 **Fonte:** adaptado do post "12 System Design Algorithms in Production" de Arslan Ahmad (DesignGurus.io).
+
+---
+
+## Apache Kafka (Problemas Reais)
+
+Os 10 desafios mais comuns em sistemas orientados a eventos com Kafka e como resolvê-los.
+
+### 1. Processamento de Mensagens Duplicadas
+**Problema:** O consumidor recebe o mesmo evento duas vezes.
+**Solução:** Torna o processamento **idempotente**. Usa um ID único no evento e verifica numa base de dados (ou Redis) se esse ID já foi processado antes de executares a ação.
+
+### 2. Ordenação de Mensagens
+**Problema:** Eventos de um pedido chegam fora de ordem.
+**Solução:** O Kafka só garante ordem **dentro da mesma partição**. Define uma *Partition Key* (ex: o OrderId) para garantir que todas as mensagens desse pedido vão para a mesma partição.
+
+### 3. Consumer Lag (Atraso)
+**Problema:** Os produtores publicam mais rápido do que os consumidores conseguem processar.
+**Solução:** Aumenta o número de partições no tópico e escala horizontalmente os consumidores. Otimiza o processamento (evita chamadas de rede lentas no loop).
+
+### 4. Crash do Consumidor
+**Problema:** O consumidor falha depois de processar a mensagem, mas antes de fazer commit do *offset*.
+**Solução:** O Kafka vai reenviar a mensagem para outro consumidor do grupo. É por isso que o processamento tem de ser idempotente (ver ponto 1).
+
+### 5. Poison Messages (Mensagens Venenosas)
+**Problema:** Uma mensagem está corrompida ou tem um formato inválido e falha sempre, bloqueando o processamento do resto da fila.
+**Solução:** Usa uma **Dead Letter Queue (DLQ)**. Após X tentativas falhadas, move a mensagem para um tópico separado (DLQ) e segue com a fila principal.
+
+### 6. Estratégia de Retry
+**Problema:** A API externa está em baixo momentaneamente.
+**Solução:** Retry com **Exponential Backoff** (esperar 1s, 2s, 4s...). Se falhar persistentemente, envia para a DLQ.
+
+### 7. Rebalanceamento de Partições
+**Problema:** Um novo consumidor entra no grupo e as partições são redistribuídas, causando pausas.
+**Solução:** Usa o CooperativeStickyAssignor (evita o "stop-the-world"). Garante que o teu consumidor tem um *Graceful Shutdown* para fazer commit dos offsets antes de sair.
+
+### 8. Garantias de Entrega
+**Problema:** Qual a diferença entre os modos de entrega?
+**Solução:**
+- **At-most-once:** Pode perder mensagens (rápido, sem retries).
+- **At-least-once:** Pode duplicar mensagens (o padrão na maioria dos casos).
+- **Exactly-once:** Garantido via transações no Kafka, mas **não** se aplica a sistemas externos (ex: chamar uma API de pagamento).
+
+### 9. Kafka vs RabbitMQ
+**Problema:** Qual escolher?
+**Solução:**
+- **Kafka:** Altíssimo throughput, retenção de mensagens (podes ler do passado), ideal para *Event Sourcing* e logs.
+- **RabbitMQ:** Roteamento complexo, baixa latência, apaga a mensagem após o consumo. Ideal para *Task Queues*.
+
+### 10. Evolução de Schema
+**Problema:** O produtor altera a estrutura do evento, mas consumidores antigos ainda estão a correr.
+**Solução:** Usa um **Schema Registry** (com Avro ou Protobuf). Define regras de compatibilidade (Backward/Forward) para garantir que a mudança não quebra os consumidores antigos.

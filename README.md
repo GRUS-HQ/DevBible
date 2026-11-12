@@ -30,10 +30,10 @@ DevBible/
 | [Career](./resources/career/) | Roadmaps de aprendizagem e ideias de projetos |
 | [.NET Interview Checklist](./resources/career/DOTNET_INTERVIEW.md) | 64 skills para testar o teu nível de Sénior .NET |
 | [Database](./resources/database/) | Guias e boas práticas de bases de dados |
-| [Languages](./resources/languages/) | .NET, C# e Python (com snippets e armadilhas) |
-| [Security](./resources/security/) | Checklists de segurança e acessibilidade |
+| [Languages](./resources/languages/) | .NET, C# e Python |
+| [Security](./resources/security/) | Checklists de segurança |
 | [Tools](./resources/tools/) | Comandos Git, Android, Firebase e Testes |
-| [Web](./resources/web/) | React, Next.js, REST APIs e Express |
+| [Web](./resources/web/) | React, Next.js, API Design e Acessibilidade |
 | [Code Review](./resources/CODE_REVIEW.md) | Checklist de revisão de pull requests |
 | [Scroll](./SCROLL.md) | Princípios e boas práticas gerais |
 
