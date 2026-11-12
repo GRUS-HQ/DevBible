@@ -19,6 +19,7 @@ Guias de consulta rápida organizados por categoria.
 
 ## Base de Dados
 - [SQLITE.md](./database/SQLITE.md) — Boas práticas com SQLite
+- [EF_CORE.md](./database/EF_CORE.md) — 10 Armadilhas de performance no Entity Framework
 
 ## Segurança & Acessibilidade
 - [SECURITY.md](./security/SECURITY.md) — Checklist de segurança e pré-deploy
