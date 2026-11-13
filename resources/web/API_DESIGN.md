@@ -212,3 +212,35 @@ app.use((err, req, res, next) => {
 - [ ] Rate limit com store partilhado (se multi-instância)
 - [ ] Logs estruturados e sem segredos
 - [ ] `/health` e graceful shutdown
+
+---
+
+## Node.js Interview Questions
+
+Perguntas para testar o conhecimento do runtime do Node.js. Tenta responder sem pesquisar.
+
+### Fundamentals
+- [ ] 1. O que é o Node.js e como é diferente do JavaScript?
+- [ ] 2. Qual a diferença entre CommonJS e ES Modules?
+- [ ] 3. O que é o Event Loop e porque é importante?
+- [ ] 4. Qual a diferença entre código síncrono e assíncrono?
+- [ ] 5. Qual a diferença entre process.nextTick(), setImmediate() e setTimeout()?
+
+### Intermediate
+- [ ] 6. O Node.js é realmente single-threaded?
+- [ ] 7. Qual a diferença entre Promise.all() e Promise.allSettled()?
+- [ ] 8. O que são Streams e quando as usar?
+- [ ] 9. O que é um Buffer no Node.js?
+- [ ] 10. O que é um Middleware no Express?
+- [ ] 11. Como tratas erros em código assíncrono no Node.js?
+- [ ] 12. Qual a diferença entre dependencies e devDependencies?
+
+### Advanced
+- [ ] 13. O que acontece quando o Node.js recebe 1.000 pedidos HTTP concorrentes?
+- [ ] 14. Qual a diferença entre worker_threads e child_process?
+- [ ] 15. O que é backpressure em Streams do Node.js?
+- [ ] 16. O que pode bloquear o Event Loop?
+- [ ] 17. Como o Node.js lida com tarefas intensivas de CPU?
+- [ ] 18. Qual a diferença entre autenticação e autorização?
+- [ ] 19. Como implementarias rate limiting numa API Node.js?
+- [ ] 20. Como investigarias um memory leak numa aplicação Node.js?

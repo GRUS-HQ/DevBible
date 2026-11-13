@@ -157,3 +157,25 @@ pidas).
 - Inspeciona sempre o log do SQL gerado pelo EF Core no ambiente de desenvolvimento para ver quantas queries est
 ã
 o a ser disparadas.
+
+---
+
+## AI Agents & Microsoft .NET Skills
+
+![Imagem](../images/dotnet_skills.jfif)
+
+A Microsoft publicou um repositório open-source (dotnet/skills) com **99 skills** e 14 plugins para Agentes de IA (GitHub Copilot, Cursor, Claude Code, etc.).
+
+Uma **skill** é uma pasta com instruções que o Agente de IA carrega apenas quando precisa. Escreves os passos uma vez e a IA segue-os sempre.
+
+### Os 5 Plugins Essenciais
+1. **dotnet-upgrade**: Migra projetos para versões mais recentes (.NET 8 para 10) e ativa *nullable reference types*.
+2. **dotnet-data**: Contém a skill optimizing-ef-core-queries, que deteta queries N+1, escolhe o modo de tracking correto e remove armadilhas de performance no EF Core.
+3. **dotnet-aspnet**: Ajuda a construir endpoints Web API e upload de ficheiros em Minimal APIs da forma correta.
+4. **dotnet-test**: O maior plugin, com 22 skills para executar testes, filtrar e alternar entre frameworks de testes.
+5. **dotnet-ai**: Para construir, depurar e testar servidores MCP (Model Context Protocol) com o SDK C#.
+
+### Boas Práticas
+- **Não instales as 99 skills**: Cada skill adiciona a sua descrição ao contexto do agente. Instala apenas os plugins que correspondem à tua stack.
+- **Cria as tuas próprias skills**: As skills da Microsoft sabem .NET, mas não sabem as regras do *teu* projeto (ex: "não usamos repositórios", "as entidades têm X propriedades"). Cria skills customizadas para o teu estilo.
+- **Sê explícito no prompt**: Em vez de deixar o agente adivinhar, diz qual skill queres usar (ex: "usa a skill de otimização de queries").
