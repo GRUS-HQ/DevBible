@@ -1,57 +1,57 @@
-# Git Cheatsheet (Básico → Avançado)
+# Git Cheatsheet (Basic → Advanced)
 
-![Imagem](../images/git-workflow.png)
+![Image](../images/git-workflow.png)
 
-## Básico
+## Basic
 
-| Comando | Descrição |
-|---------|-----------|
-| `git init` | Iniciar novo repositório |
-| `git clone <url>` | Copiar repositório remoto |
-| `git status` | Verificar alterações |
-| `git add <ficheiro>` | Adicionar ficheiro ao stage |
-| `git add .` | Adicionar todos os ficheiros |
-| `git commit -m "mensagem"` | Guardar alterações |
-| `git log` | Ver histórico de commits |
-| `git diff` | Ver alterações não staged |
+| Command | Description |
+|---------|-------------|
+| `git init` | Start a new repository |
+| `git clone <url>` | Copy a remote repository |
+| `git status` | Check changes |
+| `git add <file>` | Add a file to the stage |
+| `git add .` | Add all files |
+| `git commit -m "message"` | Save changes |
+| `git log` | View commit history |
+| `git diff` | View unstaged changes |
 
-## Intermédio
+## Intermediate
 
-| Comando | Descrição |
-|---------|-----------|
-| `git branch` | Listar branches |
-| `git branch <nome>` | Criar nova branch |
-| `git checkout <nome>` | Mudar de branch |
-| `git switch <nome>` | Alternativa moderna ao checkout |
-| `git merge <branch>` | Fundir branch na atual |
-| `git stash` | Guardar alterações não commitadas |
-| `git stash pop` | Restaurar alterações guardadas |
-| `git reset --soft <commit>` | Desfazer mas manter alterações staged |
-| `git reset --hard <commit>` | Resetar e apagar alterações |
-| `git pull` | Buscar e fundir alterações remotas |
-| `git push` | Enviar commits para remoto |
+| Command | Description |
+|---------|-------------|
+| `git branch` | List branches |
+| `git branch <name>` | Create a new branch |
+| `git checkout <name>` | Switch branch |
+| `git switch <name>` | Modern alternative to checkout |
+| `git merge <branch>` | Merge branch into the current one |
+| `git stash` | Save uncommitted changes |
+| `git stash pop` | Restore saved changes |
+| `git reset --soft <commit>` | Undo but keep changes staged |
+| `git reset --hard <commit>` | Reset and delete changes |
+| `git pull` | Fetch and merge remote changes |
+| `git push` | Send commits to remote |
 
-## Avançado
+## Advanced
 
-| Comando | Descrição |
-|---------|-----------|
-| `git rebase <branch>` | Reaplicar commits noutra branch |
-| `git cherry-pick <commit>` | Aplicar commit específico |
-| `git revert <commit>` | Desfazer commit com novo commit |
-| `git reflog` | Histórico de todas as ações |
-| `git bisect` | Encontrar commit que introduziu bug |
-| `git blame <ficheiro>` | Ver quem editou cada linha |
-| `git tag <nome>` | Marcar commit |
-| `git push origin --tags` | Enviar tags para remoto |
+| Command | Description |
+|---------|-------------|
+| `git rebase <branch>` | Reapply commits onto another branch |
+| `git cherry-pick <commit>` | Apply a specific commit |
+| `git revert <commit>` | Undo a commit with a new commit |
+| `git reflog` | History of all actions |
+| `git bisect` | Find the commit that introduced a bug |
+| `git blame <file>` | See who edited each line |
+| `git tag <name>` | Mark a commit |
+| `git push origin --tags` | Push tags to remote |
 
 ## Mirror
 
-| Comando | Descrição |
-|---------|-----------|
-| `git clone --mirror <url>` | Clonar repositório completo (inclui todos os refs) |
-| `git remote update` | Atualizar mirror com alterações remotas |
-| `git push --mirror <url>` | Push de todos os refs (branches, tags) para novo remoto |
-| `git remote add mirror <url>` | Adicionar segundo remoto como mirror |
-| `git fetch --all` | Buscar de todos os remotos |
-| `git push --all <remote>` | Push de todas as branches |
-| `git push --tags <remote>` | Push de todas as tags |
+| Command | Description |
+|---------|-------------|
+| `git clone --mirror <url>` | Clone the full repository (includes all refs) |
+| `git remote update` | Update mirror with remote changes |
+| `git push --mirror <url>` | Push all refs (branches, tags) to a new remote |
+| `git remote add mirror <url>` | Add a second remote as a mirror |
+| `git fetch --all` | Fetch from all remotes |
+| `git push --all <remote>` | Push all branches |
+| `git push --tags <remote>` | Push all tags |

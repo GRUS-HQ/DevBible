@@ -1,80 +1,80 @@
 # .NET Developer Growth Path
 
-![Imagem](../images/dotnet-growth-path.jfif)
+![Image](../images/dotnet-growth-path.jfif)
 
-O que esperar e o que aprender em cada fase da carreira com .NET.
+What to expect and what to learn at each stage of a .NET career.
 
-## Índice
+## Index
 
-- [Júnior (0-2 anos)](#júnior-0-2-anos)
-- [Pleno / Middle (2-5 anos)](#pleno--middle-2-5-anos)
-- [Sénior (5-8 anos)](#sénior-5-8-anos)
-- [Arquiteto (8+ anos)](#arquiteto-8-anos)
-- [Ferramentas e Tecnologias Chave](#ferramentas-e-tecnologias-chave)
+- [Junior (0-2 years)](#junior-0-2-years)
+- [Mid-Level / Middle (2-5 years)](#mid-level--middle-2-5-years)
+- [Senior (5-8 years)](#senior-5-8-years)
+- [Architect (8+ years)](#architect-8-years)
+- [Key Tools and Technologies](#key-tools-and-technologies)
 
-## Júnior (0-2 anos)
-Foco em dominar a linguagem e os fundamentos.
-- C# em profundidade e Programação Orientada a Objetos (OOP)
-- Coleções e LINQ
+## Junior (0-2 years)
+Focus on mastering the language and fundamentals.
+- C# in depth and Object-Oriented Programming (OOP)
+- Collections and LINQ
 - `async`/`await`
-- Tratamento de exceções
-- Construção de APIs (Controllers ou Minimal APIs)
-- EF Core e SQL
-- Configuração e Injeção de Dependências (DI)
-- Validação e mapeamento
-- Git, debugging e leitura de logs
-- Ler código que não escreveste
+- Exception handling
+- Building APIs (Controllers or Minimal APIs)
+- EF Core and SQL
+- Configuration and Dependency Injection (DI)
+- Validation and mapping
+- Git, debugging, and reading logs
+- Reading code you did not write
 
-## Pleno / Middle (2-5 anos)
-Foco em performance, arquitetura e qualidade de código.
+## Mid-Level / Middle (2-5 years)
+Focus on performance, architecture, and code quality.
 - `IQueryable` vs `IEnumerable`
-- Cancellation tokens e deadlocks
-- Relações no EF Core e performance de queries
-- Índices SQL e planos de execução
-- SOLID e padrões de design comuns
-- Arquitetura em camadas (Clean Architecture ou Vertical Slice)
-- Autenticação e autorização
-- Middleware, filtros e validação
-- Ciclos de vida (lifetimes) da Injeção de Dependências
-- Caching e background jobs
-- Logging estruturado
-- Testes de integração e Docker
+- Cancellation tokens and deadlocks
+- EF Core relations and query performance
+- SQL indexes and execution plans
+- SOLID and common design patterns
+- Layered architecture (Clean Architecture or Vertical Slice)
+- Authentication and authorization
+- Middleware, filters, and validation
+- Dependency Injection lifetimes
+- Caching and background jobs
+- Structured logging
+- Integration tests and Docker
 
-## Sénior (5-8 anos)
-Foco em produção, trade-offs e sistemas distribuídos.
-- Profiling de performance e memória
-- Concorrência e thread safety
-- Mensageria com RabbitMQ, Kafka ou Azure Service Bus
-- Retries, timeouts e circuit breakers
-- Observabilidade com OpenTelemetry
-- CQRS e padrões orientados a eventos
-- Transações e conflitos de concorrência
-- Segurança: OWASP e gestão de segredos
-- CI/CD e deploy na cloud
-- Monólitos modulares e padrões táticos de DDD
-- Code reviews e mentoria
+## Senior (5-8 years)
+Focus on production, trade-offs, and distributed systems.
+- Performance and memory profiling
+- Concurrency and thread safety
+- Messaging with RabbitMQ, Kafka, or Azure Service Bus
+- Retries, timeouts, and circuit breakers
+- Observability with OpenTelemetry
+- CQRS and event-oriented patterns
+- Transactions and concurrency conflicts
+- Security: OWASP and secret management
+- CI/CD and cloud deployment
+- Modular monoliths and DDD tactical patterns
+- Code reviews and mentoring
 
-## Arquiteto (8+ anos)
-Foco em decisões de alto nível e visão de negócio.
-- Desenho de sistemas para escala e fiabilidade
-- Monólito vs Monólito Modular vs Microserviços
-- Bounded contexts e mapeamento de contexto (DDD)
-- Consistência, idempotência e sagas
-- Requisitos não-funcionais
-- ADRs (Architecture Decision Records) e diagramas C4
-- Planos de migração e modernização
-- Trade-offs de custos na cloud
-- Lei de Conway e topologias de equipas
-- Explicar trade-offs técnicos para o negócio
+## Architect (8+ years)
+Focus on high-level decisions and business vision.
+- Designing systems for scale and reliability
+- Monolith vs Modular Monolith vs Microservices
+- Bounded contexts and context mapping (DDD)
+- Consistency, idempotency, and sagas
+- Non-functional requirements
+- ADRs (Architecture Decision Records) and C4 diagrams
+- Migration and modernization plans
+- Cloud cost trade-offs
+- Conway's Law and team topologies
+- Explaining technical trade-offs to the business
 
-## Ferramentas e Tecnologias Chave
+## Key Tools and Technologies
 - **Cloud:** Microsoft Azure, AWS, Google Cloud
-- **Contentores:** Docker, Kubernetes, .NET Aspire
-- **Bases de Dados:** EF Core / Dapper, PostgreSQL, SQL Server, Redis
-- **Mensageria:** RabbitMQ, Kafka, Azure Service Bus, MassTransit
-- **Bibliotecas Core:** Polly, FluentValidation, SignalR, Quartz.NET
-- **Observabilidade:** OpenTelemetry, Grafana, Prometheus, Datadog
-- **Testes:** xUnit, Testcontainers, Playwright
+- **Containers:** Docker, Kubernetes, .NET Aspire
+- **Databases:** EF Core / Dapper, PostgreSQL, SQL Server, Redis
+- **Messaging:** RabbitMQ, Kafka, Azure Service Bus, MassTransit
+- **Core Libraries:** Polly, FluentValidation, SignalR, Quartz.NET
+- **Observability:** OpenTelemetry, Grafana, Prometheus, Datadog
+- **Testing:** xUnit, Testcontainers, Playwright
 - **CI/CD:** GitHub Actions, Azure DevOps, GitLab CI/CD, TeamCity
 
 
@@ -82,100 +82,59 @@ Foco em decisões de alto nível e visão de negócio.
 
 # Entity Framework Core (Performance)
 
-Armadilhas comuns de performance no EF Core e como resolv
-ê
--las.
+Common EF Core performance pitfalls and how to solve them.
 
-## O Problema do N+1 e Execu
-ç
-ã
-o Diferida (Deferred Execution)
+## The N+1 Problem and Deferred Execution
 
-O LINQ usa **execu
-ç
-ã
-o diferida**. Isto significa que uma query como `var lista = context.Clientes.Where(x => x.Ativo);` **n
-ã
-o vai ao banco de dados** naquele momento. Ela s
-ó
- 
-é
- executada quando voc
-ê
- itera sobre os dados (ex: num `foreach`, ou ao chamar `.ToList()`).
+LINQ uses **deferred execution**. This means that a query like `var list = context.Clients.Where(x => x.IsActive);` **does not hit the database** at that moment. It is only executed when you iterate over the data (e.g., in a `foreach`, or when calling `.ToList()`).
 
-### O Erro Cl
-á
-ssico
-Se voc
-ê
- fizer isto dentro de um loop, o EF Core vai enviar uma query para o banco **para cada itera
-ç
-ã
-o**:
+### The Classic Mistake
+If you do this inside a loop, EF Core sends a query to the database **for each iteration**:
 
 ```csharp
-// ❌ ERRADO: Isto dispara 4.000 queries no banco!
-var clientes = context.Clientes;
-foreach (var cliente in clientes)
+// ❌ WRONG: This fires 4,000 queries to the database!
+var clients = context.Clients;
+foreach (var client in clients)
 {
-    // O EF Core executa um SELECT para cada cliente aqui
-    var encomendas = context.Encomendas.Where(e => e.ClienteId == cliente.Id).ToList(); 
+    // EF Core runs a SELECT for each client here
+    var orders = context.Orders.Where(o => o.ClientId == client.Id).ToList();
 }
 ```
 
-### A Solu
-ç
-ã
-o
-Carregar os dados de uma vez usando `.Include()` (para navega
-ç
-ã
-o) ou projetando os dados com `.Select()`.
+### The Solution
+Load the data at once using `.Include()` (for navigation) or by projecting the data with `.Select()`.
 
 ```csharp
-// ✅ CERTO: Uma 
-ú
-nica query ao banco
-var clientesComEncomendas = context.Clientes
-    .Include(c => c.Encomendas)
+// ✅ CORRECT: A single query to the database
+var clientsWithOrders = context.Clients
+    .Include(c => c.Orders)
     .ToList();
 ```
 
-### Regras de Ouro
-- **Nunca** fa
-ç
-as queries dentro de um `foreach` ou `for`.
-- Chama sempre `.ToList()` ou `.ToArray()` **antes** de iterar se precisares dos dados em mem
-ó
-ria.
-- Usa `.AsNoTracking()` para queries de apenas leitura (leituras s
-ã
-o muito mais r
-á
-pidas).
-- Inspeciona sempre o log do SQL gerado pelo EF Core no ambiente de desenvolvimento para ver quantas queries est
-ã
-o a ser disparadas.
+### Golden Rules
+- **Never** run queries inside a `foreach` or `for`.
+- Always call `.ToList()` or `.ToArray()` **before** iterating if you need the data in memory.
+- Use `.AsNoTracking()` for read-only queries (reads are much faster).
+- Always inspect the SQL log generated by EF Core in the development environment to see how many queries are being fired.
 
 ---
 
-## AI Agents & Microsoft .NET Skills
+# AI Agents & Microsoft .NET Skills
 
-![Imagem](../images/dotnet_skills.jfif)
+![Image](../images/dotnet_skills.jfif)
 
-A Microsoft publicou um repositório open-source (dotnet/skills) com **99 skills** e 14 plugins para Agentes de IA (GitHub Copilot, Cursor, Claude Code, etc.).
+Microsoft published an open-source repository (dotnet/skills) with **99 skills** and 14 plugins for AI Agents (GitHub Copilot, Cursor, Claude Code, etc.).
 
-Uma **skill** é uma pasta com instruções que o Agente de IA carrega apenas quando precisa. Escreves os passos uma vez e a IA segue-os sempre.
+A **skill** is a folder with instructions that the AI agent loads only when it needs them. You write the steps once and the AI follows them every time.
 
-### Os 5 Plugins Essenciais
-1. **dotnet-upgrade**: Migra projetos para versões mais recentes (.NET 8 para 10) e ativa *nullable reference types*.
-2. **dotnet-data**: Contém a skill optimizing-ef-core-queries, que deteta queries N+1, escolhe o modo de tracking correto e remove armadilhas de performance no EF Core.
-3. **dotnet-aspnet**: Ajuda a construir endpoints Web API e upload de ficheiros em Minimal APIs da forma correta.
-4. **dotnet-test**: O maior plugin, com 22 skills para executar testes, filtrar e alternar entre frameworks de testes.
-5. **dotnet-ai**: Para construir, depurar e testar servidores MCP (Model Context Protocol) com o SDK C#.
+### The 5 Essential Plugins
+1. **dotnet-upgrade**: Migrates projects to newer versions (.NET 8 to 10) and enables *nullable reference types*.
+2. **dotnet-data**: Contains the optimizing-ef-core-queries skill, which detects N+1 queries, chooses the correct tracking mode, and removes EF Core performance pitfalls.
+3. **dotnet-aspnet**: Helps build Web API endpoints and file upload in Minimal APIs the right way.
+4. **dotnet-test**: The largest plugin, with 22 skills to run tests, filter, and switch between test frameworks.
+5. **dotnet-ai**: For building, debugging, and testing MCP servers (Model Context Protocol) with the C# SDK.
 
-### Boas Práticas
-- **Não instales as 99 skills**: Cada skill adiciona a sua descrição ao contexto do agente. Instala apenas os plugins que correspondem à tua stack.
-- **Cria as tuas próprias skills**: As skills da Microsoft sabem .NET, mas não sabem as regras do *teu* projeto (ex: "não usamos repositórios", "as entidades têm X propriedades"). Cria skills customizadas para o teu estilo.
-- **Sê explícito no prompt**: Em vez de deixar o agente adivinhar, diz qual skill queres usar (ex: "usa a skill de otimização de queries").
+### Best Practices
+- **Do not install all 99 skills**: Each skill adds its description to the agent's context. Install only the plugins that match your stack.
+- **Create your own skills**: Microsoft's skills know .NET, but they do not know *your* project's rules (e.g., "we don't use repositories", "entities have X properties"). Create custom skills for your style.
+- **Be explicit in the prompt**: Instead of letting the agent guess, say which skill you want to use (e.g., "use the query optimization skill").

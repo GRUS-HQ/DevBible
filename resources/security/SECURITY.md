@@ -1,183 +1,180 @@
-# Checklist de Segurança para Developers
+# Security Checklist for Developers
 
-Práticas para desenvolvimento, deploy e revisão de código. Complementa [ARCHITECTURE.md](../architecture/ARCHITECTURE.md), [REST_API.md](../web/REST_API.md), [FRONTEND.md](../web/FRONTEND.md) e [A11Y.md](./A11Y.md).
+Practices for development, deployment, and code review. Complements [ARCHITECTURE.md](../architecture/ARCHITECTURE.md), [API_DESIGN.md](../web/API_DESIGN.md), [FRONTEND.md](../web/FRONTEND.md), and [ANDROID.md](../tools/ANDROID.md).
 
-## Autenticação & Autorização
+## Authentication & Authorization
 
-| Prática | Descrição |
-|---------|-----------|
-| Hash de palavras-passe | Usar bcrypt, Argon2 ou scrypt, nunca MD5/SHA1 |
-| MFA | Exigir autenticação multi-factor em contas sensíveis |
-| JWT | Definir expiração curta, usar refresh tokens, assinar com chave forte |
-| RBAC | Princípio do menor privilégio, negar por defeito |
-| Sessões | Cookies com `HttpOnly`, `Secure`, `SameSite=Strict` |
-| Enumeração de utilizadores | Mensagens genéricas no login ("Credenciais inválidas"), sem revelar se o email existe |
-| Ownership (IDOR) | Validar no backend que o utilizador só acede aos seus recursos; nunca confiar em IDs enviados pelo cliente |
+| Practice | Description |
+|----------|-------------|
+| Password hashing | Use bcrypt, Argon2, or scrypt, never MD5/SHA1 |
+| MFA | Require multi-factor authentication on sensitive accounts |
+| JWT | Set short expiration, use refresh tokens, sign with a strong key |
+| RBAC | Least privilege principle, deny by default |
+| Sessions | Cookies with `HttpOnly`, `Secure`, `SameSite=Strict` |
+| User enumeration | Generic login messages ("Invalid credentials"), without revealing whether the email exists |
+| Ownership (IDOR) | Validate on the backend that the user only accesses their own resources; never trust IDs sent by the client |
 
-## Sessão & Frontend
+## Session & Frontend
 
-| Prática | Descrição |
-|---------|-----------|
-| Expiração no cliente | Timestamp em `localStorage` é apenas UX; a autorização real é valida pelo backend via `exp` do JWT |
-| Limpeza de sessão | Ao expirar ou falhar, remover todos os dados sensíveis: token, IDs, dados de perfil e timestamp |
-| Tokens em URLs | Nunca enviar tokens em query strings, redirects ou logs |
-| `localStorage` | Guardar apenas preferências não sensíveis (tema, idioma), com valores validados; nunca injetar HTML a partir dele |
-| Erros em produção | Error boundaries sem stack traces ou mensagens internas; detalhes apenas no logger |
-| 404 | Devolver status HTTP 404 real, não 200 com conteúdo de erro, e aplicar `noindex` |
-| Clock skew | Comparações de tempo tolerantes a pequenos desvios de fuso horário |
+| Practice | Description |
+|----------|-------------|
+| Client expiration | Timestamp in `localStorage` is only UX; real authorization is validated by the backend via the JWT `exp` |
+| Session cleanup | On expiry or failure, remove all sensitive data: token, IDs, profile data, and timestamp |
+| Tokens in URLs | Never send tokens in query strings, redirects, or logs |
+| `localStorage` | Store only non-sensitive preferences (theme, language), with validated values; never inject HTML from it |
+| Production errors | Error boundaries without stack traces or internal messages; details only in the logger |
+| 404 | Return a real HTTP 404 status, not 200 with error content, and apply `noindex` |
+| Clock skew | Time comparisons tolerant to small timezone deviations |
 
 ## Mobile & Android
 
-| Prática | Descrição |
-|---------|-----------|
-| Release | Sem `DEBUG`, com minify/shrink e assinatura de release |
-| Backup | `allowBackup=false` ou regras que excluam dados sensíveis |
-| Logs | Desativar BODY/headers em release; nunca registar tokens |
-| Segredos no APK | Tratar chaves do cliente como públicas; não autorizar operações sensíveis |
-| Auth | Enviar o token do utilizador e validar no servidor; evitar bearer estático |
-| Rede | Bloquear cleartext e definir URLs de produção |
+| Practice | Description |
+|----------|-------------|
+| Release | No `DEBUG`, with minify/shrink and release signing |
+| Backup | `allowBackup=false` or rules that exclude sensitive data |
+| Logs | Disable BODY/headers in release; never log tokens |
+| Secrets in the APK | Treat client keys as public; do not authorize sensitive operations |
+| Auth | Send the user token and validate it on the server; avoid static bearer |
+| Network | Block cleartext and set production URLs |
 
-Ver [ANDROID.md](../tools/ANDROID.md) para o guia completo.
+See [ANDROID.md](../tools/ANDROID.md) for the complete guide.
 
 ## Firebase & Firestore
 
-| Prática | Descrição |
-|---------|-----------|
-| ID tokens | Validar no servidor com `verifyIdToken` |
-| Rules | Negar por defeito, verificar ownership/roles e testar no emulador |
-| Consultas | Paginar e manter queries compatíveis com as rules |
-| Admin SDK | Apenas no servidor; service account fora do Git |
-| FCM | Validar o destinatário e remover tokens inválidos |
+| Practice | Description |
+|----------|-------------|
+| ID tokens | Validate on the server with `verifyIdToken` |
+| Rules | Deny by default, verify ownership/roles, and test in the emulator |
+| Queries | Paginate and keep queries compatible with the rules |
+| Admin SDK | Server only; service account outside Git |
+| FCM | Validate the recipient and remove invalid tokens |
 
-Ver [FIREBASE.md](../tools/FIREBASE.md) para o guia completo.
+See [FIREBASE.md](../tools/FIREBASE.md) for the complete guide.
 
-## Input & Validação
+## Input & Validation
 
-| Prática | Descrição |
-|---------|-----------|
-| SQL Injection | Usar queries parametrizadas / ORMs, nunca concatenar input |
-| XSS | Escapar output, usar CSP, sanitizar HTML |
-| CSRF | Tokens anti-CSRF em formulários e mutações de estado |
-| Carregamento de ficheiros | Validar MIME type, tamanho, renomear, fora do webroot |
-| Rate Limiting | Limitar pedidos por IP/sessão em endpoints sensíveis |
-| Proteção contra força bruta | Limites por rota (`/login` vs `/signup`), lockout progressivo, CAPTCHA e alertas de tentativas falhadas |
+| Practice | Description |
+|----------|-------------|
+| SQL Injection | Use parameterized queries / ORMs, never concatenate input |
+| XSS | Escape output, use CSP, sanitize HTML |
+| CSRF | Anti-CSRF tokens in forms and state-changing mutations |
+| File uploads | Validate MIME type, size, rename, outside the webroot |
+| Rate Limiting | Limit requests per IP/session on sensitive endpoints |
+| Brute force protection | Per-route limits (`/login` vs `/signup`), progressive lockout, CAPTCHA, and failed-attempt alerts |
 
-## Dados & Segredos
+## Data & Secrets
 
-| Prática | Descrição |
-|---------|-----------|
-| Segredos | Nunca commitar `.env` ou chaves, usar vaults ou env vars |
-| Encriptação | Dados sensíveis encriptados em repouso (AES-256) e em trânsito (TLS 1.2+) |
-| PII | Minimizar dados pessoais armazenados, anonimizar logs |
-| Cópias de segurança | Cópias regulares, testadas, encriptadas e com retenção definida |
-| Registos | Nunca registar palavras-passe, tokens ou dados bancários |
-| Scripts de arranque | Não expor env sensíveis em logs nem usar `shell: true` com input não sanitizado |
+| Practice | Description |
+|----------|-------------|
+| Secrets | Never commit `.env` or keys; use vaults or env vars |
+| Encryption | Sensitive data encrypted at rest (AES-256) and in transit (TLS 1.2+) |
+| PII | Minimize stored personal data, anonymize logs |
+| Backups | Regular, tested, encrypted backups with defined retention |
+| Logs | Never log passwords, tokens, or banking data |
+| Startup scripts | Do not expose sensitive env vars in logs or use `shell: true` with unsanitized input |
 
-## Licenciamento & Conteúdo
+## Licensing & Content
 
-| Prática | Descrição |
-|---------|-----------|
-| Dados de terceiros | Confirmar direitos de uso antes de versionar dados, imagens ou ficheiros de terceiros |
-| Fontes | Verificar licença de redistribuição (ex.: SIL OFL) e incluir apenas os pesos usados |
-| Peso | Usar `font-display: swap` ou `optional`; evitar centenas de KB por família |
-| Atribuição | Preservar autor e fonte do conteúdo importado |
-| Dados críticos | Validar IDs e mapeamentos (ex.: clubes, categorias) antes de aplicar substituições em massa |
+| Practice | Description |
+|----------|-------------|
+| Third-party data | Confirm usage rights before versioning third-party data, images, or files |
+| Fonts | Check redistribution license (e.g., SIL OFL) and include only the weights used |
+| Weight | Use `font-display: swap` or `optional`; avoid hundreds of KB per family |
+| Attribution | Preserve author and source of imported content |
+| Critical data | Validate IDs and mappings (e.g., clubs, categories) before applying bulk replacements |
 
-## Infraestrutura & Rede
+## Infrastructure & Network
 
-| Prática | Descrição |
-|---------|-----------|
-| DB público | Bases de dados nunca expostas à internet, usar VPC/private network |
-| Portas | Fechar portas desnecessárias, usar security groups restritivos |
-| Dependências | Atualizar regularmente, auditar com `npm audit` / `pip-audit` |
-| Contentores | Imagens minimalistas, sem root, com análise de vulnerabilidades |
-| WAF | Considerar Web Application Firewall para produção |
-| IoT/OT | Atualizar firmware, remover senhas padrão, acesso remoto apenas por VPN |
-| Interfaces de gestão | Nunca expor à internet pública, usar VPN ou rede protegida |
+| Practice | Description |
+|----------|-------------|
+| Public DB | Databases never exposed to the internet; use VPC/private network |
+| Ports | Close unnecessary ports, use restrictive security groups |
+| Dependencies | Update regularly, audit with `npm audit` / `pip-audit` |
+| Containers | Minimal images, no root, with vulnerability scanning |
+| WAF | Consider a Web Application Firewall for production |
+| IoT/OT | Update firmware, remove default passwords, remote access only via VPN |
+| Management interfaces | Never expose to the public internet; use VPN or protected network |
 
 ## Supply Chain & CI/CD
 
-| Prática | Descrição |
-|---------|-----------|
-| Runtime | Usar versões LTS e alinhar o campo `engines`; confirmar suporte no ambiente de deploy |
-| Dependências | Correr auditoria após atualizar (Vite, `source-map-js`, etc.) e verificar breaking changes |
-| GitHub Actions | Fixar tags major estáveis (`actions/checkout@v4`) ou, idealmente, um SHA; tags móveis são vetor de supply chain |
-| Permissões do workflow | Menor privilégio: `contents: read` chega para build e testes; não conceder `write` sem necessidade |
-| `GITHUB_TOKEN` | Usar apenas onde necessário e nunca logar em passos de debug |
-| Runners | Manter imagens atualizadas e não perder cobertura de versões suportadas na matriz |
+| Practice | Description |
+|----------|-------------|
+| Runtime | Use LTS versions and align the `engines` field; confirm support in the deploy environment |
+| Dependencies | Run audit after updating (Vite, `source-map-js`, etc.) and check breaking changes |
+| GitHub Actions | Pin stable major tags (`actions/checkout@v4`) or, ideally, a SHA; moving tags are a supply-chain vector |
+| Workflow permissions | Least privilege: `contents: read` is enough for build and tests; do not grant `write` without need |
+| `GITHUB_TOKEN` | Use only where needed and never log it in debug steps |
+| Runners | Keep images updated and do not lose coverage of supported versions in the matrix |
 
-## Build & Repositório
+## Build & Repository
 
-| Prática | Descrição |
-|---------|-----------|
-| `.env.example` | Versionar com placeholders e manter atualizado |
-| Lockfiles | Um por projeto (npm ou pnpm), nunca ambos |
-| Artefactos | Não versionar `.aux`, `.synctex.gz`, `.lck`, `dist/` ou `build/` |
-| Service accounts | Ignorar `admin-sdk.json` e `google-services.json` |
-| Boilerplate | Corrigir nomes de `package.json` e metadata de geradores |
+| Practice | Description |
+|----------|-------------|
+| `.env.example` | Version it with placeholders and keep it updated |
+| Lockfiles | One per project (npm or pnpm), never both |
+| Artifacts | Do not version `.aux`, `.synctex.gz`, `.lck`, `dist/`, or `build/` |
+| Service accounts | Ignore `admin-sdk.json` and `google-services.json` |
+| Boilerplate | Fix `package.json` names and generator metadata |
 
-## SEO, Metadados & PII
+## SEO, Metadata & PII
 
-| Prática | Descrição |
-|---------|-----------|
-| Metadados | `canonical`, Open Graph, JSON-LD e `sitemap.xml` sem URLs temporárias, previews (`deploy-preview-*`) ou rotas removidas |
-| Dados estruturados | JSON-LD sem email, telefone, morada ou dados pessoais não intencionais |
-| `lang` | Sincronizar `<html lang>` com o idioma efetivo da página |
-| CSP e inline | Recalcular o hash de scripts inline (ex.: JSON-LD) ao alterar HTML; validar em staging |
-| Ficheiros públicos | `TASKS.md`, `SITE-REVIEW.md` e README sem notas privadas, prazos, contactos ou IDs de serviços |
-| Documentação de deploy | Sem tokens de build, IDs de site ou variáveis de ambiente reais; usar placeholders |
+| Practice | Description |
+|----------|-------------|
+| Metadata | `canonical`, Open Graph, JSON-LD, and `sitemap.xml` without temporary URLs, previews (`deploy-preview-*`), or removed routes |
+| Structured data | JSON-LD without email, phone, address, or unintentional personal data |
+| `lang` | Sync `<html lang>` with the page's effective language |
+| CSP and inline | Recalculate the hash of inline scripts (e.g., JSON-LD) when changing HTML; validate in staging |
+| Public files | `TASKS.md`, `SITE-REVIEW.md`, and README without private notes, deadlines, contacts, or service IDs |
+| Deploy docs | No build tokens, site IDs, or real environment variables; use placeholders |
 
-## Observabilidade & Resposta
+## Observability & Response
 
-| Prática | Descrição |
-|---------|-----------|
-| Registos estruturados | Logs com contexto (user_id, request_id) para rastrear incidentes |
-| Alertas | Monitorizar logins falhados, spikes de tráfego, erros 5xx |
-| Incident Response | Ter plano definido: deteção → contenção → erradicação → recuperação |
-| Post-mortem | Documentar incidentes e aprender com eles |
+| Practice | Description |
+|----------|-------------|
+| Structured logs | Logs with context (user_id, request_id) to trace incidents |
+| Alerts | Monitor failed logins, traffic spikes, 5xx errors |
+| Incident Response | Have a defined plan: detection → containment → eradication → recovery |
+| Post-mortem | Document incidents and learn from them |
 
-## Checklist Rápido Pré-Deploy
+## Quick Pre-Deploy Checklist
 
-- [ ] Sem segredos no código
-- [ ] HTTPS em todo o lado
-- [ ] Headers de segurança (HSTS, X-Frame-Options, CSP)
-- [ ] Rate limiting ativo
-- [ ] DB não pública
-- [ ] Dependências atualizadas
-- [ ] Logs sem dados sensíveis
-- [ ] Backup testado
-- [ ] Sem stack traces expostos em produção
-- [ ] 404 devolve status real e `noindex`
-- [ ] `localStorage` sem dados sensíveis
-- [ ] Tokens nunca em URLs ou logs
-- [ ] Hashes de CSP atualizados após alterar HTML inline
-- [ ] Ações de CI fixadas e com permissões mínimas
-- [ ] Metadados e sitemap sem URLs temporárias ou PII
-- [ ] Licenças de conteúdo e fontes verificadas
-- [ ] Release mobile sem `DEBUG` e com backup desativado
-- [ ] Firestore Rules testadas e deny-by-default
-- [ ] `.env.example` atualizado e `.env` ignorado
-- [ ] Um único lockfile por projeto
+- [ ] No secrets in code
+- [ ] HTTPS everywhere
+- [ ] Security headers (HSTS, X-Frame-Options, CSP)
+- [ ] Rate limiting enabled
+- [ ] DB not public
+- [ ] Dependencies updated
+- [ ] Logs without sensitive data
+- [ ] Backup tested
+- [ ] No stack traces exposed in production
+- [ ] 404 returns real status and `noindex`
+- [ ] `localStorage` without sensitive data
+- [ ] Tokens never in URLs or logs
+- [ ] CSP hashes updated after changing inline HTML
+- [ ] CI actions pinned and with minimal permissions
+- [ ] Metadata and sitemap without temporary URLs or PII
+- [ ] Content and font licenses verified
+- [ ] Mobile release without `DEBUG` and with backup disabled
+- [ ] Firestore Rules tested and deny-by-default
+- [ ] `.env.example` updated and `.env` ignored
+- [ ] One lockfile per project
 
-## Diretrizes para Contribuidores
+## Guidelines for Contributors
 
-- Confirma que os guias não incluem credenciais, tokens, chaves de API ou URLs internas, usa sempre placeholders genéricos nos exemplos.
-- Verifica se os exemplos não expõem caminhos absolutos do ambiente local nem referências a repositórios privados.
-- Conteúdo temporário não deve ser publicado, usa a pasta `toBeOrganized/` para rascunhos ou adiciona-a ao `.gitignore`.
-- Não incluir alterações de código nas contribuições de documentação.
-- Separa alterações de segurança ou configuração de alterações de documentação em commits distintos, para permitir reversão isolada.
-- Ficheiros internos versionados (`TASKS.md`, `SITE-REVIEW.md`) não devem expor prioridades, prazos pessoais ou notas privadas se o repositório for público.
-- Confirma os direitos de uso de dados e imagens de terceiros antes de os versionar.
-- Exemplos de código não devem apresentar antipadrões como recomendados (eval, innerHTML com input não sanitizado, CORS * com credenciais, Firebase permissivo, segredos em NEXT_PUBLIC_*).
+- Confirm that the guides do not include credentials, tokens, API keys, or internal URLs; always use generic placeholders in examples.
+- Check that examples do not expose absolute paths from the local environment or references to private repositories.
+- Temporary content should not be published; use the `toBeOrganized/` folder for drafts or add it to `.gitignore`.
+- Do not include code changes in documentation contributions.
+- Separate security or configuration changes from documentation changes in distinct commits, to allow isolated reversion.
+- Versioned internal files (`TASKS.md`, `SITE-REVIEW.md`) must not expose priorities, personal deadlines, or private notes if the repository is public.
+- Confirm usage rights for third-party data and images before versioning them.
+- Code examples must not present anti-patterns as recommended (eval, innerHTML with unsanitized input, CORS * with credentials, permissive Firebase, secrets in NEXT_PUBLIC_*).
 
-## Ver também
+## See also
 
-- [ARCHITECTURE.md](../architecture/ARCHITECTURE.md) — camadas e isolamento de responsabilidades
-- [REST_API.md](../web/REST_API.md) — autenticação e boas práticas de endpoints
-- [FRONTEND.md](../web/FRONTEND.md) — estrutura de projeto frontend
-- [NEXTJS.md](../web/FRONTEND.md) — Next.js, caching e headers
-- [NODE_API.md](../web/NODE_API.md) — hardening de APIs Express
-- [ANDROID.md](../tools/ANDROID.md) — arquitetura e release Android
-- [FIREBASE.md](../tools/FIREBASE.md) — Auth, Firestore Rules e FCM
-- [CODE_REVIEW.md](../CODE_REVIEW.md) — checklist de revisão de PR
-- [A11Y.md](./A11Y.md) — acessibilidade e qualidade de interface
+- [ARCHITECTURE.md](../architecture/ARCHITECTURE.md) — layers and separation of concerns
+- [API_DESIGN.md](../web/API_DESIGN.md) — authentication and endpoint best practices
+- [FRONTEND.md](../web/FRONTEND.md) — frontend project structure, Next.js, caching, and headers
+- [ANDROID.md](../tools/ANDROID.md) — Android architecture and release
+- [FIREBASE.md](../tools/FIREBASE.md) — Auth, Firestore Rules, and FCM
+- [CODE_REVIEW.md](../CODE_REVIEW.md) — PR review checklist

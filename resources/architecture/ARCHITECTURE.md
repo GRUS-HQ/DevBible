@@ -1,123 +1,123 @@
-# Arquitetura de Software
+# Software Architecture
 
-Existem vários tipos de arquiteturas de software, cada uma com os seus pontos fortes e contextos de aplicação. A escolha depende sempre das necessidades específicas do projeto, do tamanho da equipa e dos requisitos de escalabilidade.
-
----
-
-## Índice
-
-- [Arquitetura em Camadas](#arquitetura-em-camadas)
-- [Arquitetura MVC (Model-View-Controller)](#arquitetura-mvc-model-view-controller)
-- [Arquitetura de Microserviços](#arquitetura-de-microserviços)
+There are several types of software architecture, each with its own strengths and contexts of use. The choice always depends on the specific needs of the project, team size, and scalability requirements.
 
 ---
 
-## Arquitetura em Camadas
+## Index
 
-Esta arquitetura é uma escolha frequente em softwares de grande escala, pois permite que cada camada seja desenvolvida e mantida de forma independente.
-
-Nesta organização, o código dispõe-se em camadas empilhadas. Na sua versão mais estrita, cada camada só comunica com a camada imediatamente abaixo. No entanto, na prática, muitos projetos adotam uma versão relaxada, onde a camada de apresentação pode chamar a camada de dados diretamente para operações de leitura, sem passar pela lógica de negócio. As camadas mais comuns são:
-
-- **Camada de Apresentação (Presentation Layer)**: é onde se encontra a interface com o utilizador, páginas web, ecrãs de uma aplicação desktop ou mobile. A sua única responsabilidade consiste em mostrar dados e receber o input do utilizador. Não contém regras de negócio.
-- **Camada de Lógica de Negócio (Business Logic Layer)**: também designada como camada de domínio. Aqui residem todas as regras do negócio, por exemplo, *"um utilizador só pode fazer um empréstimo se não tiver livros em atraso"*. É o coração da aplicação.
-- **Camada de Acesso a Dados (Data Access Layer)**: responsável pela comunicação com a base de dados ou com APIs externas. Contém as `queries`, os comandos SQL ou as chamadas a serviços externos. A lógica de negócio não precisa de conhecer os detalhes sobre o armazenamento dos dados.
-- **Camada de Infraestrutura (Cross-cutting)**: atravessa todas as anteriores e fornece funcionalidades transversais, como `logging`, autenticação, autorização e gestão de configurações.
-
-Um exemplo prático: quando um utilizador clica em *"Confirmar Pedido"* na interface (Apresentação), essa ação chega ao `Controller`, que chama a camada de negócio para validar o stock e calcular o total. A camada de negócio, por sua vez, solicita à camada de acesso a dados que guarde o pedido na base de dados.
-
-As principais vantagens são: a separação de responsabilidades (cada camada tem uma função específica), a facilidade em trocar tecnologias (por exemplo, mudar de SQL Server para PostgreSQL afeta apenas a camada de dados) e a simplificação dos testes (podemos testar a lógica de negócio sem recorrer a uma interface ou base de dados real).
+- [Layered Architecture](#layered-architecture)
+- [MVC Architecture (Model-View-Controller)](#mvc-architecture-model-view-controller)
+- [Microservices Architecture](#microservices-architecture)
 
 ---
 
-## Arquitetura MVC (Model-View-Controller)
+## Layered Architecture
 
-Esta arquitetura é muito utilizada em aplicações web que precisam de separar a lógica de negócio da interface do utilizador.
+This architecture is a common choice in large-scale software because it allows each layer to be developed and maintained independently.
 
-O `Model` trata dos dados e da lógica de negócio (embora, em muitas implementações atuais, o `Model` seja anémico e a lógica de negócio esteja em serviços separados), a `View` apresenta a informação ao utilizador, e o `Controller` recebe os `inputs` e coordena as respostas entre o `Model` e a `View`.
+In this organization, code is arranged in stacked layers. In its strictest form, each layer only communicates with the layer immediately below it. In practice, however, many projects adopt a relaxed version where the presentation layer can call the data layer directly for read operations, bypassing business logic. The most common layers are:
 
-Esta arquitetura é adequada para projetos com interfaces dinâmicas, como websites com painéis de administração, e-commerces ou blogs.
+- **Presentation Layer**: where the user interface lives — web pages, desktop or mobile app screens. Its only responsibility is to display data and receive user input. It contains no business rules.
+- **Business Logic Layer**: also known as the domain layer. All business rules live here, for example, *"a user can only take out a loan if they have no overdue books."* It is the heart of the application.
+- **Data Access Layer**: responsible for communicating with the database or external APIs. It contains the `queries`, SQL commands, or calls to external services. Business logic does not need to know the details of how data is stored.
+- **Infrastructure Layer (Cross-cutting)**: spans all of the above and provides cross-cutting functionality such as `logging`, authentication, authorization, and configuration management.
 
-A maior vantagem é que permite alterar a interface sem tocar na lógica de negócio, e vice-versa, o que facilita a manutenção e os testes. No entanto, é preciso ter atenção a um anti-padrão comum: o *"Fat Controller"* (Controller gordo), que ocorre quando colocamos demasiada lógica de negócio ou de validação no `Controller`, em vez de a delegar na camada de modelo ou de serviços.
+A practical example: when a user clicks *"Confirm Order"* in the interface (Presentation), that action reaches the `Controller`, which calls the business layer to validate stock and calculate the total. The business layer, in turn, asks the data access layer to save the order in the database.
+
+The main advantages are: separation of concerns (each layer has a specific function), ease of changing technologies (for example, switching from SQL Server to PostgreSQL affects only the data layer), and simpler testing (we can test business logic without relying on a real interface or database).
 
 ---
 
-## Arquitetura de Microserviços
+## MVC Architecture (Model-View-Controller)
 
-Esta arquitetura é recomendada para sistemas grandes e complexos que necessitam de escalar de forma independente.
+This architecture is widely used in web applications that need to separate business logic from the user interface.
 
-Em vez de uma aplicação única (monólito), cada funcionalidade constitui um serviço separado, e estes serviços comunicam entre si através de APIs.
+The `Model` handles data and business logic (although in many current implementations the `Model` is anemic and business logic lives in separate services), the `View` presents information to the user, and the `Controller` receives `inputs` and coordinates responses between the `Model` and the `View`.
 
-Este modelo ajusta-se bem quando uma equipa grande trabalha no mesmo projeto, quando certas partes do sistema têm necessidades de recursos muito diferentes, ou quando é necessário fazer o `deploy` de funcionalidades específicas sem afetar o sistema no seu todo.
+This architecture is suitable for projects with dynamic interfaces, such as websites with admin panels, e-commerce sites, or blogs.
 
-Cada microserviço pode ser escrito numa linguagem diferente e pode usar a base de dados que melhor se adapta ao seu propósito.
+The biggest advantage is that it lets you change the interface without touching business logic, and vice versa, which makes maintenance and testing easier. However, watch out for a common anti-pattern: the *"Fat Controller"*, which happens when too much business or validation logic is placed in the `Controller` instead of being delegated to the model layer or services.
 
-**Desvantagens a considerar:** esta arquitetura introduz uma complexidade acrescida. É necessário gerir a latência da rede, lidar com a consistência eventual dos dados, orquestrar transações distribuídas e suportar custos mais elevados de infraestrutura e de `DevOps`. Não é uma solução adequada para projetos pequenos ou para equipas sem experiência em sistemas distribuídos.
+---
+
+## Microservices Architecture
+
+This architecture is recommended for large, complex systems that need to scale independently.
+
+Instead of a single application (monolith), each feature is a separate service, and these services communicate with each other through APIs.
+
+This model fits well when a large team works on the same project, when certain parts of the system have very different resource needs, or when it is necessary to `deploy` specific features without affecting the system as a whole.
+
+Each microservice can be written in a different language and can use the database that best suits its purpose.
+
+**Disadvantages to consider:** this architecture introduces added complexity. You need to manage network latency, deal with eventual data consistency, orchestrate distributed transactions, and support higher infrastructure and `DevOps` costs. It is not a suitable solution for small projects or teams without experience in distributed systems.
 
 ---
 
 # Architecture Patterns
 
-Padrões de arquitetura organizados por nível de experiência. Complementa [ARCHITECTURE.md](./ARCHITECTURE.md), [DISTRIBUTED_PATTERNS.md](./DISTRIBUTED_SYSTEMS.md) e [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md).
+Architecture patterns organized by experience level. Complements [ARCHITECTURE.md](./ARCHITECTURE.md), [DISTRIBUTED_SYSTEMS.md](./DISTRIBUTED_SYSTEMS.md), and [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md).
 
-## Índice
+## Index
 
-- [Júnior — estrutura e fluxo](#júnior--estrutura-e-fluxo)
-- [Médio — ligar partes e manter a correr](#médio--ligar-partes-e-manter-a-correr)
-- [Sénior — trade-offs e consequências](#sénior--trade-offs-e-consequências)
-- [Evolução típica](#evolução-típica)
+- [Junior — structure and flow](#junior--structure-and-flow)
+- [Mid-level — connecting parts and keeping it running](#mid-level--connecting-parts-and-keeping-it-running)
+- [Senior — trade-offs and consequences](#senior--trade-offs-and-consequences)
+- [Typical evolution](#typical-evolution)
 
-## Júnior — estrutura e fluxo
+## Junior — structure and flow
 
-Padrões que ensinam estrutura e fluxo de dados.
+Patterns that teach structure and data flow.
 
-1. **Monolith** — um deployable, fácil de construir e depurar
-2. **Client-Server** — a API é o contrato entre os dois
+1. **Monolith** — one deployable, easy to build and debug
+2. **Client-Server** — the API is the contract between the two
 3. **Layered Architecture** — UI, Application, Domain, Infrastructure
-4. **Vertical Slice** — todo o código de uma feature vive junto
-5. **CRUD** — base da maioria dos sistemas de negócio
-6. **Request-Response** — chamadas HTTP simples, fáceis de rastrear
+4. **Vertical Slice** — all code for a feature lives together
+5. **CRUD** — the basis of most business systems
+6. **Request-Response** — simple HTTP calls, easy to trace
 
-## Médio — ligar partes e manter a correr
+## Mid-level — connecting parts and keeping it running
 
-Padrões que ligam partes de um sistema e o mantêm a correr.
+Patterns that connect parts of a system and keep it running.
 
-1. **Modular Monolith** — fronteiras claras entre módulos, um deployable
-2. **API Gateway** — ponto único de entrada para routing, auth, rate limit
-3. **Event-Driven Architecture** — serviços comunicam por eventos assíncronos
-4. **Publish/Subscribe** — um evento, muitos consumidores
-5. **Point-to-Point Queues** — uma mensagem, um consumidor, entrega fiável
-6. **Outbox Pattern** — guardar dados e evento na mesma transação
-7. **CQRS** — separar modelos de leitura e escrita quando a carga difere
-8. **Read Replicas** — escalar leituras e melhorar disponibilidade
-9. **Circuit Breaker** — parar de chamar um serviço que falha repetidamente
-10. **Retry with Backoff** — recuperar de falhas curtas de rede
-11. **Cache-Aside** — ler da cache, com fallback para a base de dados
-12. **Idempotency** — o mesmo pedido duas vezes dá um resultado
+1. **Modular Monolith** — clear boundaries between modules, one deployable
+2. **API Gateway** — single entry point for routing, auth, rate limiting
+3. **Event-Driven Architecture** — services communicate through asynchronous events
+4. **Publish/Subscribe** — one event, many consumers
+5. **Point-to-Point Queues** — one message, one consumer, reliable delivery
+6. **Outbox Pattern** — store data and event in the same transaction
+7. **CQRS** — separate read and write models when load differs
+8. **Read Replicas** — scale reads and improve availability
+9. **Circuit Breaker** — stop calling a service that keeps failing
+10. **Retry with Backoff** — recover from short network failures
+11. **Cache-Aside** — read from cache, with fallback to the database
+12. **Idempotency** — the same request twice produces one result
 
-## Sénior — trade-offs e consequências
+## Senior — trade-offs and consequences
 
-Padrões onde o custo e o benefício têm de ser pesados.
+Patterns where cost and benefit must be weighed.
 
-1. **Strangler Fig** — substituir um sistema legado peça a peça
-2. **Saga** — transações distribuídas com passos de compensação
-3. **Event Sourcing** — guardar cada alteração como um evento
-4. **Anti-Corruption Layer** — manter modelos externos fora do domínio
-5. **Backend for Frontend** — uma API moldada a cada cliente
-6. **Sidecar** — logging, segurança e rede fora do código da app
-7. **Service Discovery** — serviços encontram-se entre si à escala
-8. **Sharding** — dividir dados para escalar escritas
-9. **Replication vs Sharding** — consistência vs disponibilidade, latência vs correção
-10. **Quando NÃO usar um padrão** — microserviços cedo demais, CQRS sem necessidade
-11. **Caminhos de evolução** — Monolith -> Modular Monolith -> Microservices
+1. **Strangler Fig** — replace a legacy system piece by piece
+2. **Saga** — distributed transactions with compensation steps
+3. **Event Sourcing** — store every change as an event
+4. **Anti-Corruption Layer** — keep external models out of the domain
+5. **Backend for Frontend** — an API shaped for each client
+6. **Sidecar** — logging, security, and networking outside app code
+7. **Service Discovery** — services find each other at scale
+8. **Sharding** — split data to scale writes
+9. **Replication vs Sharding** — consistency vs availability, latency vs correctness
+10. **When NOT to use a pattern** — microservices too early, CQRS without need
+11. **Evolution paths** — Monolith -> Modular Monolith -> Microservices
 
-## Evolução típica
+## Typical evolution
 
 Monolith -> Modular Monolith -> Microservices
 
-A maioria dos sistemas não precisa de microserviços. Começa simples, extrai módulos com fronteiras claras, e só divide em serviços quando houver uma razão concreta (escala, equipas, deploys independentes).
+Most systems do not need microservices. Start simple, extract modules with clear boundaries, and only split into services when there is a concrete reason (scale, teams, independent deploys).
 
-## Ver também
+## See also
 
-- [ARCHITECTURE.md](./ARCHITECTURE.md) — camadas, MVC, microserviços
-- [DISTRIBUTED_PATTERNS.md](./DISTRIBUTED_SYSTEMS.md) — 12 padrões de sistemas distribuídos
-- [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md) — fundamentos de escalabilidade
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — layers, MVC, microservices
+- [DISTRIBUTED_SYSTEMS.md](./DISTRIBUTED_SYSTEMS.md) — 12 distributed systems patterns
+- [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md) — scalability fundamentals

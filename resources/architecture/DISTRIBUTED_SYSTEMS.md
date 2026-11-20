@@ -1,12 +1,12 @@
-# Padrões de Sistemas Distribuídos
+# Distributed Systems Patterns
 
-12 padrões que aparecem com frequência em entrevistas de arquitetura e em sistemas reais. Para cada um: o que é, quando usar e qual o custo (trade-off).
+12 patterns that appear frequently in architecture interviews and real systems. For each one: what it is, when to use it, and the cost (trade-off).
 
-> Regra de ouro: nenhum padrão é gratuito. Saber dizer **quando não usar** vale tanto como saber quando usar.
+> Golden rule: no pattern is free. Knowing how to say **when not to use** one is worth as much as knowing when to use it.
 
 ---
 
-## Índice
+## Index
 
 - [1. API Gateway](#1-api-gateway)
 - [2. Service Discovery](#2-service-discovery)
@@ -25,151 +25,150 @@
 
 ## 1. API Gateway
 
-Ponto de entrada único entre os clientes e os serviços internos. Faz routing, autenticação, rate limiting e logging.
+Single entry point between clients and internal services. Handles routing, authentication, rate limiting, and logging.
 
-**Usar quando:** vários serviços precisam de ser expostos através de um único URL.
-**Trade-off:** é um ponto único de falha e pode tornar-se um gargalo; exige redundância.
+**Use when:** multiple services need to be exposed through a single URL.
+**Trade-off:** it is a single point of failure and can become a bottleneck; it requires redundancy.
 
 ---
 
 ## 2. Service Discovery
 
-Os serviços registam-se num registry e encontram-se uns aos outros por nome, em vez de terem IPs fixos no código.
+Services register in a registry and find each other by name, instead of having fixed IPs in code.
 
-**Usar quando:** o número de instâncias muda (autoscaling) e os IPs são dinâmicos.
-**Trade-off:** mais uma peça de infraestrutura para manter; o registry tem de ser altamente disponível.
+**Use when:** the number of instances changes (autoscaling) and IPs are dynamic.
+**Trade-off:** another infrastructure piece to maintain; the registry must be highly available.
 
 ---
 
 ## 3. Point-to-Point Async
 
-Um serviço envia uma mensagem para uma fila e um único consumidor a processa ao seu próprio ritmo.
+A service sends a message to a queue and a single consumer processes it at its own pace.
 
-**Usar quando:** há tarefas em background ou picos de tráfego que não devem bloquear o pedido original.
-**Trade-off:** processamento eventual; é preciso lidar com duplicados (idempotência) e mensagens mortas.
+**Use when:** there are background tasks or traffic spikes that should not block the original request.
+**Trade-off:** eventual processing; you must handle duplicates (idempotency) and dead messages.
 
 ---
 
 ## 4. Publish/Subscribe
 
-Um publisher publica um evento num broker e vários subscribers reagem de forma independente.
+A publisher publishes an event to a broker and multiple subscribers react independently.
 
-**Usar quando:** um evento deve desencadear trabalho em vários serviços (ex.: `OrderPlaced` → email, stock, faturação).
-**Trade-off:** difícil saber quem consome o quê; o contrato do evento passa a ser uma API pública.
+**Use when:** an event should trigger work in multiple services (e.g., `OrderPlaced` → email, stock, billing).
+**Trade-off:** it is hard to know who consumes what; the event contract becomes a public API.
 
 ---
 
 ## 5. Outbox Pattern
 
-O evento é gravado numa tabela *outbox* na **mesma transação** que altera os dados. Um worker publica-o depois.
+The event is written to an *outbox* table in the **same transaction** that changes the data. A worker publishes it later.
 
-**Usar quando:** perder um evento não é uma opção (ex.: pagamentos).
-**Trade-off:** latência extra e complexidade de limpeza da tabela; o consumidor tem de ser idempotente.
+**Use when:** losing an event is not an option (e.g., payments).
+**Trade-off:** extra latency and table cleanup complexity; the consumer must be idempotent.
 
 ---
 
 ## 6. Saga Pattern
 
-Divide uma transação distribuída em transações locais. Se um passo falha, executam-se ações de compensação para desfazer os anteriores.
+Divides a distributed transaction into local transactions. If a step fails, compensation actions are executed to undo the previous ones.
 
-**Usar quando:** o processo atravessa vários serviços (ex.: encomenda → pagamento → envio).
-**Trade-off:** não há isolamento ACID; o estado intermédio é visível e as compensações têm de ser desenhadas.
+**Use when:** the process spans multiple services (e.g., order → payment → shipping).
+**Trade-off:** there is no ACID isolation; intermediate state is visible and compensations must be designed.
 
 ---
 
 ## 7. CQRS
 
-Separa os modelos de escrita (commands) dos modelos de leitura (queries).
+Separates the write models (commands) from the read models (queries).
 
-**Usar quando:** leituras e escritas têm cargas ou formatos muito diferentes.
-**Trade-off:** dois modelos para manter e consistência eventual entre eles.
+**Use when:** reads and writes have very different loads or shapes.
+**Trade-off:** two models to maintain and eventual consistency between them.
 
 ---
 
 ## 8. Sharding
 
-Divide os dados horizontalmente por uma *shard key* por várias bases de dados.
+Divides data horizontally by a *shard key* across multiple databases.
 
-**Usar quando:** uma única base de dados já não aguenta o volume ou a carga de escrita.
-**Trade-off:** consultas entre shards tornam-se caras e re-sharding é doloroso; escolher bem a chave é crítico.
+**Use when:** a single database can no longer handle the volume or write load.
+**Trade-off:** cross-shard queries become expensive and re-sharding is painful; choosing the key well is critical.
 
 ---
 
 ## 9. Replication
 
-Cópias dos dados em vários nós. O primário recebe escritas, as réplicas servem leituras.
+Copies of data on multiple nodes. The primary receives writes, the replicas serve reads.
 
-**Usar quando:** precisas de alta disponibilidade ou de mais capacidade de leitura.
-**Trade-off:** replicação é assíncrona por defeito (dados desatualizados nas réplicas) e há conflitos a resolver.
+**Use when:** you need high availability or more read capacity.
+**Trade-off:** replication is asynchronous by default (stale data on replicas) and there are conflicts to resolve.
 
 ---
 
 ## 10. Sidecar Pattern
 
-Um contentor auxiliar ao lado da aplicação (logging, monitoring, proxy de rede, service mesh).
+An auxiliary container next to the application (logging, monitoring, network proxy, service mesh).
 
-**Usar quando:** serviços em linguagens diferentes precisam das mesmas funcionalidades de infraestrutura.
-**Trade-off:** mais recursos consumidos e mais peças para operar.
+**Use when:** services in different languages need the same infrastructure features.
+**Trade-off:** more resources consumed and more pieces to operate.
 
 ---
 
 ## 11. Strangler Fig Pattern
 
-Substitui um sistema legado peça por peça: o novo sistema fica à frente do antigo até o antigo poder ser desligado.
+Replaces a legacy system piece by piece: the new system sits in front of the old one until the old one can be turned off.
 
-**Usar quando:** uma reescrita total (big bang) é demasiado arriscada.
-**Trade-off:** durante a migração convivem dois sistemas; é preciso routing e sincronização de dados.
+**Use when:** a full rewrite (big bang) is too risky.
+**Trade-off:** during migration two systems coexist; you need routing and data synchronization.
 
 ---
 
 ## 12. Anti-Corruption Layer
 
-Camada de tradução entre o teu domínio e um sistema externo ou legado.
+Translation layer between your domain and an external or legacy system.
 
-**Usar quando:** um modelo de terceiros ou legado ameaça infiltrar-se no teu domínio.
-**Trade-off:** código de mapeamento extra e um ponto de manutenção sempre que o externo muda.
-
----
-
-## Ver também
-
-- [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md) — fundamentos (CAP, caching, filas, idempotência)
-- [DISTRIBUTED_ALGORITHMS.md](./DISTRIBUTED_SYSTEMS.md) — algoritmos e estruturas (consistent hashing, Raft, LSMT, Bloom filter, etc.)
-- [ARCHITECTURE.md](./ARCHITECTURE.md) — camadas, MVC e microserviços
-- [PROJECTS.md](../career/PROJECTS.md) — projetos onde aplicar estes padrões
-
+**Use when:** a third-party or legacy model threatens to leak into your domain.
+**Trade-off:** extra mapping code and a maintenance point whenever the external system changes.
 
 ---
 
-# Algoritmos e Estruturas de Sistemas Distribuídos
+## See also
 
-12 algoritmos e estruturas que aparecem por trás de sistemas reais, agrupados pela função que desempenham. Para cada um: o problema que resolve, como funciona, o trade-off e onde aparece em produção.
+- [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md) — fundamentals (CAP, caching, queues, idempotency)
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — layers, MVC, and microservices
+- [PROJECTS.md](../career/PROJECTS.md) — projects where to apply these patterns
 
-> Regra de ouro: saber o nome vale pouco. Interessa saber o problema, o mecanismo e o custo.
 
 ---
 
-## Índice
+# Distributed Systems Algorithms and Data Structures
 
-### Distribuir
+12 algorithms and data structures that appear behind real systems, grouped by the function they perform. For each one: the problem it solves, how it works, the trade-off, and where it appears in production.
+
+> Golden rule: knowing the name is worth little. What matters is knowing the problem, the mechanism, and the cost.
+
+---
+
+## Index
+
+### Distribute
 
 - [1. Consistent Hashing](#1-consistent-hashing)
 - [2. Gossip Protocol](#2-gossip-protocol)
 - [3. Snowflake ID](#3-snowflake-id)
 
-### Armazenar
+### Store
 
 - [4. LSM Tree](#4-lsm-tree)
 - [5. Write-Ahead Log](#5-write-ahead-log)
 - [6. Inverted Index](#6-inverted-index)
 
-### Verificar
+### Verify
 
 - [7. Bloom Filter](#7-bloom-filter)
 - [8. Count-Min Sketch](#8-count-min-sketch)
 - [9. Merkle Tree](#9-merkle-tree)
 
-### Concordar
+### Agree
 
 - [10. Raft](#10-raft)
 - [11. Vector Clocks](#11-vector-clocks)
@@ -179,169 +178,168 @@ Camada de tradução entre o teu domínio e um sistema externo ou legado.
 
 ## 1. Consistent Hashing
 
-**Problema:** distribuir chaves por N nós sem remapear tudo quando N muda.
-**Como funciona:** nós e chaves são posicionados num anel de hash; cada chave pertence ao próximo nó no sentido horário. Adicionar um nó move apenas ~1/N das chaves.
-**Trade-off:** a distribuição pode ficar desigual; resolve-se com *virtual nodes*. Rebalanceamento não é instantâneo.
-**Em produção:** DynamoDB, Cassandra.
+**Problem:** distribute keys across N nodes without remapping everything when N changes.
+**How it works:** nodes and keys are placed on a hash ring; each key belongs to the next node clockwise. Adding a node moves only ~1/N of the keys.
+**Trade-off:** distribution can become uneven; solved with *virtual nodes*. Rebalancing is not instant.
+**In production:** DynamoDB, Cassandra.
 
 ---
 
 ## 2. Gossip Protocol
 
-**Problema:** um cluster grande precisa de saber quem está vivo sem depender de um nó central.
-**Como funciona:** cada nó troca estado com pares aleatórios periodicamente; a informação propaga-se de forma exponencial até toda a malha convergir.
-**Trade-off:** convergência eventual (não instantânea), tráfego de rede extra e estado temporariamente divergente.
-**Em produção:** Cassandra, Consul.
+**Problem:** a large cluster needs to know who is alive without depending on a central node.
+**How it works:** each node exchanges state with random peers periodically; information propagates exponentially until the whole mesh converges.
+**Trade-off:** eventual convergence (not instant), extra network traffic, and temporarily divergent state.
+**In production:** Cassandra, Consul.
 
 ---
 
 ## 3. Snowflake ID
 
-**Problema:** gerar IDs únicos e ordenáveis por tempo sem coordenação central.
-**Como funciona:** um inteiro de 64 bits combina timestamp, ID da máquina e número de sequência.
-**Trade-off:** depende de relógios minimamente sincronizados; *clock skew* pode quebrar a ordenação ou gerar duplicados.
-**Em produção:** X (Twitter), Discord.
+**Problem:** generate unique, time-sortable IDs without central coordination.
+**How it works:** a 64-bit integer combines timestamp, machine ID, and sequence number.
+**Trade-off:** depends on minimally synchronized clocks; *clock skew* can break ordering or generate duplicates.
+**In production:** X (Twitter), Discord.
 
 ---
 
 ## 4. LSM Tree
 
-**Problema:** cargas de escrita pesadas, onde uma B-tree paga *random I/O* em cada inserção.
-**Como funciona:** escritas vão para uma *memtable* em RAM e são descarregadas em SSTables ordenadas; leituras procuram na memtable e nas SSTables; *compaction* consolida ficheiros.
-**Trade-off:** leituras mais caras (vários ficheiros a consultar) e *write amplification* na compaction.
-**Em produção:** RocksDB, Cassandra.
+**Problem:** heavy write loads, where a B-tree pays *random I/O* on every insert.
+**How it works:** writes go to an in-memory *memtable* and are flushed to sorted SSTables; reads check the memtable and the SSTables; *compaction* consolidates files.
+**Trade-off:** more expensive reads (multiple files to check) and *write amplification* during compaction.
+**In production:** RocksDB, Cassandra.
 
 ---
 
 ## 5. Write-Ahead Log
 
-**Problema:** um crash a meio de uma escrita pode deixar dados corrompidos ou perder alterações.
-**Como funciona:** a intenção é escrita primeiro no log (com `fsync`); só depois é aplicada. Ao reiniciar, o log é reproduzido.
-**Trade-off:** I/O extra por escrita e crescimento do log até ao checkpoint.
-**Em produção:** PostgreSQL, MySQL (InnoDB).
+**Problem:** a crash in the middle of a write can corrupt data or lose changes.
+**How it works:** the intent is written first to the log (with `fsync`); only then is it applied. On restart, the log is replayed.
+**Trade-off:** extra I/O per write and log growth until checkpoint.
+**In production:** PostgreSQL, MySQL (InnoDB).
 
 ---
 
 ## 6. Inverted Index
 
-**Problema:** procurar por termos em milhões de documentos sem varrer todos.
-**Como funciona:** mapeia cada termo para a lista de documentos (e posições) que o contêm.
-**Trade-off:** índice grande e caro de atualizar; tokenização e *analyzers* adicionam complexidade.
-**Em produção:** Elasticsearch, Lucene.
+**Problem:** search by terms across millions of documents without scanning all of them.
+**How it works:** maps each term to the list of documents (and positions) that contain it.
+**Trade-off:** large index that is expensive to update; tokenization and *analyzers* add complexity.
+**In production:** Elasticsearch, Lucene.
 
 ---
 
 ## 7. Bloom Filter
 
-**Problema:** evitar leituras em disco para chaves que garantidamente não existem.
-**Como funciona:** um *bit array* com k funções de hash. "Não está" é certo; "está" pode ser falso positivo.
-**Trade-off:** falsos positivos e impossibilidade de remover elementos (sem variantes *counting*).
-**Em produção:** Cassandra, HBase.
+**Problem:** avoid disk reads for keys that definitely do not exist.
+**How it works:** a *bit array* with k hash functions. "Not present" is certain; "present" can be a false positive.
+**Trade-off:** false positives and inability to remove elements (without *counting* variants).
+**In production:** Cassandra, HBase.
 
 ---
 
 ## 8. Count-Min Sketch
 
-**Problema:** contar frequências em streams enormes com memória limitada.
-**Como funciona:** matriz de contadores indexada por várias funções de hash; devolve uma sobre-estimativa da contagem.
-**Trade-off:** erro apenas por excesso e sem lista exata dos itens; não substitui contagens exatas.
-**Em produção:** deteção de *heavy hitters* e tópicos em tendência.
+**Problem:** count frequencies in huge streams with limited memory.
+**How it works:** a matrix of counters indexed by several hash functions; returns an overestimate of the count.
+**Trade-off:** error only by excess and no exact list of items; does not replace exact counts.
+**In production:** *heavy hitters* detection and trending topics.
 
 ---
 
 ## 9. Merkle Tree
 
-**Problema:** comparar réplicas grandes sem transferir todos os dados.
-**Como funciona:** as folhas são hashes dos dados e os nós pais combinam os hashes; comparam-se as raízes e desce-se apenas pelos ramos divergentes.
-**Trade-off:** custo de manter a árvore; brilha em dados imutáveis ou *append-only*.
-**Em produção:** Dynamo, Git.
+**Problem:** compare large replicas without transferring all the data.
+**How it works:** the leaves are hashes of the data and parent nodes combine the hashes; compare the roots and descend only through the divergent branches.
+**Trade-off:** cost of maintaining the tree; shines with immutable or *append-only* data.
+**In production:** Dynamo, Git.
 
 ---
 
 ## 10. Raft
 
-**Problema:** replicar um log e manter os nós de acordo, tolerando falhas.
-**Como funciona:** um líder é eleito por maioria; recebe escritas, replica-as e faz commit quando a maioria confirma. Termos e *heartbeats* gerem eleições.
-**Trade-off:** exige maioria para progredir e o líder é o gargalo das escritas.
-**Em produção:** etcd, Consul.
+**Problem:** replicate a log and keep nodes in agreement while tolerating failures.
+**How it works:** a leader is elected by majority; it receives writes, replicates them, and commits when the majority confirms. Terms and *heartbeats* manage elections.
+**Trade-off:** requires a majority to make progress and the leader is the write bottleneck.
+**In production:** etcd, Consul.
 
 ---
 
 ## 11. Vector Clocks
 
-**Problema:** determinar a causalidade entre escritas concorrentes sem um relógio global.
-**Como funciona:** cada nó mantém um vetor de contadores; a comparação parcial indica "antes", "depois" ou "concorrente".
-**Trade-off:** os metadados crescem com o número de nós e os conflitos têm de ser resolvidos pela aplicação.
-**Em produção:** Riak, Dynamo original.
+**Problem:** determine causality between concurrent writes without a global clock.
+**How it works:** each node keeps a vector of counters; partial comparison indicates "before", "after", or "concurrent".
+**Trade-off:** metadata grows with the number of nodes and conflicts must be resolved by the application.
+**In production:** Riak, original Dynamo.
 
 ---
 
 ## 12. Two-Phase Commit
 
-**Problema:** garantir que vários nós fazem commit ou abortam em conjunto.
-**Como funciona:** o coordenador pede *prepare* a todos (fase 1); se todos responderem OK, envia *commit* (fase 2).
-**Trade-off:** bloqueia se o coordenador falhar, adiciona latência e não lida bem com partições.
-**Em produção:** Spanner, transações XA.
+**Problem:** ensure multiple nodes commit or abort together.
+**How it works:** the coordinator asks all nodes to *prepare* (phase 1); if all answer OK, it sends *commit* (phase 2).
+**Trade-off:** blocks if the coordinator fails, adds latency, and does not handle partitions well.
+**In production:** Spanner, XA transactions.
 
 ---
 
-## Ver também
+## See also
 
-- [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md) — fundamentos (CAP, caching, filas, idempotência)
-- [DISTRIBUTED_PATTERNS.md](./DISTRIBUTED_SYSTEMS.md) — padrões de arquitetura (Saga, CQRS, Outbox)
-- [ARCHITECTURE.md](./ARCHITECTURE.md) — camadas, MVC e microserviços
-
----
-
-**Fonte:** adaptado do post "12 System Design Algorithms in Production" de Arslan Ahmad (DesignGurus.io).
+- [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md) — fundamentals (CAP, caching, queues, idempotency)
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — layers, MVC, and microservices
 
 ---
 
-## Apache Kafka (Problemas Reais)
+**Source:** adapted from the post "12 System Design Algorithms in Production" by Arslan Ahmad (DesignGurus.io).
 
-Os 10 desafios mais comuns em sistemas orientados a eventos com Kafka e como resolvê-los.
+---
 
-### 1. Processamento de Mensagens Duplicadas
-**Problema:** O consumidor recebe o mesmo evento duas vezes.
-**Solução:** Torna o processamento **idempotente**. Usa um ID único no evento e verifica numa base de dados (ou Redis) se esse ID já foi processado antes de executares a ação.
+## Apache Kafka (Real Problems)
 
-### 2. Ordenação de Mensagens
-**Problema:** Eventos de um pedido chegam fora de ordem.
-**Solução:** O Kafka só garante ordem **dentro da mesma partição**. Define uma *Partition Key* (ex: o OrderId) para garantir que todas as mensagens desse pedido vão para a mesma partição.
+The 10 most common challenges in event-driven systems with Kafka and how to solve them.
 
-### 3. Consumer Lag (Atraso)
-**Problema:** Os produtores publicam mais rápido do que os consumidores conseguem processar.
-**Solução:** Aumenta o número de partições no tópico e escala horizontalmente os consumidores. Otimiza o processamento (evita chamadas de rede lentas no loop).
+### 1. Duplicate Message Processing
+**Problem:** The consumer receives the same event twice.
+**Solution:** Make processing **idempotent**. Use a unique ID in the event and check in a database (or Redis) whether that ID has already been processed before executing the action.
 
-### 4. Crash do Consumidor
-**Problema:** O consumidor falha depois de processar a mensagem, mas antes de fazer commit do *offset*.
-**Solução:** O Kafka vai reenviar a mensagem para outro consumidor do grupo. É por isso que o processamento tem de ser idempotente (ver ponto 1).
+### 2. Message Ordering
+**Problem:** Order events arrive out of order.
+**Solution:** Kafka only guarantees order **within the same partition**. Set a *Partition Key* (e.g., the OrderId) to ensure all messages for that order go to the same partition.
 
-### 5. Poison Messages (Mensagens Venenosas)
-**Problema:** Uma mensagem está corrompida ou tem um formato inválido e falha sempre, bloqueando o processamento do resto da fila.
-**Solução:** Usa uma **Dead Letter Queue (DLQ)**. Após X tentativas falhadas, move a mensagem para um tópico separado (DLQ) e segue com a fila principal.
+### 3. Consumer Lag
+**Problem:** Producers publish faster than consumers can process.
+**Solution:** Increase the number of partitions on the topic and scale consumers horizontally. Optimize processing (avoid slow network calls in the loop).
 
-### 6. Estratégia de Retry
-**Problema:** A API externa está em baixo momentaneamente.
-**Solução:** Retry com **Exponential Backoff** (esperar 1s, 2s, 4s...). Se falhar persistentemente, envia para a DLQ.
+### 4. Consumer Crash
+**Problem:** The consumer fails after processing the message but before committing the *offset*.
+**Solution:** Kafka will resend the message to another consumer in the group. That is why processing must be idempotent (see point 1).
 
-### 7. Rebalanceamento de Partições
-**Problema:** Um novo consumidor entra no grupo e as partições são redistribuídas, causando pausas.
-**Solução:** Usa o CooperativeStickyAssignor (evita o "stop-the-world"). Garante que o teu consumidor tem um *Graceful Shutdown* para fazer commit dos offsets antes de sair.
+### 5. Poison Messages
+**Problem:** A message is corrupted or has an invalid format and always fails, blocking the rest of the queue.
+**Solution:** Use a **Dead Letter Queue (DLQ)**. After X failed attempts, move the message to a separate topic (DLQ) and continue with the main queue.
 
-### 8. Garantias de Entrega
-**Problema:** Qual a diferença entre os modos de entrega?
-**Solução:**
-- **At-most-once:** Pode perder mensagens (rápido, sem retries).
-- **At-least-once:** Pode duplicar mensagens (o padrão na maioria dos casos).
-- **Exactly-once:** Garantido via transações no Kafka, mas **não** se aplica a sistemas externos (ex: chamar uma API de pagamento).
+### 6. Retry Strategy
+**Problem:** The external API is temporarily down.
+**Solution:** Retry with **Exponential Backoff** (wait 1s, 2s, 4s...). If it fails persistently, send it to the DLQ.
+
+### 7. Partition Rebalancing
+**Problem:** A new consumer joins the group and partitions are redistributed, causing pauses.
+**Solution:** Use the CooperativeStickyAssignor (avoids "stop-the-world"). Ensure your consumer has a *Graceful Shutdown* to commit offsets before leaving.
+
+### 8. Delivery Guarantees
+**Problem:** What is the difference between delivery modes?
+**Solution:**
+- **At-most-once:** May lose messages (fast, no retries).
+- **At-least-once:** May duplicate messages (the default in most cases).
+- **Exactly-once:** Guaranteed via transactions in Kafka, but it **does not** apply to external systems (e.g., calling a payment API).
 
 ### 9. Kafka vs RabbitMQ
-**Problema:** Qual escolher?
-**Solução:**
-- **Kafka:** Altíssimo throughput, retenção de mensagens (podes ler do passado), ideal para *Event Sourcing* e logs.
-- **RabbitMQ:** Roteamento complexo, baixa latência, apaga a mensagem após o consumo. Ideal para *Task Queues*.
+**Problem:** Which one should you choose?
+**Solution:**
+- **Kafka:** Very high throughput, message retention (you can read from the past), ideal for *Event Sourcing* and logs.
+- **RabbitMQ:** Complex routing, low latency, deletes the message after consumption. Ideal for *Task Queues*.
 
-### 10. Evolução de Schema
-**Problema:** O produtor altera a estrutura do evento, mas consumidores antigos ainda estão a correr.
-**Solução:** Usa um **Schema Registry** (com Avro ou Protobuf). Define regras de compatibilidade (Backward/Forward) para garantir que a mudança não quebra os consumidores antigos.
+### 10. Schema Evolution
+**Problem:** The producer changes the event structure, but old consumers are still running.
+**Solution:** Use a **Schema Registry** (with Avro or Protobuf). Define compatibility rules (Backward/Forward) to ensure the change does not break old consumers.

@@ -1,71 +1,71 @@
 # Scroll
 
-## Documentação do Projeto
+## Project Documentation
 
-Cada pasta (ou a raiz) deve conter um ficheiro `.md` que descreva cada ficheiro e bloco de código que contém. Serve de guia para outros developers perceberem rapidamente a estrutura e o propósito do projeto.
+Each folder (or the root) should contain a `.md` file describing each file and block of code it contains. It serves as a guide so other developers can quickly understand the structure and purpose of the project.
 
-## Cabeçalhos dos Ficheiros
+## File Headers
 
-Cada ficheiro deve começar com um cabeçalho que resuma: o que contém, para que serve e a que se liga. Assim é mais fácil perceber o papel de cada ficheiro sem ler o código todo.
+Each file should start with a header summarizing what it contains, what it is for, and what it connects to. This makes it easier to understand each file's role without reading all the code.
 
-## Desacoplamento por Camadas
+## Layered Decoupling
 
-Ao construir um sistema, divide-o no máximo de camadas independentes possível. Cada camada não deve ter dependência direta das outras. Assim, qualquer camada pode ser removida ou desligada sem quebrar o resto — útil para debug, scaling ou substituição de partes de forma independente.
+When building a system, divide it into as many independent layers as possible. Each layer should not have a direct dependency on the others. That way, any layer can be removed or switched off without breaking the rest — useful for debugging, scaling, or replacing parts independently.
 
 
 ---
 
-## Curiosidades (C)
+## Curiosities (C)
 
 # C
 
-Snippets e curiosidades de C.
+Snippets and curiosities about C.
 
-## Índice
+## Index
 
-- [Curiosidades](#curiosidades)
+- [Curiosities](#curiosities)
 
-## Curiosidades
+## Curiosities
 
-### Retorno de printf()
+### printf() Return Value
 
-printf() devolve um int com o número de caracteres escritos no ecrã (sem o terminador \0). Quase ninguém usa esse valor, mas dá jeito para:
+printf() returns an int with the number of characters written to the screen (excluding the \0 terminator). Almost nobody uses that value, but it comes in handy for:
 
-- Detetar erros de escrita (retorno negativo).
-- Contar bytes já escritos sem strlen.
-- Alinhar output sem cálculos manuais.
+- Detecting write errors (negative return).
+- Counting bytes already written without strlen.
+- Aligning output without manual calculations.
 
 ```c
-int n = printf("Olá\n");  // n == 4
+int n = printf("Hello\n");  // n == 6
 ```
 
-Se o output for para um ficheiro/pipe e falhar, printf devolve um valor negativo - vale a pena verificar em código que corre fora do terminal.
+If the output goes to a file/pipe and fails, printf returns a negative value — it is worth checking in code that runs outside the terminal.
 
 ---
 
-## Lições de Falhas Históricas (Post-Mortems)
+## Lessons from Historical Failures (Post-Mortems)
 
-As falhas mais caras da história da computação não foram causadas por bugs exóticos, mas sim por erros básicos que qualquer principiante comete.
+The most expensive failures in computing history were not caused by exotic bugs, but by basic mistakes any beginner can make.
 
-### Mariner 1 (1962) - O erro de transcrição (.5 Milhões)
-**O que aconteceu:** A NASA perdeu uma sonda espacial porque uma linha horizontal (overbar) foi omitida acidentalmente ao transcrever uma equação matemática para código.
-**A lição:** A transcrição é codificação. Um único caractere pode afundar uma missão.
+### Mariner 1 (1962) - The Transcription Error
+**What happened:** NASA lost a space probe because an overbar was accidentally omitted when transcribing a mathematical equation into code.
+**The lesson:** Transcription is encoding. A single character can sink a mission.
 
-### Ariane 5 (1996) - O overflow de inteiro ( Milhões)
-**O que aconteceu:** O foguetão explodiu 37 segundos após o lançamento porque um número de 64 bits (float) foi convertido para 16 bits (integer) e causou overflow. O código tinha sido reutilizado do Ariane 4, onde os valores nunca chegavam a ser tão grandes.
-**A lição:** Código reutilizado tem de ser re-testado em novos contextos. Conhece os limites dos teus tipos de dados.
+### Ariane 5 (1996) - The Integer Overflow
+**What happened:** The rocket exploded 37 seconds after launch because a 64-bit number (float) was converted to 16 bits (integer) and overflowed. The code had been reused from Ariane 4, where values never got that large.
+**The lesson:** Reused code must be retested in new contexts. Know the limits of your data types.
 
-### Knight Capital (2012) - O deploy parcial ( Milhões)
-**O que aconteceu:** Um técnico fez o deploy de código novo apenas em 7 de 8 servidores. No 8º servidor, uma flag antiga ativou código obsoleto, gerando 4 milhões de ordens em 45 minutos.
-**A lição:** Código morto é uma arma carregada. O processo de deploy faz parte do código.
+### Knight Capital (2012) - The Partial Deploy
+**What happened:** A technician deployed new code to only 7 of 8 servers. On the 8th server, an old flag activated obsolete code, generating 4 million orders in 45 minutes.
+**The lesson:** Dead code is a loaded weapon. The deploy process is part of the code.
 
-### AT&T (1990) - O reak esquecido ( Milhões)
-**O que aconteceu:** Um reak mal colocado num switch em C causou um efeito dominó que derrubou a rede telefónica americana durante 9 horas.
-**A lição:** Uma linha de código, implantada em todo o lado ao mesmo tempo, falha em todo o lado ao mesmo tempo.
+### AT&T (1990) - The Forgotten Break
+**What happened:** A misplaced break in a C switch caused a domino effect that took down the American telephone network for 9 hours.
+**The lesson:** One line of code, deployed everywhere at once, fails everywhere at once.
 
-### YouTube (2014) - O limite de 32-bit
-**O que aconteceu:** O vídeo do PSY (Gangnam Style) estava prestes a atingir 2.147.483.647 visualizações (o limite máximo de um integer de 32 bits). Os engenheiros viram o problema a chegar e fizeram upgrade do sistema para 64 bits antes do colapso.
-**A lição:** Os limites matemáticos dos tipos de dados são reais. O melhor bug é aquele que se previne.
+### YouTube (2014) - The 32-bit Limit
+**What happened:** PSY's video (Gangnam Style) was about to hit 2,147,483,647 views (the maximum value of a 32-bit integer). Engineers saw the problem coming and upgraded the system to 64 bits before the collapse.
+**The lesson:** Mathematical limits of data types are real. The best bug is the one you prevent.
 
-**O Padrão:**
-Nenhuma destas falhas exigia um PhD para ser causada, nem exigia um PhD para ser apanhada. O que faltou foram **hábitos**: ler o código com atenção, conhecer os tipos de dados, testar o caminho infeliz, apagar código morto e verificar os deploys.
+**The Pattern:**
+None of these failures required a PhD to cause, nor a PhD to catch. What was missing were **habits**: reading code carefully, knowing data types, testing the unhappy path, deleting dead code, and verifying deploys.

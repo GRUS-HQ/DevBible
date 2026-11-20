@@ -1,4 +1,4 @@
-# Informação sobre a pasta To Be Organized
+# About the toBeOrganized Folder
 
-- Esta pasta contém apenas conteúdo lido por alto que pode, ou não, fazer sentido adicionar ao conteúdo principal do DevBible.
-- Todos os ficheiros e pastas aqui situados, devem ser revistos se valem a pena ser adicionados ou nao ao restante do repositorio ou se apenas deve ser apagado.
+- This folder contains only skim-read content that may or may not make sense to add to DevBible's main content.
+- All files and folders here must be reviewed to decide whether they are worth adding to the rest of the repository or should simply be deleted.

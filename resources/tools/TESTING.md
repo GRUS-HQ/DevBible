@@ -1,56 +1,56 @@
 ﻿# Testing in .NET
 
-Guia de testes unitários e de integração para aplicações .NET.
+Guide to unit and integration testing for .NET applications.
 
-## Índice
+## Index
 
-- [1. O Padrão AAA (Arrange, Act, Assert)](#1-o-padrão-aaa-arrange-act-assert)
+- [1. The AAA Pattern (Arrange, Act, Assert)](#1-the-aaa-pattern-arrange-act-assert)
 - [2. xUnit (Fact vs Theory)](#2-xunit-fact-vs-theory)
-- [3. Mocking com Moq](#3-mocking-com-moq)
-- [4. Testes de Integração](#4-testes-de-integração)
+- [3. Mocking with Moq](#3-mocking-with-moq)
+- [4. Integration Tests](#4-integration-tests)
 
-## 1. O Padrão AAA (Arrange, Act, Assert)
-A estrutura de ouro para qualquer teste unitário.
+## 1. The AAA Pattern (Arrange, Act, Assert)
+The golden structure for any unit test.
 
 ```csharp
 [Fact]
-public void Soma_DeveRetornarResultadoCorreto()
+public void Add_ShouldReturnCorrectResult()
 {
-    // Arrange (Preparar)
-    var calculadora = new Calculadora();
+    // Arrange
+    var calculator = new Calculator();
     var a = 2;
     var b = 3;
 
-    // Act (Agir)
-    var resultado = calculadora.Somar(a, b);
+    // Act
+    var result = calculator.Add(a, b);
 
-    // Assert (Verificar)
-    Assert.Equal(5, resultado);
+    // Assert
+    Assert.Equal(5, result);
 }
 ```
 
 ## 2. xUnit (Fact vs Theory)
-- **[Fact]**: Usa-se quando o teste tem sempre o mesmo resultado e não precisa de parâmetros.
-- **[Theory]**: Usa-se quando queres testar o mesmo método com diferentes inputs. Usa-se em conjunto com `[InlineData]`.
+- **[Fact]**: Used when the test always has the same result and does not need parameters.
+- **[Theory]**: Used when you want to test the same method with different inputs. Used together with `[InlineData]`.
 
 ```csharp
 [Theory]
 [InlineData(1, 2, 3)]
 [InlineData(-1, -2, -3)]
 [InlineData(0, 0, 0)]
-public void Soma_ComVariosInputs_DeveRetornarCorreto(int a, int b, int esperado)
+public void Add_WithVariousInputs_ShouldReturnCorrect(int a, int b, int expected)
 {
-    var calc = new Calculadora();
-    var result = calc.Somar(a, b);
-    Assert.Equal(esperado, result);
+    var calc = new Calculator();
+    var result = calc.Add(a, b);
+    Assert.Equal(expected, result);
 }
 ```
 
-## 3. Mocking com Moq
-Quando o teu código depende de uma base de dados, API externa ou serviço, usas um "Mock" para simular o comportamento e isolar o teste.
+## 3. Mocking with Moq
+When your code depends on a database, external API, or service, you use a "Mock" to simulate the behavior and isolate the test.
 
 ```csharp
-// Exemplo com Moq
+// Example with Moq
 var mockRepo = new Mock<IDriverRepository>();
 mockRepo.Setup(r => r.GetById(1)).Returns(new Driver { Name = "Max Verstappen" });
 
@@ -60,8 +60,7 @@ var result = service.GetDriverName(1);
 Assert.Equal("Max Verstappen", result);
 ```
 
-## 4. Testes de Integração
-Testam a aplicação inteira (base de dados, APIs, etc.) sem usar Mocks.
-- **Testcontainers**: Sobe um contentor Docker (ex: SQL Server, PostgreSQL) durante o teste e destrói-o no fim.
-- **WebApplicationFactory**: Cria um servidor de testes em memória para testar Controllers e APIs.
-
+## 4. Integration Tests
+They test the whole application (database, APIs, etc.) without using Mocks.
+- **Testcontainers**: Starts a Docker container (e.g., SQL Server, PostgreSQL) during the test and destroys it at the end.
+- **WebApplicationFactory**: Creates an in-memory test server to test Controllers and APIs.

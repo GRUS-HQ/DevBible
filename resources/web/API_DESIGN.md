@@ -1,125 +1,125 @@
 # API Design (REST & Node.js)
 
-Este guia cobre desde as convenções REST até ao hardening de APIs Express.
+This guide covers everything from REST conventions to Express API hardening.
 
-# Regras para Desenhar uma REST API
+# Rules for Designing a REST API
 
-12 regras que custam pouco no dia 1 e evitam migrações quando os clientes já dependem da API.
+12 rules that cost little on day 1 and avoid migrations when clients already depend on the API.
 
-> Regra de ouro: os verbos são os métodos HTTP, não o URL.
+> Golden rule: the verbs are the HTTP methods, not the URL.
 
 ---
 
-## Índice
+## Index
 
-- [1. Nomes de recursos consistentes](#1-nomes-de-recursos-consistentes)
-- [2. Versionar desde o dia 1](#2-versionar-desde-o-dia-1)
-- [3. Status codes reais](#3-status-codes-reais)
-- [4. Paginação em todas as listas](#4-paginação-em-todas-as-listas)
-- [5. DTOs, não o schema da base de dados](#5-dtos-não-o-schema-da-base-de-dados)
+- [1. Consistent resource names](#1-consistent-resource-names)
+- [2. Version from day 1](#2-version-from-day-1)
+- [3. Real status codes](#3-real-status-codes)
+- [4. Pagination on all lists](#4-pagination-on-all-lists)
+- [5. DTOs, not the database schema](#5-dtos-not-the-database-schema)
 - [6. Rate limiting](#6-rate-limiting)
-- [7. Escritas idempotentes](#7-escritas-idempotentes)
-- [8. Um único formato de erro](#8-um-único-formato-de-erro)
-- [9. Autenticação no header](#9-autenticação-no-header)
-- [10. Documentação OpenAPI](#10-documentação-openapi)
+- [7. Idempotent writes](#7-idempotent-writes)
+- [8. A single error format](#8-a-single-error-format)
+- [9. Authentication in the header](#9-authentication-in-the-header)
+- [10. OpenAPI documentation](#10-openapi-documentation)
 - [11. Health checks](#11-health-checks)
-- [12. Observabilidade desde o dia 1](#12-observabilidade-desde-o-dia-1)
+- [12. Observability from day 1](#12-observability-from-day-1)
 
 ---
 
-## 1. Nomes de recursos consistentes
+## 1. Consistent resource names
 
-- Substantivos no plural, kebab-case, sem verbos. Os métodos HTTP são os verbos.
-- `GET /api/order-items`, nunca `GET /api/getOrderItems`.
+- Plural nouns, kebab-case, no verbs. The HTTP methods are the verbs.
+- `GET /api/order-items`, never `GET /api/getOrderItems`.
 
-## 2. Versionar desde o dia 1
+## 2. Version from day 1
 
-- Colocar `/v1/` no base path antes de o primeiro cliente entrar em produção.
-- Quando o v1 for descontinuado, anunciar a data no header `Sunset`.
+- Put `/v1/` in the base path before the first client goes to production.
+- When v1 is discontinued, announce the date in the `Sunset` header.
 
-## 3. Status codes reais
+## 3. Real status codes
 
-- `201` para criação, `204` para eliminação, `409` para conflito, `422` para input inválido.
-- Um `200` com erro no body quebra retries e alertas.
+- `201` for creation, `204` for deletion, `409` for conflict, `422` for invalid input.
+- A `200` with an error in the body breaks retries and alerts.
 
-## 4. Paginação em todas as listas
+## 4. Pagination on all lists
 
-- Usar cursors em tabelas grandes. Offsets profundos ficam lentos e os inserts mudam linhas entre páginas.
-- Filtrar e ordenar com query params: `?status=active&sort=-createdAt`.
+- Use cursors on large tables. Deep offsets get slow and inserts change rows between pages.
+- Filter and sort with query params: `?status=active&sort=-createdAt`.
 
-## 5. DTOs, não o schema da base de dados
+## 5. DTOs, not the database schema
 
-- Validar cada request body contra um schema antes de chegar à lógica de negócio.
-- Mapear o que sai. IDs internos, colunas de auditoria e hashes de passwords ficam dentro.
+- Validate every request body against a schema before it reaches business logic.
+- Map what goes out. Internal IDs, audit columns, and password hashes stay inside.
 
 ## 6. Rate limiting
 
-- Um cliente ruidoso não pode derrubar a API para os restantes.
-- Devolver `429` com `Retry-After`. Com mais de uma instância, guardar os contadores no Redis.
+- One noisy client cannot take down the API for everyone else.
+- Return `429` with `Retry-After`. With more than one instance, store counters in Redis.
 
-## 7. Escritas idempotentes
+## 7. Idempotent writes
 
-- `GET`, `PUT` e `DELETE` são idempotentes por definição. `POST` não é.
-- Aceitar o header `Idempotency-Key` no `POST` e repetir a primeira resposta num retry.
+- `GET`, `PUT`, and `DELETE` are idempotent by definition. `POST` is not.
+- Accept the `Idempotency-Key` header on `POST` and repeat the first response on retry.
 
-## 8. Um único formato de erro
+## 8. A single error format
 
-- Todos os endpoints devolvem erros no mesmo formato, para os clientes os interpretarem de uma só forma.
-- RFC 9457 (Problem Details) é um formato pronto a usar. Um error handler global garante-o.
+- All endpoints return errors in the same format, so clients interpret them in one way.
+- RFC 9457 (Problem Details) is a ready-to-use format. A global error handler guarantees it.
 
-## 9. Autenticação no header
+## 9. Authentication in the header
 
-- Enviar tokens em `Authorization: Bearer`, nunca na query string. As query strings acabam nos access logs.
-- Autenticação e autorização são middlewares separados.
+- Send tokens in `Authorization: Bearer`, never in the query string. Query strings end up in access logs.
+- Authentication and authorization are separate middlewares.
 
-## 10. Documentação OpenAPI
+## 10. OpenAPI documentation
 
-- Escrever a spec antes do código e revê-la como código.
-- Uma spec dá docs, validação de requests, clientes gerados e contract tests.
+- Write the spec before the code and review it like code.
+- A spec gives docs, request validation, generated clients, and contract tests.
 
 ## 11. Health checks
 
-- `/health` diz ao load balancer que o processo está vivo.
-- Manter a liveness probe barata. Se consultar a base de dados, uma falha da base de dados reinicia todos os pods.
+- `/health` tells the load balancer the process is alive.
+- Keep the liveness probe cheap. If it queries the database, a database failure restarts all pods.
 
-## 12. Observabilidade desde o dia 1
+## 12. Observability from day 1
 
-- Logs JSON estruturados com request ID, user ID e duração em cada request.
-- Passar um correlation ID entre serviços. Medir latência e taxa de erro por endpoint.
+- Structured JSON logs with request ID, user ID, and duration on every request.
+- Pass a correlation ID between services. Measure latency and error rate per endpoint.
 
 ---
 
-## Ver também
+## See also
 
-- [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md) — rate limiting, idempotência e API Gateways
-- [SECURITY.md](../security/SECURITY.md) — autenticação, autorização e validação de input
-- [DISTRIBUTED_PATTERNS.md](../architecture/DISTRIBUTED_SYSTEMS.md) — API Gateway e padrões de integração
+- [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md) — rate limiting, idempotency, and API Gateways
+- [SECURITY.md](../security/SECURITY.md) — authentication, authorization, and input validation
+- [DISTRIBUTED_SYSTEMS.md](../architecture/DISTRIBUTED_SYSTEMS.md) — API Gateway and integration patterns
 
 
 ---
 
 # API Node.js / Express
 
-Estrutura, configuração e hardening de APIs Express em produção. Complementa [REST_API.md](./REST_API.md), [SECURITY.md](./SECURITY.md) e [CODE_REVIEW.md](./CODE_REVIEW.md).
+Express API structure, configuration, and hardening in production. Complements the REST rules above, [SECURITY.md](../security/SECURITY.md), and [CODE_REVIEW.md](../CODE_REVIEW.md).
 
-## Índice
+## Index
 
-- [Estrutura](#estrutura)
-- [Configuração e Segredos](#configuração-e-segredos)
-- [Middleware Essencial](#middleware-essencial)
-- [Autenticação e Autorização](#autenticação-e-autorização)
-- [Validação](#validação)
-- [Erros](#erros)
-- [Rate Limiting e Cache](#rate-limiting-e-cache)
-- [Logging e Observabilidade](#logging-e-observabilidade)
+- [Structure](#structure)
+- [Configuration and Secrets](#configuration-and-secrets)
+- [Essential Middleware](#essential-middleware)
+- [Authentication and Authorization](#authentication-and-authorization)
+- [Validation](#validation)
+- [Errors](#errors)
+- [Rate Limiting and Cache](#rate-limiting-and-cache)
+- [Logging and Observability](#logging-and-observability)
 - [Checklist](#checklist)
 
-## Estrutura
+## Structure
 
 ```
 backend/
 ├── server.js          # bootstrap (app.listen)
-├── app.js             # criação da app e middleware
+├── app.js             # app creation and middleware
 ├── routes/
 ├── middleware/
 ├── services/
@@ -128,17 +128,17 @@ backend/
 └── .env.example
 ```
 
-- Separar *bootstrap* de *app* para facilitar testes (exportar a app sem `listen`).
-- Adicionar `/health` e *graceful shutdown* (`SIGTERM`/`SIGINT`).
+- Separate *bootstrap* from *app* to make testing easier (export the app without `listen`).
+- Add `/health` and *graceful shutdown* (`SIGTERM`/`SIGINT`).
 
-## Configuração e Segredos
+## Configuration and Secrets
 
-- Validar variáveis obrigatórias no arranque e falhar cedo se faltarem.
-- Nunca usar defaults para segredos (`API_PASSWORD` em falta não deve aceitar `Bearer undefined`).
-- Versionar `.env.example` com todas as chaves e placeholders; ignorar `.env*`.
-- Não registar segredos nem payloads completos.
+- Validate required environment variables at startup and fail fast if they are missing.
+- Never use defaults for secrets (a missing `API_PASSWORD` must not accept `Bearer undefined`).
+- Version `.env.example` with all keys and placeholders; ignore `.env*`.
+- Do not log secrets or full payloads.
 
-## Middleware Essencial
+## Essential Middleware
 
 ```js
 import express from 'express';
@@ -149,35 +149,35 @@ const app = express();
 
 app.disable('x-powered-by');
 app.use(helmet());
-app.use(cors({ origin: ['https://app.exemplo.pt'], credentials: true }));
+app.use(cors({ origin: ['https://app.example.com'], credentials: true }));
 app.use(express.json({ limit: '100kb' }));
 ```
 
-- `cors()` sem opções aceita qualquer origem — usar *allowlist*.
-- Limite de body pequeno por defeito; aumentar só em rotas de upload.
-- Preferir `multipart/form-data` para ficheiros em vez de base64 em JSON.
-- Definir `trust proxy` quando atrás de proxy/load balancer (necessário para `req.ip` correto).
+- `cors()` without options accepts any origin — use an *allowlist*.
+- Small body limit by default; increase it only on upload routes.
+- Prefer `multipart/form-data` for files instead of base64 in JSON.
+- Set `trust proxy` when behind a proxy/load balancer (needed for correct `req.ip`).
 
-## Autenticação e Autorização
+## Authentication and Authorization
 
-- Validar **ID token/JWT no servidor** (assinatura, `exp`, emissor e audience).
-- Comparações de segredos com `crypto.timingSafeEqual`, não com `===`.
-- Verificar **ownership e roles** em cada recurso; não confiar em IDs do body/query.
-- Proteger endpoints administrativos e jobs manuais (não deixar triggers internos públicos).
-- Devolver 401 para não autenticado e 403 para sem permissão.
+- Validate the **ID token/JWT on the server** (signature, `exp`, issuer, and audience).
+- Compare secrets with `crypto.timingSafeEqual`, not with `===`.
+- Verify **ownership and roles** on every resource; do not trust IDs from body/query.
+- Protect administrative endpoints and manual jobs (do not leave internal triggers public).
+- Return 401 for unauthenticated and 403 for unauthorized.
 
-## Validação
+## Validation
 
-- Usar `zod`, `joi` ou `express-validator` em body, query e params.
-- Fazer *whitelist* de campos; nunca reencaminhar `req.body` inteiro para APIs de terceiros.
-- Validar tamanho, tipo e formato antes de chamar serviços externos.
+- Use `zod`, `joi`, or `express-validator` on body, query, and params.
+- Whitelist fields; never forward the entire `req.body` to third-party APIs.
+- Validate size, type, and format before calling external services.
 
-## Erros
+## Errors
 
-- Um *error handler* central no fim da cadeia.
-- Logar o erro completo no servidor; devolver mensagem genérica ao cliente.
-- Não expor `error.message`, stack traces nem detalhes do upstream.
-- Usar códigos HTTP corretos e um formato de erro consistente.
+- One central *error handler* at the end of the chain.
+- Log the full error on the server; return a generic message to the client.
+- Do not expose `error.message`, stack traces, or upstream details.
+- Use correct HTTP codes and a consistent error format.
 
 ```js
 app.use((err, req, res, next) => {
@@ -186,61 +186,61 @@ app.use((err, req, res, next) => {
 });
 ```
 
-## Rate Limiting e Cache
+## Rate Limiting and Cache
 
-- `express-rate-limit` por rota; limites distintos para login e leitura.
-- Em multi-instância, usar store partilhado (Redis) — memória local não sincroniza.
-- Cache com TTL e invalidação explícita; em memória serve apenas uma instância.
-- Evitar Map sem limpeza (memory leak) para rate limit/cache.
+- `express-rate-limit` per route; different limits for login and reads.
+- In multi-instance setups, use a shared store (Redis) — local memory does not sync.
+- Cache with TTL and explicit invalidation; in-memory only works for one instance.
+- Avoid Maps without cleanup (memory leak) for rate limit/cache.
 
-## Logging e Observabilidade
+## Logging and Observability
 
-- Logger estruturado (`pino`/`winston`) com níveis e `request-id`.
-- *Redactar* `authorization`, cookies, tokens e PII.
-- Não usar `console.log` com objetos inteiros em produção.
-- Medir latência e erros por rota; alertar em 5xx e falhas de autenticação.
+- Structured logger (`pino`/`winston`) with levels and `request-id`.
+- *Redact* `authorization`, cookies, tokens, and PII.
+- Do not use `console.log` with whole objects in production.
+- Measure latency and errors per route; alert on 5xx and authentication failures.
 
 ## Checklist
 
-- [ ] Env obrigatórias validadas no arranque
-- [ ] `.env.example` completo e `.env` ignorado
-- [ ] CORS com allowlist e body limitado
-- [ ] Tokens validados no servidor com roles/ownership
-- [ ] Endpoints internos autenticados
-- [ ] Validação de input com whitelist
-- [ ] Error handler central sem leaks
-- [ ] Rate limit com store partilhado (se multi-instância)
-- [ ] Logs estruturados e sem segredos
-- [ ] `/health` e graceful shutdown
+- [ ] Required env vars validated at startup
+- [ ] Complete `.env.example` and `.env` ignored
+- [ ] CORS with allowlist and limited body
+- [ ] Tokens validated on the server with roles/ownership
+- [ ] Internal endpoints authenticated
+- [ ] Input validation with whitelist
+- [ ] Central error handler without leaks
+- [ ] Rate limit with shared store (if multi-instance)
+- [ ] Structured logs without secrets
+- [ ] `/health` and graceful shutdown
 
 ---
 
 ## Node.js Interview Questions
 
-Perguntas para testar o conhecimento do runtime do Node.js. Tenta responder sem pesquisar.
+Questions to test your knowledge of the Node.js runtime. Try to answer without searching.
 
 ### Fundamentals
-- [ ] 1. O que é o Node.js e como é diferente do JavaScript?
-- [ ] 2. Qual a diferença entre CommonJS e ES Modules?
-- [ ] 3. O que é o Event Loop e porque é importante?
-- [ ] 4. Qual a diferença entre código síncrono e assíncrono?
-- [ ] 5. Qual a diferença entre process.nextTick(), setImmediate() e setTimeout()?
+- [ ] 1. What is Node.js and how is it different from JavaScript?
+- [ ] 2. What is the difference between CommonJS and ES Modules?
+- [ ] 3. What is the Event Loop and why is it important?
+- [ ] 4. What is the difference between synchronous and asynchronous code?
+- [ ] 5. What is the difference between process.nextTick(), setImmediate(), and setTimeout()?
 
 ### Intermediate
-- [ ] 6. O Node.js é realmente single-threaded?
-- [ ] 7. Qual a diferença entre Promise.all() e Promise.allSettled()?
-- [ ] 8. O que são Streams e quando as usar?
-- [ ] 9. O que é um Buffer no Node.js?
-- [ ] 10. O que é um Middleware no Express?
-- [ ] 11. Como tratas erros em código assíncrono no Node.js?
-- [ ] 12. Qual a diferença entre dependencies e devDependencies?
+- [ ] 6. Is Node.js really single-threaded?
+- [ ] 7. What is the difference between Promise.all() and Promise.allSettled()?
+- [ ] 8. What are Streams and when should you use them?
+- [ ] 9. What is a Buffer in Node.js?
+- [ ] 10. What is Middleware in Express?
+- [ ] 11. How do you handle errors in asynchronous code in Node.js?
+- [ ] 12. What is the difference between dependencies and devDependencies?
 
 ### Advanced
-- [ ] 13. O que acontece quando o Node.js recebe 1.000 pedidos HTTP concorrentes?
-- [ ] 14. Qual a diferença entre worker_threads e child_process?
-- [ ] 15. O que é backpressure em Streams do Node.js?
-- [ ] 16. O que pode bloquear o Event Loop?
-- [ ] 17. Como o Node.js lida com tarefas intensivas de CPU?
-- [ ] 18. Qual a diferença entre autenticação e autorização?
-- [ ] 19. Como implementarias rate limiting numa API Node.js?
-- [ ] 20. Como investigarias um memory leak numa aplicação Node.js?
+- [ ] 13. What happens when Node.js receives 1,000 concurrent HTTP requests?
+- [ ] 14. What is the difference between worker_threads and child_process?
+- [ ] 15. What is backpressure in Node.js Streams?
+- [ ] 16. What can block the Event Loop?
+- [ ] 17. How does Node.js handle CPU-intensive tasks?
+- [ ] 18. What is the difference between authentication and authorization?
+- [ ] 19. How would you implement rate limiting in a Node.js API?
+- [ ] 20. How would you investigate a memory leak in a Node.js application?

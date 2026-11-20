@@ -1,97 +1,97 @@
-# Projetos para Construir
+# Projects to Build
 
-15 projetos práticos para melhorar as tuas competências em Backend Engineering. 💻
+15 practical projects to improve your Backend Engineering skills. 💻
 
-Não construas outra aplicação de to-do básica.
-Escolhe um projeto → Constrói → Deploy → Documenta o que aprendeste.
+Don't build another basic to-do app.
+Pick a project → Build it → Deploy it → Document what you learned.
 
-Aqui estão 15 ideias divididas por System Design, Distributed Systems, DSA e Backend Engineering:
+Here are 15 ideas divided by System Design, Distributed Systems, DSA, and Backend Engineering:
 
 ---
 
 ## ⚙️ System Design
 
-### 1. Encurtador de URL
+### 1. URL Shortener
 - Hashing, caching, database scaling, rate limiting
-- [Referência](https://lnkd.in/gbca-aHQ)
+- [Reference](https://lnkd.in/gbca-aHQ)
 
-### 2. Aplicação de Chat Distribuída
-- WebSockets, comunicação em tempo real, message queues
-- [Referência](https://lnkd.in/gJW6Es5H)
+### 2. Distributed Chat Application
+- WebSockets, real-time communication, message queues
+- [Reference](https://lnkd.in/gJW6Es5H)
 
-### 3. Rede de Distribuição de Conteúdo (CDN)
+### 3. Content Delivery Network (CDN)
 - Caching, edge computing, load balancing, fault tolerance
-- [Referência](https://lnkd.in/gZ5hg9KS)
+- [Reference](https://lnkd.in/gZ5hg9KS)
 
-### 4. Sistema de Ride-Sharing
-- Geolocalização, matching, sistemas distribuídos, escalabilidade
-- [Referência](https://lnkd.in/gZJEUh7S)
+### 4. Ride-Sharing System
+- Geolocation, matching, distributed systems, scalability
+- [Reference](https://lnkd.in/gZJEUh7S)
 
-### 5. Marketplace Online
-- Catálogos, pagamentos, autenticação, transações
-- [Referência](https://lnkd.in/gfC-KEcM)
-
----
-
-## 🧠 DSA & Algoritmos
-
-### 6. Visualizador de Pathfinding
-- BFS, DFS, Dijkstra, A*, visualização de grafos
-- [Referência](https://lnkd.in/g5dWkt9H)
-
-### 7. Visualizador de Algoritmos de Ordenação
-- Algoritmos de ordenação, complexidade, visualização
-- [Referência](https://lnkd.in/gY-kf4kj)
-
-### 8. Aplicação de Planeamento de Rotas
-- Grafos, caminhos mais curtos, otimização
-- [Referência](https://lnkd.in/gbKQRW6V)
-
-### 9. Biblioteca de Estruturas de Dados
-- Implementar stacks, queues, trees e outras estruturas de raiz
-- [Referência](https://lnkd.in/gXrHj5Wf)
-
-### 10. Ferramenta de Prática de Programação Dinâmica
-- Recursão, memoização, transições de estado, complexidade
-- [Referência](https://lnkd.in/gA4QqnCj)
+### 5. Online Marketplace
+- Catalogs, payments, authentication, transactions
+- [Reference](https://lnkd.in/gfC-KEcM)
 
 ---
 
-## 🔥 Backend & Sistemas Distribuídos
+## 🧠 DSA & Algorithms
 
-### 11. Processamento de Encomendas Orientado a Eventos
-- Kafka, streaming de eventos, retries, idempotência
-- [Referência](https://lnkd.in/gHg4ntwz)
+### 6. Pathfinding Visualizer
+- BFS, DFS, Dijkstra, A*, graph visualization
+- [Reference](https://lnkd.in/g5dWkt9H)
 
-### 12. Sistema de Reservas de Hotel
-- Concorrência, transações, pagamentos, consistência
-- [Referência](https://lnkd.in/guEXzSFG)
+### 7. Sorting Algorithms Visualizer
+- Sorting algorithms, complexity, visualization
+- [Reference](https://lnkd.in/gY-kf4kj)
 
-### 13. Sistema de Gestão de Inventário
-- Transações de base de dados, concorrência, atualizações em tempo real
-- [Referência](https://lnkd.in/gV47UVpY)
+### 8. Route Planning Application
+- Graphs, shortest paths, optimization
+- [Reference](https://lnkd.in/gbKQRW6V)
 
-### 14. Backend de E-commerce
-- REST APIs, autenticação, bases de dados, containers
-- [Referência](https://lnkd.in/gt44WVbP)
+### 9. Data Structures Library
+- Implement stacks, queues, trees, and other core structures
+- [Reference](https://lnkd.in/gXrHj5Wf)
 
-### 15. Plataforma de Blogging
-- Gestão de conteúdo escalável, autenticação e comunicação entre múltiplos serviços
-- [Referência](https://lnkd.in/gfxT2HQ3)
+### 10. Dynamic Programming Practice Tool
+- Recursion, memoization, state transitions, complexity
+- [Reference](https://lnkd.in/gA4QqnCj)
 
 ---
 
-## 💡 Dica
+## 🔥 Backend & Distributed Systems
 
-Não precisas de construir todos os 15 projetos.
-Escolhe um que esteja ligeiramente fora da tua zona de conforto.
+### 11. Event-Driven Order Processing
+- Kafka, event streaming, retries, idempotency
+- [Reference](https://lnkd.in/gHg4ntwz)
 
-Constrói-o corretamente.
-Pensa em casos de falha.
-Adiciona observabilidade.
-Documenta as tuas decisões.
-Faz deploy.
+### 12. Hotel Booking System
+- Concurrency, transactions, payments, consistency
+- [Reference](https://lnkd.in/guEXzSFG)
 
-É assim que um projeto deixa de ser apenas mais um repositório no GitHub e passa a ser algo sobre o qual podes falar numa entrevista.
+### 13. Inventory Management System
+- Database transactions, concurrency, real-time updates
+- [Reference](https://lnkd.in/gV47UVpY)
 
-📌 Guarda esta lista para o teu próximo projeto.
+### 14. E-commerce Backend
+- REST APIs, authentication, databases, containers
+- [Reference](https://lnkd.in/gt44WVbP)
+
+### 15. Blogging Platform
+- Scalable content management, authentication, and communication between multiple services
+- [Reference](https://lnkd.in/gfxT2HQ3)
+
+---
+
+## 💡 Tip
+
+You don't need to build all 15 projects.
+Pick one that is slightly outside your comfort zone.
+
+Build it properly.
+Think about failure cases.
+Add observability.
+Document your decisions.
+Deploy it.
+
+That is how a project stops being just another repository on GitHub and becomes something you can talk about in an interview.
+
+📌 Save this list for your next project.

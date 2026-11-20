@@ -1,75 +1,75 @@
 # Code Review
 
-Checklist para revisão de pull requests. Complementa [SECURITY.md](./security/SECURITY.md), [NODE_API.md](./NODE_API.md), [NEXTJS.md](./NEXTJS.md) e [ANDROID.md](./ANDROID.md).
+Checklist for pull request reviews. Complements [SECURITY.md](./security/SECURITY.md), [API_DESIGN.md](./web/API_DESIGN.md), [FRONTEND.md](./web/FRONTEND.md), and [ANDROID.md](./tools/ANDROID.md).
 
-## Índice
+## Index
 
-- [Segredos e Configuração](#segredos-e-configuração)
-- [Autenticação e Autorização](#autenticação-e-autorização)
-- [Dados e Privacidade](#dados-e-privacidade)
+- [Secrets and Configuration](#secrets-and-configuration)
+- [Authentication and Authorization](#authentication-and-authorization)
+- [Data and Privacy](#data-and-privacy)
 - [Frontend](#frontend)
 - [Mobile](#mobile)
-- [Dependências e CI](#dependências-e-ci)
-- [Testes](#testes)
-- [Documentação e Commits](#documentação-e-commits)
+- [Dependencies and CI](#dependencies-and-ci)
+- [Tests](#tests)
+- [Documentation and Commits](#documentation-and-commits)
 
-## Segredos e Configuração
+## Secrets and Configuration
 
-- [ ] Sem tokens, chaves, passwords ou URLs internas no código/docs
-- [ ] `.env` ignorado e `.env.example` atualizado com placeholders
-- [ ] Sem service accounts, `google-services.json` ou keystores versionados
-- [ ] Configuração por ambiente (dev/staging/prod), sem defaults de produção
+- [ ] No tokens, keys, passwords, or internal URLs in code/docs
+- [ ] `.env` ignored and `.env.example` updated with placeholders
+- [ ] No service accounts, `google-services.json`, or keystores versioned
+- [ ] Per-environment configuration (dev/staging/prod), no production defaults
 
-## Autenticação e Autorização
+## Authentication and Authorization
 
-- [ ] Tokens validados no servidor (assinatura, `exp`, emissor)
-- [ ] Ownership e roles verificados por recurso
-- [ ] Sem bearer estático partilhado no cliente
-- [ ] Endpoints internos e jobs manuais autenticados
-- [ ] 401 vs 403 corretos; mensagens sem enumeração de utilizadores
+- [ ] Tokens validated on the server (signature, `exp`, issuer)
+- [ ] Ownership and roles verified per resource
+- [ ] No shared static bearer on the client
+- [ ] Internal endpoints and manual jobs authenticated
+- [ ] Correct 401 vs 403; messages without user enumeration
 
-## Dados e Privacidade
+## Data and Privacy
 
-- [ ] Logs sem tokens, passwords ou PII
-- [ ] Input validado e campos com whitelist
-- [ ] Erros não expõem stack traces nem detalhes do upstream
-- [ ] Queries paginadas e índices adequados
-- [ ] Dados sensíveis encriptados/limitados ao necessário
+- [ ] Logs without tokens, passwords, or PII
+- [ ] Input validated and fields whitelisted
+- [ ] Errors do not expose stack traces or upstream details
+- [ ] Paginated queries and proper indexes
+- [ ] Sensitive data encrypted/limited to what is needed
 
 ## Frontend
 
-- [ ] Sem `ignoreBuildErrors`/`ignoreDuringBuilds`
-- [ ] Sem `console.log` de dados sensíveis
-- [ ] Headers de segurança e CSP corretos
-- [ ] `localStorage` só com preferências não sensíveis
-- [ ] Acessibilidade (foco, labels, contraste, teclado)
+- [ ] No `ignoreBuildErrors`/`ignoreDuringBuilds`
+- [ ] No `console.log` of sensitive data
+- [ ] Correct security headers and CSP
+- [ ] `localStorage` only with non-sensitive preferences
+- [ ] Accessibility (focus, labels, contrast, keyboard)
 
 ## Mobile
 
-- [ ] Release sem `DEBUG=true` e com minify/shrink
-- [ ] Logging de rede desativado em release
-- [ ] `allowBackup` desativado ou com exclusões
-- [ ] Sem segredos no APK; `networkSecurityConfig` aplicado
-- [ ] Versões centralizadas e sem dependências duplicadas
+- [ ] Release without `DEBUG=true` and with minify/shrink
+- [ ] Network logging disabled in release
+- [ ] `allowBackup` disabled or with exclusions
+- [ ] No secrets in the APK; `networkSecurityConfig` applied
+- [ ] Centralized versions and no duplicate dependencies
 
-## Dependências e CI
+## Dependencies and CI
 
-- [ ] Dependências atualizadas e auditadas (`npm audit`/`pip-audit`)
-- [ ] Actions fixadas a tag major ou SHA
-- [ ] `permissions` do workflow com menor privilégio
-- [ ] Um único lockfile por projeto
-- [ ] CI corre lint, typecheck, testes e build
+- [ ] Dependencies updated and audited (`npm audit`/`pip-audit`)
+- [ ] Actions pinned to major tag or SHA
+- [ ] Workflow `permissions` with least privilege
+- [ ] One lockfile per project
+- [ ] CI runs lint, typecheck, tests, and build
 
-## Testes
+## Tests
 
-- [ ] Alteração acompanhada de testes (unitários/integração)
-- [ ] Fluxos críticos cobertos (auth, pagamentos, permissões)
-- [ ] Sem testes comentados ou ignorados sem justificação
+- [ ] Change accompanied by tests (unit/integration)
+- [ ] Critical flows covered (auth, payments, permissions)
+- [ ] No commented or skipped tests without justification
 
-## Documentação e Commits
+## Documentation and Commits
 
-- [ ] README/instalação atualizados com o novo comportamento
-- [ ] Sem artefactos de build (`.aux`, `.synctex.gz`, `.lck`, `dist/`)
-- [ ] Commits atómicos e com prefixo (`feat:`, `fix:`, `docs:`, `security:`)
-- [ ] Alterações de segurança/configuração separadas de documentação
-- [ ] Ficheiros internos (`TASKS.md`, notas) sem informação privada
+- [ ] README/install updated with the new behavior
+- [ ] No build artifacts (`.aux`, `.synctex.gz`, `.lck`, `dist/`)
+- [ ] Atomic commits with prefix (`feat:`, `fix:`, `docs:`, `security:`)
+- [ ] Security/config changes separated from documentation
+- [ ] Internal files (`TASKS.md`, notes) without private information

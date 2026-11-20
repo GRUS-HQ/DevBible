@@ -1,10 +1,10 @@
-# Linked Lists (Listas Ligadas)
+# Linked Lists
 
-![Imagem](../images/linkedLists.png)
+![Image](../images/linkedLists.png)
 
-Padrões essenciais para resolver problemas com listas ligadas em entrevistas técnicas.
+Essential patterns for solving linked list problems in technical interviews.
 
-## Índice
+## Index
 
 - [1. Dummy Head](#1-dummy-head)
 - [2. Reverse a List](#2-reverse-a-list)
@@ -15,44 +15,44 @@ Padrões essenciais para resolver problemas com listas ligadas em entrevistas t�
 - [7. Palindrome Check](#7-palindrome-check)
 - [8. Intersection Point](#8-intersection-point)
 - [9. Reverse in K-Groups](#9-reverse-in-k-groups)
-- [10. LRU Cache](#10-lru-cache)
+- [10. LRU Cache](#10-lru-cache-least-recently-used)
 
 ## 1. Dummy Head
-**Complexidade:** O(1) para inserções/remoções na cabeça.
-**Descrição:** Usar um nó "falso" (dummy) que aponta para o início real da lista. Elimina a necessidade de tratar a cabeça como um caso especial.
+**Complexity:** O(1) for head insertions/removals.
+**Description:** Use a "fake" node (dummy) that points to the real start of the list. It eliminates the need to treat the head as a special case.
 
 ## 2. Reverse a List
-**Complexidade:** O(n) tempo, O(1) espaço.
-**Descrição:** Inverter a lista alterando os ponteiros (`prev`, `curr`, `next`). Fundamental para vários outros problemas.
+**Complexity:** O(n) time, O(1) space.
+**Description:** Reverse the list by changing the pointers (`prev`, `curr`, `next`). Fundamental for many other problems.
 
 ## 3. Fast & Slow Pointers
-**Complexidade:** O(n).
-**Descrição:** Dois ponteiros (`slow` avança 1, `fast` avança 2). Útil para encontrar o meio da lista, detetar ciclos, etc.
+**Complexity:** O(n).
+**Description:** Two pointers (`slow` moves 1 step, `fast` moves 2). Useful for finding the middle of the list, detecting cycles, etc.
 
 ## 4. Cycle Detection
-**Complexidade:** O(n).
-**Descrição:** Usar o padrão Fast & Slow (Algoritmo de Floyd). Se eles se encontrarem, há um ciclo. Usa-se depois outra passagem para encontrar o nó onde o ciclo começa.
+**Complexity:** O(n).
+**Description:** Use the Fast & Slow pattern (Floyd's Algorithm). If they meet, there is a cycle. A second pass is then used to find the node where the cycle starts.
 
 ## 5. Remove Nth Node From End
-**Complexidade:** O(n) numa única passagem.
-**Descrição:** Usar dois ponteiros com uma distância de `n` entre eles. Quando o `fast` chega ao fim, o `slow` está exatamente no nó a remover.
+**Complexity:** O(n) in a single pass.
+**Description:** Use two pointers with a distance of `n` between them. When `fast` reaches the end, `slow` is exactly on the node to remove.
 
 ## 6. Merge Two Sorted Lists
-**Complexidade:** O(n + m).
-**Descrição:** Intercalar duas listas ordenadas usando um nó Dummy Head para construir a nova lista de forma segura.
+**Complexity:** O(n + m).
+**Description:** Interleave two sorted lists using a Dummy Head node to safely build the new list.
 
 ## 7. Palindrome Check
-**Complexidade:** O(n) tempo, O(1) espaço.
-**Descrição:** Encontrar o meio (Fast & Slow), inverter a segunda metade, e comparar com a primeira metade.
+**Complexity:** O(n) time, O(1) space.
+**Description:** Find the middle (Fast & Slow), reverse the second half, and compare it with the first half.
 
 ## 8. Intersection Point
-**Complexidade:** O(n + m).
-**Descrição:** Dois ponteiros percorrem as listas. Quando um chega ao fim, salta para a cabeça da outra lista. Se houver interseção, vão encontrar-se.
+**Complexity:** O(n + m).
+**Description:** Two pointers traverse the lists. When one reaches the end, it jumps to the head of the other list. If there is an intersection, they will meet.
 
 ## 9. Reverse in K-Groups
-**Complexidade:** O(n).
-**Descrição:** Dividir a lista em blocos de tamanho `K`, inverter cada bloco individualmente e voltar a ligá-los.
+**Complexity:** O(n).
+**Description:** Split the list into blocks of size `K`, reverse each block individually, and then link them back together.
 
 ## 10. LRU Cache (Least Recently Used)
-**Complexidade:** O(1) para `get` e `put`.
-**Descrição:** Combinar um `Dictionary` (para acesso O(1)) com uma **Doubly Linked List** (para manter a ordem de utilização e permitir remoções O(1)).
+**Complexity:** O(1) for `get` and `put`.
+**Description:** Combine a `Dictionary` (for O(1) access) with a **Doubly Linked List** (to maintain usage order and allow O(1) removals).

@@ -1,46 +1,46 @@
 # Python
 
-Snippets e boas práticas de Python para consulta rápida. Complementa [LEARNING.md](../career/LEARNING.md) (recursos) e [PROJECTS.md](../career/PROJECTS.md) (prática).
+Python snippets and best practices for quick reference. Complements [LEARNING.md](../career/LEARNING.md) (resources) and [PROJECTS.md](../career/PROJECTS.md) (practice).
 
-## Índice
+## Index
 
 - [1. enumerate](#1-enumerate)
 
 ## 1. enumerate
 
-Quando precisas do índice e do valor no mesmo loop, em vez de manter um contador manual.
+When you need both the index and the value in the same loop, instead of keeping a manual counter.
 
 ```python
-frutas = ["maçã", "banana", "laranja"]
+fruits = ["apple", "banana", "orange"]
 
-for i, fruta in enumerate(frutas):
-    print(i, fruta)
+for i, fruit in enumerate(fruits):
+    print(i, fruit)
 
-# 0 maçã
+# 0 apple
 # 1 banana
-# 2 laranja
+# 2 orange
 ```
 
-Para listas numeradas a partir de 1:
+For lists numbered from 1:
 
 ```python
-for i, fruta in enumerate(frutas, start=1):
-    print(f"{i}. {fruta}")
+for i, fruit in enumerate(fruits, start=1):
+    print(f"{i}. {fruit}")
 
-# 1. maçã
+# 1. apple
 # 2. banana
-# 3. laranja
+# 3. orange
 ```
 
-**Notas:**
+**Notes:**
 
-- Funciona com qualquer iterável (listas, tuplos, strings, generators, ficheiros).
-- Devolve um iterador de tuplos `(índice, valor)`, não uma lista — é lazy, sem custo extra de memória.
-- Substitui o padrão `contador = 0` + `contador += 1`, que é mais propenso a erros.
-- `start` apenas define o valor inicial do índice.
+- Works with any iterable (lists, tuples, strings, generators, files).
+- Returns an iterator of `(index, value)` tuples, not a list — it is lazy, with no extra memory cost.
+- Replaces the `counter = 0` + `counter += 1` pattern, which is more error-prone.
+- `start` only sets the initial value of the index.
 
-## Ver também
+## See also
 
-- [LEARNING.md](../career/LEARNING.md) — roadmaps e cursos gratuitos
-- [PROJECTS.md](../career/PROJECTS.md) — projetos para praticar
-- [GIT.md](../tools/GIT.md) — versionar o código desde o início
+- [LEARNING.md](../career/LEARNING.md) — roadmaps and free courses
+- [PROJECTS.md](../career/PROJECTS.md) — projects to practice
+- [GIT.md](../tools/GIT.md) — version your code from the start

@@ -1,42 +1,44 @@
 # DevBible
 
-Coleção de comandos, snippets e referências rápidas para developers.
+Collection of commands, snippets, and quick references for developers.
 
-## Estrutura
+## Structure
 
 ```
 DevBible/
-├── SCROLL.md                    # Princípios e notas gerais
+├── SCROLL.md                    # Principles and general notes
 ├── resources/
-│   ├── architecture/            # Conceitos, padrões e sistemas distribuídos
-│   ├── algorithms/              # Padrões de algoritmos e estruturas de dados
-│   ├── career/                  # Roadmaps, projetos e aprendizagem
-│   ├── database/                # Boas práticas de bases de dados
+│   ├── architecture/            # Concepts, patterns, and distributed systems
+│   ├── algorithms/              # Algorithm and data structure patterns
+│   ├── career/                  # Roadmaps, projects, and learning
+│   ├── database/                # Database best practices
 │   ├── languages/               # C#, Python, C
-│   ├── security/                # Segurança e acessibilidade
+│   ├── security/                # Security and accessibility
 │   ├── tools/                   # Git, Android, Firebase
 │   ├── web/                     # Frontend, REST APIs, Node.js
-│   ├── CODE_REVIEW.md           # Checklist de revisão de PR
-│   └── images/                  # Assets visuais dos guias
+│   ├── CODE_REVIEW.md           # PR review checklist
+│   └── images/                  # Visual assets for the guides
+├── toBeOrganized/               # Drafts under review
 └── README.md
 ```
 
-## Conteúdo
+## Content
 
-| Categoria | Descrição |
-|-----------|-----------|
-| [Architecture](./resources/architecture/) | Padrões de arquitetura, System Design e Sistemas Distribuídos |
-| [Algorithms](./resources/algorithms/) | Algoritmos e estruturas de dados (Linked Lists, etc.) |
-| [Career](./resources/career/) | Roadmaps de aprendizagem e ideias de projetos |
-| [.NET Interview Checklist](./resources/career/DOTNET_INTERVIEW.md) | 64 skills para testar o teu nível de Sénior .NET |
-| [Database](./resources/database/) | Guias e boas práticas de bases de dados |
-| [Languages](./resources/languages/) | .NET, C# e Python |
-| [Security](./resources/security/) | Checklists de segurança |
-| [Tools](./resources/tools/) | Comandos Git, Android, Firebase e Testes |
-| [Web](./resources/web/) | React, Next.js, API Design e Acessibilidade |
-| [Code Review](./resources/CODE_REVIEW.md) | Checklist de revisão de pull requests |
-| [Scroll](./SCROLL.md) | Princípios e boas práticas gerais |
+| Category | Description |
+|----------|-------------|
+| [Architecture](./resources/architecture/) | Architecture patterns, System Design, and Distributed Systems |
+| [Algorithms](./resources/algorithms/) | Algorithms and data structures (Linked Lists, etc.) |
+| [Career](./resources/career/) | Learning roadmaps and project ideas |
+| [.NET Interview Checklist](./resources/career/DOTNET_INTERVIEW.md) | 64 skills to test your Senior .NET level |
+| [.NET Dependency Injection](./resources/career/DOTNET_DEPENDENCY_INJECTION.md) | 30 DI questions by level |
+| [Database](./resources/database/) | Database guides and best practices |
+| [Languages](./resources/languages/) | .NET, C#, and Python |
+| [Security](./resources/security/) | Security checklists |
+| [Tools](./resources/tools/) | Git commands, Android, Firebase, and Testing |
+| [Web](./resources/web/) | React, Next.js, API Design, and Accessibility |
+| [Code Review](./resources/CODE_REVIEW.md) | Pull request review checklist |
+| [Scroll](./SCROLL.md) | General principles and best practices |
 
 ---
 
-**Nota:** Referência rápida para consulta no dia-a-dia de desenvolvimento.
+**Note:** Quick reference for everyday development. `toBeOrganized/` holds drafts under review; `state/` is ignored local state.

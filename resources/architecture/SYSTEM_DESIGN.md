@@ -1,10 +1,10 @@
 # System Design
 
-Conceitos essenciais de arquitetura de sistemas distribuídos e escalabilidade que todo o engenheiro backend deve conhecer antes de se considerar um desenvolvedor de backend completo.
+Essential concepts of distributed systems architecture and scalability that every backend engineer should know before considering themselves a complete backend developer.
 
 ---
 
-## Índice
+## Index
 
 - [Scalability](#1-scalability)
 - [CAP Theorem](#2-cap-theorem)
@@ -31,170 +31,169 @@ Conceitos essenciais de arquitetura de sistemas distribuídos e escalabilidade q
 
 ## 1. Scalability
 
-Capacidade de um sistema de lidar com um aumento de carga (tráfego, dados, utilizadores) sem perda de desempenho.
+The ability of a system to handle increased load (traffic, data, users) without performance loss.
 
-[Referência](https://lnkd.in/g-rawbgj)
+[Reference](https://lnkd.in/g-rawbgj)
 
 ---
 
 ## 2. CAP Theorem
 
-Teorema que define que um sistema distribuído pode garantir apenas duas das três propriedades: Consistency, Availability, Partition Tolerance.
+Theorem stating that a distributed system can guarantee only two of three properties: Consistency, Availability, Partition Tolerance.
 
-[Referência](https://lnkd.in/g4nzXZzJ)
+[Reference](https://lnkd.in/g4nzXZzJ)
 
 ---
 
 ## 3. Consistent Hashing
 
-Algoritmo de distribuição de dados que minimiza o realocamento quando nodes são adicionados ou removidos do cluster.
+Data distribution algorithm that minimizes reallocation when nodes are added to or removed from the cluster.
 
-[Referência](https://lnkd.in/gpAa5cpZ)
+[Reference](https://lnkd.in/gpAa5cpZ)
 
 ---
 
 ## 4. Back of the Envelope Estimation
 
-Técnica de estimativa rápida para calcular recursos necessários (CPU, memória, armazenamento, largura de banda) sem cálculos detalhados.
+Quick estimation technique to calculate required resources (CPU, memory, storage, bandwidth) without detailed calculations.
 
-[Referência](https://lnkd.in/gyFUGRpz)
+[Reference](https://lnkd.in/gyFUGRpz)
 
 ---
 
 ## 5. Load Balancing Algorithms
 
-Algoritmos para distribuir tráfego entre múltiplos servidores: Round Robin, Least Connections, IP Hash, etc.
+Algorithms to distribute traffic across multiple servers: Round Robin, Least Connections, IP Hash, etc.
 
-[Referência](https://lnkd.in/gVm9aEB4)
+[Reference](https://lnkd.in/gVm9aEB4)
 
 ---
 
 ## 6. Caching Strategies
 
-Estratégias para armazenar dados em cache: Cache-Aside, Read-Through, Write-Through, Write-Back, Write-Around.
+Strategies for storing data in cache: Cache-Aside, Read-Through, Write-Through, Write-Back, Write-Around.
 
-[Referência](https://lnkd.in/gqmz4fAW)
+[Reference](https://lnkd.in/gqmz4fAW)
 
 ---
 
 ## 7. Cache Invalidation
 
-Métodos para garantir que o cache permanece consistente com a fonte de dados: TTL, Event-based, Write-through, etc.
+Methods to keep the cache consistent with the data source: TTL, Event-based, Write-through, etc.
 
-[Referência](https://lnkd.in/gb2TeqSU)
+[Reference](https://lnkd.in/gb2TeqSU)
 
 ---
 
 ## 8. Content Delivery Network
 
-Rede de servidores distribuídos geograficamente para entregar conteúdo com baixa latência e alta disponibilidade.
+Geographically distributed network of servers used to deliver content with low latency and high availability.
 
-[Referência](https://lnkd.in/gwc7Z8Pe)
+[Reference](https://lnkd.in/gwc7Z8Pe)
 
 ---
 
 ## 9. SQL vs NoSQL
 
-Comparação entre bases de dados relacionais (SQL) e não-relacionais (NoSQL) e quando usar cada uma.
+Comparison between relational databases (SQL) and non-relational databases (NoSQL) and when to use each one.
 
-[Referência](https://lnkd.in/gWA5NJ6J)
+[Reference](https://lnkd.in/gWA5NJ6J)
 
 ---
 
 ## 10. Indexing
 
-Estruturas de dados para acelerar consultas em bases de dados, com trade-offs entre leitura e escrita.
+Data structures used to speed up database queries, with trade-offs between read and write.
 
-[Referência](https://lnkd.in/gymkMuJe)
+[Reference](https://lnkd.in/gymkMuJe)
 
 ---
 
 ## 11. Read Replicas
 
-Cópias de leitura da base de dados principal para distribuir carga de leitura e melhorar disponibilidade.
+Read copies of the main database used to distribute read load and improve availability.
 
-[Referência](https://lnkd.in/gGKedjBg)
+[Reference](https://lnkd.in/gGKedjBg)
 
 ---
 
 ## 12. Sharding
 
-Técnica de particionamento horizontal de dados em múltiplas bases de dados para escalar escrita e armazenamento.
+Horizontal data partitioning technique across multiple databases to scale writes and storage.
 
-[Referência](https://lnkd.in/gAr9ZHj4)
+[Reference](https://lnkd.in/gAr9ZHj4)
 
 ---
 
 ## 13. Rate Limiting
 
-Mecanismo para controlar a taxa de pedidos que um cliente pode fazer, de forma a proteger o sistema de abuso e sobrecarga.
+Mechanism to control the rate of requests a client can make, protecting the system from abuse and overload.
 
-[Referência](https://lnkd.in/gpFX4W2W)
+[Reference](https://lnkd.in/gpFX4W2W)
 
 ---
 
 ## 14. API Gateways
 
-Ponto de entrada único para múltiplos microserviços, que centraliza routing, autenticação, rate limiting e logging.
+Single entry point for multiple microservices, centralizing routing, authentication, rate limiting, and logging.
 
-[Referência](https://lnkd.in/g4b_yfUx)
+[Reference](https://lnkd.in/g4b_yfUx)
 
 ---
 
 ## 15. Message Queues
 
-Sistemas de mensageria assíncrona para desacoplar serviços e garantir processamento fiável de tarefas.
+Asynchronous messaging systems used to decouple services and ensure reliable task processing.
 
-[Referência](https://lnkd.in/gZzJQGHq)
+[Reference](https://lnkd.in/gZzJQGHq)
 
 ---
 
 ## 16. Idempotency
 
-Propriedade de uma operação que produz o mesmo resultado quando executada múltiplas vezes, crucial para retry logic.
+Property of an operation that produces the same result when executed multiple times, crucial for retry logic.
 
-[Referência](https://lnkd.in/g8UbCQtj)
+[Reference](https://lnkd.in/g8UbCQtj)
 
 ---
 
 ## 17. WebSockets
 
-Protocolo de comunicação bidirecional em tempo real entre cliente e servidor, ideal para apps com atualizações live.
+Bidirectional real-time communication protocol between client and server, ideal for apps with live updates.
 
-[Referência](https://lnkd.in/g-sZagjA)
+[Reference](https://lnkd.in/g-sZagjA)
 
 ---
 
 ## 18. Circuit Breaker Pattern
 
-Padrão para prevenir falhas em cascata em sistemas distribuídos: deixa de chamar serviços que estão a falhar.
+Pattern to prevent cascading failures in distributed systems: it stops calling services that are failing.
 
-[Referência](https://lnkd.in/g6wBRm_w)
+[Reference](https://lnkd.in/g6wBRm_w)
 
 ---
 
 ## 19. SAGA Pattern
 
-Padrão para gerir transações distribuídas através de uma sequência de transações locais com compensação em caso de falha.
+Pattern for managing distributed transactions through a sequence of local transactions with compensation on failure.
 
-[Referência](https://lnkd.in/gpNvSVEq)
+[Reference](https://lnkd.in/gpNvSVEq)
 
 ---
 
 ## 20. Distributed Tracing
 
-Técnica para rastrear e monitorizar pedidos através de múltiplos serviços em arquiteturas de microserviços.
+Technique to trace and monitor requests across multiple services in microservices architectures.
 
-[Referência](https://lnkd.in/g_YT658a)
-
----
-
-## Ver também
-
-- [DISTRIBUTED_ALGORITHMS.md](./DISTRIBUTED_SYSTEMS.md) — algoritmos e estruturas por trás destes conceitos (Raft, LSM, Bloom filter, etc.)
-- [DISTRIBUTED_PATTERNS.md](./DISTRIBUTED_SYSTEMS.md) — padrões de arquitetura distribuída
-- [ARCHITECTURE.md](./ARCHITECTURE.md) — camadas, MVC e microserviços
+[Reference](https://lnkd.in/g_YT658a)
 
 ---
 
-**Nota:** Estes tópicos são fundamentais para entender como sistemas reais se mantêm operacionais sob carga e como desenhar arquiteturas escaláveis. Revê-los antes de entrevistas de system design é altamente recomendado.
+## See also
+
+- [DISTRIBUTED_SYSTEMS.md](./DISTRIBUTED_SYSTEMS.md) — distributed systems patterns and algorithms behind these concepts (Raft, LSM, Bloom filter, etc.)
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — layers, MVC, and microservices
+
+---
+
+**Note:** These topics are fundamental to understanding how real systems stay operational under load and how to design scalable architectures. Reviewing them before system design interviews is highly recommended.

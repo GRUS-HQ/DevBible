@@ -1,40 +1,41 @@
 ﻿# Resources
 
-Guias de consulta rápida organizados por categoria.
+Quick reference guides organized by category.
 
-## Arquitetura & Sistemas
-- [ARCHITECTURE.md](./architecture/ARCHITECTURE.md) — Conceitos, padrões e progressão
-- [SYSTEM_DESIGN.md](./architecture/SYSTEM_DESIGN.md) — Fundamentos de escalabilidade
-- [DISTRIBUTED_SYSTEMS.md](./architecture/DISTRIBUTED_SYSTEMS.md) — Padrões, algoritmos e problemas do Kafka
+## Architecture & Systems
+- [ARCHITECTURE.md](./architecture/ARCHITECTURE.md) — Concepts, patterns, and progression
+- [SYSTEM_DESIGN.md](./architecture/SYSTEM_DESIGN.md) — Scalability fundamentals
+- [DISTRIBUTED_SYSTEMS.md](./architecture/DISTRIBUTED_SYSTEMS.md) — Patterns, algorithms, and Kafka problems
 
-## Linguagens
-- [DOTNET.md](./languages/DOTNET.md) — Roadmap .NET, EF Core e performance
-- [PYTHON.md](./languages/PYTHON.md) — Snippets e boas práticas
+## Languages
+- [DOTNET.md](./languages/DOTNET.md) — .NET roadmap, EF Core, and performance
+- [PYTHON.md](./languages/PYTHON.md) — Snippets and best practices
 
 ## Web
-- [FRONTEND.md](./web/FRONTEND.md) — React, Next.js e Acessibilidade (A11Y)
-- [API_DESIGN.md](./web/API_DESIGN.md) — Convenções REST e hardening de APIs Express
+- [FRONTEND.md](./web/FRONTEND.md) — React, Next.js, and Accessibility (A11Y)
+- [API_DESIGN.md](./web/API_DESIGN.md) — REST conventions and Express API hardening
 
-## Base de Dados
-- [SQLITE.md](./database/SQLITE.md) — Boas práticas com SQLite
-- [EF_CORE.md](./database/EF_CORE.md) — 10 Armadilhas de performance no Entity Framework
+## Database
+- [SQLITE.md](./database/SQLITE.md) — SQLite best practices
+- [EF_CORE.md](./database/EF_CORE.md) — 10 Entity Framework performance pitfalls
 
-## Segurança
-- [SECURITY.md](./security/SECURITY.md) — Checklist de segurança e pré-deploy
+## Security
+- [SECURITY.md](./security/SECURITY.md) — Security and pre-deploy checklist
 
-## Ferramentas
-- [GIT.md](./tools/GIT.md) — Comandos Git do básico ao avançado
-- [TESTING.md](./tools/TESTING.md) — Testes unitários, mocking e integração
-- [FIREBASE.md](./tools/FIREBASE.md) — Auth, Firestore Rules e FCM
-- [ANDROID.md](./tools/ANDROID.md) — Arquitetura e release Android
+## Tools
+- [GIT.md](./tools/GIT.md) — Git commands from basic to advanced
+- [TESTING.md](./tools/TESTING.md) — Unit tests, mocking, and integration
+- [FIREBASE.md](./tools/FIREBASE.md) — Auth, Firestore Rules, and FCM
+- [ANDROID.md](./tools/ANDROID.md) — Android architecture and release
 
-## Algoritmos
-- [LINKED_LISTS.md](./algorithms/LINKED_LISTS.md) — 10 padrões essenciais
+## Algorithms
+- [LINKED_LISTS.md](./algorithms/LINKED_LISTS.md) — 10 essential patterns
 
-## Carreira
-- [LEARNING.md](./career/LEARNING.md) — Roadmaps e recursos
-- [DOTNET_INTERVIEW.md](./career/DOTNET_INTERVIEW.md) — Checklist de entrevista Sénior
-- [PROJECTS.md](./career/PROJECTS.md) — Ideias de projetos
+## Career
+- [LEARNING.md](./career/LEARNING.md) — Roadmaps and resources
+- [DOTNET_INTERVIEW.md](./career/DOTNET_INTERVIEW.md) — Senior interview checklist
+- [DOTNET_DEPENDENCY_INJECTION.md](./career/DOTNET_DEPENDENCY_INJECTION.md) — 30 DI questions by level
+- [PROJECTS.md](./career/PROJECTS.md) — Project ideas
 
-## Transversal
-- [CODE_REVIEW.md](./CODE_REVIEW.md) — Checklist de revisão de PR
+## Cross-cutting
+- [CODE_REVIEW.md](./CODE_REVIEW.md) — PR review checklist

@@ -1,77 +1,77 @@
 ﻿# SQLite
 
-Padrões e boas práticas ao usar SQLite, sobretudo em apps .NET (WPF/CLI).
+Patterns and best practices when using SQLite, especially in .NET apps (WPF/CLI).
 
-## Índice
+## Index
 
-- [Gestão de ficheiros](#gestão-de-ficheiros)
-- [Schema e migração](#schema-e-migração)
+- [File management](#file-management)
+- [Schema and migration](#schema-and-migration)
 - [Queries](#queries)
-- [Saves e isolamento](#saves-e-isolamento)
+- [Saves and isolation](#saves-and-isolation)
 - [Connection pooling](#connection-pooling)
-- [Transações](#transações)
-- [Encoding no Windows](#encoding-no-windows)
-- [Licenciamento de dados seed](#licenciamento-de-dados-seed)
+- [Transactions](#transactions)
+- [Encoding on Windows](#encoding-on-windows)
+- [Seed data licensing](#seed-data-licensing)
 
-## Gestão de ficheiros
+## File management
 
-- Adiciona ao `.gitignore`:
-  - `*.db`, `*.sqlite`, `*.sqlite3` (bases de execução)
-  - `*.db-wal`, `*.db-shm` (auxiliares do SQLite)
+- Add to `.gitignore`:
+  - `*.db`, `*.sqlite`, `*.sqlite3` (runtime databases)
+  - `*.db-wal`, `*.db-shm` (SQLite auxiliary files)
   - `bin/`, `obj/`, `.vs/`, `TestResults/`, `*.user`
-- A base de dados **nunca** deve ser versionada — só o *template* de schema (DDL + seed).
-- O template é um ficheiro de schema, **não** uma base com dados reais nem caminhos absolutos da tua máquina.
+- The database **must never** be versioned — only the schema *template* (DDL + seed).
+- The template is a schema file, **not** a database with real data or absolute paths from your machine.
 
-## Schema e migração
+## Schema and migration
 
-- Qualquer alteração de colunas/tabelas exige:
-  - **Deteção de versão** do save (ex: tabela `schema_version`).
-  - **Migração explícita** ou passo documentado de recriação.
-- Sem isto, bases antigas falham ou leem valores `NULL` silenciosamente.
-- Adiciona **testes de migração** — migrar de cada versão anterior para a atual.
-- Documenta no `README` como regenerar o template.
+- Any change to columns/tables requires:
+  - **Version detection** for the save (e.g., a `schema_version` table).
+  - **Explicit migration** or a documented recreation step.
+- Without this, old databases fail or silently read `NULL` values.
+- Add **migration tests** — migrate from each previous version to the current one.
+- Document in the `README` how to regenerate the template.
 
 ## Queries
 
-- **Sempre parametrizadas** — mesmo em SQLite local. O hábito protege-te se o modelo evoluir para multi-utilizador.
-- Não construas `WHERE`/`ORDER BY` por concatenação.
-- Prefere `LEFT JOIN` + validação explícita a `INNER JOIN` — o `INNER JOIN` esconde dados incompletos.
-- Valida os **limites dos atributos** no modelo ou no repositório (evita `NaN`, `Infinity`, negativos).
+- **Always parameterized** — even in local SQLite. The habit protects you if the model evolves to multi-user.
+- Do not build `WHERE`/`ORDER BY` by concatenation.
+- Prefer `LEFT JOIN` + explicit validation over `INNER JOIN` — `INNER JOIN` hides incomplete data.
+- Validate attribute **limits** in the model or repository (avoids `NaN`, `Infinity`, negatives).
 
-## Saves e isolamento
+## Saves and isolation
 
-- Cada save no seu próprio ficheiro/pasta — **sem escrita partilhada** entre saves.
-- Abrir um save não deve afetar nem corromper os outros.
-- **Nomes de save** são input do utilizador → sanitiza antes de usar como nome de ficheiro:
-  - Sem `..`, sem separadores de caminho, sem `<>:"/\|?*`.
-  - Resolve o caminho a partir do diretório de saves, nunca do input cru.
-- Ao apagar um save:
-  - Remove também os auxiliares (`*.db-wal`, `*.db-shm`, logs, thumbnails).
-  - Trata o caso de o ficheiro estar em uso por outro processo.
-  - Confirmação deve mostrar o **nome** do save, não "este save".
-- Eliminação em lote: mostra o número/lista de saves a eliminar e reporta falhas individuais sem interromper o lote a meio.
+- Each save in its own file/folder — **no shared writes** between saves.
+- Opening one save must not affect or corrupt the others.
+- **Save names** are user input → sanitize before using them as file names:
+  - No `..`, no path separators, no `<>:"/\|?*`.
+  - Resolve the path from the saves directory, never from raw input.
+- When deleting a save:
+  - Also remove auxiliary files (`*.db-wal`, `*.db-shm`, logs, thumbnails).
+  - Handle the case where the file is in use by another process.
+  - The confirmation should show the save **name**, not "this save".
+- Batch deletion: show the number/list of saves to delete and report individual failures without stopping the batch halfway.
 
 ## Connection pooling
 
-- Desativar o pooling resolve visibilidade de dados, mas:
-  - Aumenta pressão de I/O (cada operação abre/fecha ligação).
-  - Exige `using`/`Dispose` em **todas** as ligações — senão acumulam-se file handles e o ficheiro fica bloqueado.
+- Disabling pooling solves data visibility, but:
+  - Increases I/O pressure (every operation opens/closes a connection).
+  - Requires `using`/`Dispose` on **all** connections — otherwise file handles accumulate and the file stays locked.
 
-## Transações
+## Transactions
 
-- Operações multi-passo (ex: reset de standings ao iniciar época, atribuição de fornecedores) devem correr numa **transação explícita**.
-- Um reset não deve apagar histórico — arquiva ou marca como inativo.
-- Se falhar a meio, não podes ficar com estado parcial.
+- Multi-step operations (e.g., resetting standings at the start of a season, assigning suppliers) must run in an **explicit transaction**.
+- A reset must not delete history — archive it or mark it as inactive.
+- If it fails halfway, you must not be left with partial state.
 
-## Encoding no Windows
+## Encoding on Windows
 
-- Ficheiros `.cs`, `.sql`, `.xaml` em **UTF-8** (com ou sem BOM, conforme convenção) — ANSI/Windows-1252 corrompe acentos.
-- No arranque do CLI: `Console.OutputEncoding = Encoding.UTF8;` — caso contrário acentos saem errados na consola.
-- Verificação rápida: `EF BB BF` no início = UTF-8 **com** BOM; começar directamente com o primeiro caractere = UTF-8 **sem** BOM. Ambos são UTF-8 válido.
-- Nunca traduzas palavras-chave SQL, nomes de colunas ou identificadores.
+- `.cs`, `.sql`, `.xaml` files in **UTF-8** (with or without BOM, according to convention) — ANSI/Windows-1252 corrupts accents.
+- At CLI startup: `Console.OutputEncoding = Encoding.UTF8;` — otherwise accents come out wrong in the console.
+- Quick check: `EF BB BF` at the start = UTF-8 **with** BOM; starting directly with the first character = UTF-8 **without** BOM. Both are valid UTF-8.
+- Never translate SQL keywords, column names, or identifiers.
 
-## Licenciamento de dados seed
+## Seed data licensing
 
-- Se o seed usar **nomes reais** (equipas, pilotos, circuitos, patrocinadores), confirma que tens direitos para os versionar num repositório público.
-- A solução mais segura é usar **nomes fictícios** (ex: "Circuito da Costa" em vez de "Silverstone").
-- Cores aproximadas de equipas reais + nomes reais pode ser sensível; nomes fictícios resolvem.
+- If the seed uses **real names** (teams, drivers, circuits, sponsors), confirm you have the rights to version them in a public repository.
+- The safest solution is to use **fictional names** (e.g., "Coast Circuit" instead of "Silverstone").
+- Approximate colors of real teams + real names can be sensitive; fictional names solve it.

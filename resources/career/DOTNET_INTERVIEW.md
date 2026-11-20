@@ -1,25 +1,25 @@
 # .NET Senior Developer Interview Checklist
 
-![Imagem](../images/dotnet_interview_checklist.jfif)
+![Image](../images/dotnet_interview_checklist.jfif)
 
-O que as empresas procuram em 2026 (13 áreas, 64 skills).
-Marca com `[x]` o que consegues explicar com um exemplo real de um projeto. Deixa `[ ]` no que só sabes o nome. Estuda as lacunas primeiro.
+What companies look for in 2026 (13 areas, 64 skills).
+Check `[x]` for what you can explain with a real project example. Leave `[ ]` for what you only know by name. Study the gaps first.
 
 ## 1. C# & Language
-- [ ] C# OOP e features recentes
-- [ ] Tratamento de erros
-- [ ] Serialização
-- [ ] Reflection e dynamic
+- [ ] C# OOP and recent features
+- [ ] Error handling
+- [ ] Serialization
+- [ ] Reflection and dynamic
 
 ## 2. API Design
-- [ ] Fundamentos de REST
+- [ ] REST fundamentals
 - [ ] GraphQL
 - [ ] gRPC
 - [ ] SDK design
 
 ## 3. Observability & Reliability
 - [ ] OpenTelemetry
-- [ ] Logging estruturado
+- [ ] Structured logging
 - [ ] Distributed tracing
 - [ ] Grafana / Prometheus
 - [ ] Health checks
