@@ -13,7 +13,7 @@ Quick reference guides organized by category.
 ## Languages
 - [DOTNET.md](./languages/dotnet/DOTNET.md) — .NET roadmap, EF Core, and performance
 - [DOTNET_AI_SKILLS.md](./languages/dotnet/DOTNET_AI_SKILLS.md) — AI agents and .NET skills
-- [C.md](./languages/C/C.md) — C snippets and curiosities
+- [CURIOSITIES.md](./languages/C/CURIOSITIES.md) — C snippets and curiosities
 - [PHP.md](./languages/PHP.md) — PHP 8.6 features and security fixes
 - [PYTHON.md](./languages/PYTHON.md) — Snippets and best practices
 

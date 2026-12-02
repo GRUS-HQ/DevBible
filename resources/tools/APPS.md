@@ -1,8 +1,8 @@
 # Apps
 
-Aqui listo apps que podem dar jeito a um dev.
+Here I list apps that can be useful for a developer.
 
-- Relatorios:
+- Reports:
   - Typst (Online);
   - TexLive aka TexStudio;
 
