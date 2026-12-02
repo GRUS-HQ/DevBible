@@ -63,3 +63,7 @@ DevBible/
 ---
 
 **Note:** Quick reference for everyday development. `toBeOrganized/` holds drafts under review; `state/` is ignored local state.
+
+## License
+
+This work is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](./LICENSE) for the full text.
