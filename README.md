@@ -6,12 +6,12 @@ Collection of commands, snippets, and quick references for developers.
 
 ```
 DevBible/
-├── SCROLL.md                    # Principles and general notes
+├── guides/                      # Orientation and the development path
 ├── resources/
 │   ├── architecture/            # Concepts, patterns, and distributed systems
 │   ├── algorithms/              # Algorithm and data structure patterns
 │   ├── career/                  # Roadmaps, projects, and learning
-│   ├── database/                # Database best practices
+│   ├── databases/               # Database best practices
 │   ├── languages/               # C#, Python, C, PHP
 │   ├── security/                # Security and accessibility
 │   ├── tools/                   # Git, Android, Firebase
@@ -31,14 +31,15 @@ DevBible/
 | [Career](./resources/career/) | Learning roadmaps and project ideas |
 | [.NET Interview Checklist](./resources/career/DOTNET_INTERVIEW.md) | 64 skills to test your Senior .NET level |
 | [.NET Dependency Injection](./resources/languages/dotnet/DOTNET_DEPENDENCY_INJECTION.md) | 30 DI questions by level |
-| [Junior Developer Guide](./resources/career/JUNIOR_GUIDE.md) | Software development guide for juniors |
-| [Database](./resources/database/) | Database guides and best practices |
+| [Start Here](./guides/START_HERE.md) | Orientation and how to use the library |
+| [Software Development Path](./guides/SOFTWARE_DEVELOPMENT_PATH.md) | The ordered path through the topics to learn |
+| [Database](./resources/databases/) | Database guides and best practices |
 | [Languages](./resources/languages/) | .NET, C#, PHP, and Python |
 | [Security](./resources/security/) | Security checklists |
 | [Tools](./resources/tools/) | Git commands, Android, Firebase, and Testing |
 | [Web](./resources/web/) | React, Next.js, API Design, and Accessibility |
 | [Code Review](./resources/practices/CODE_REVIEW.md) | Pull request review checklist |
-| [Scroll](./SCROLL.md) | General principles and best practices |
+| [Documentation Principles](./meta/DOCUMENTATION_PRINCIPLES.md) | How the repository documents itself |
 
 ---
 

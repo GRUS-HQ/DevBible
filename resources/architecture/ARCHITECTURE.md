@@ -7,6 +7,7 @@ There are several types of software architecture, each with its own strengths an
 ## Index
 
 - [Layered Architecture](#layered-architecture)
+- [Layered Decoupling](#layered-decoupling)
 - [MVC Architecture (Model-View-Controller)](#mvc-architecture-model-view-controller)
 - [Microservices Architecture](#microservices-architecture)
 
@@ -26,6 +27,12 @@ In this organization, code is arranged in stacked layers. In its strictest form,
 A practical example: when a user clicks *"Confirm Order"* in the interface (Presentation), that action reaches the `Controller`, which calls the business layer to validate stock and calculate the total. The business layer, in turn, asks the data access layer to save the order in the database.
 
 The main advantages are: separation of concerns (each layer has a specific function), ease of changing technologies (for example, switching from SQL Server to PostgreSQL affects only the data layer), and simpler testing (we can test business logic without relying on a real interface or database).
+
+---
+
+## Layered Decoupling
+
+When building a system, divide it into as many independent layers as possible. Each layer should not have a direct dependency on the others. That way, any layer can be removed or switched off without breaking the rest — useful for debugging, scaling, or replacing parts independently.
 
 ---
 

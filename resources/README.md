@@ -36,7 +36,8 @@ Quick reference guides organized by category.
 - [LEARNING.md](./career/LEARNING.md) — Roadmaps and resources
 - [DOTNET_INTERVIEW.md](./career/DOTNET_INTERVIEW.md) — Senior interview checklist
 - [DOTNET_DEPENDENCY_INJECTION.md](./languages/dotnet/DOTNET_DEPENDENCY_INJECTION.md) — 30 DI questions by level
-- [JUNIOR_GUIDE.md](./career/JUNIOR_GUIDE.md) — Software development guide for juniors
+- [START_HERE.md](../guides/START_HERE.md) — Orientation and how to use the library
+- [SOFTWARE_DEVELOPMENT_PATH.md](../guides/SOFTWARE_DEVELOPMENT_PATH.md) — The ordered path through the topics to learn
 - [PROJECTS.md](./career/PROJECTS.md) — Project ideas
 
 ## Cross-cutting

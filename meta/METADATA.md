@@ -10,7 +10,7 @@ prerequisites: []
 applies_to: repository
 last_reviewed: 2026-12-02
 sources:
-  - SCROLL.md
+  - meta/DOCUMENTATION_PRINCIPLES.md
 ---
 
 # Document metadata convention
@@ -32,9 +32,9 @@ When not to use it:
 
 Do not add front matter to existing documents in this phase.
 
-## Relationship with SCROLL.md
+## Relationship with the documentation principles
 
-`SCROLL.md` asks each file to start with a header that summarizes what it contains, what it is for and what it connects to. The front matter is the machine readable form of that header. A short intro paragraph after the title can still do the same job in prose.
+`meta/DOCUMENTATION_PRINCIPLES.md` asks each file to start with a header that summarizes what it contains, what it is for and what it connects to. The front matter is the machine readable form of that header. A short intro paragraph after the title can still do the same job in prose.
 
 ## Placement
 

@@ -8,7 +8,7 @@ This file is the entry point for contributors. The detailed rules live in `meta/
 
 Read these first:
 
-- `SCROLL.md` for the general documentation approach used in this repository.
+- `meta/DOCUMENTATION_PRINCIPLES.md` for the general documentation approach used in this repository.
 - `meta/DOCUMENT_TEMPLATE.md` for the document structure.
 - `meta/METADATA.md` for the file header fields.
 - `meta/SOURCES.md` for reference rules.
@@ -30,7 +30,7 @@ Choose the category that already matches the topic.
 | Architecture and system design | `resources/architecture/` | patterns, distributed systems |
 | Algorithms and data structures | `resources/algorithms/` | linked lists, sorting |
 | Languages and runtimes | `resources/languages/` | .NET, PHP, Python |
-| Databases and data | `resources/database/` | SQL, indexes, EF Core |
+| Databases and data | `resources/databases/` | SQL, indexes, EF Core |
 | Security | `resources/security/` | checklists, vulnerabilities |
 | Web | `resources/web/` | frontend, APIs |
 | Tools | `resources/tools/` | Git, testing, Firebase |

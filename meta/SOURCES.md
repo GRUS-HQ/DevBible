@@ -11,7 +11,7 @@ prerequisites: []
 applies_to: repository
 last_reviewed: 2026-12-02
 sources:
-  - SCROLL.md
+  - meta/DOCUMENTATION_PRINCIPLES.md
 ---
 
 # Source and reliability policy

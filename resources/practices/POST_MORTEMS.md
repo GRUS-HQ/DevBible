@@ -1,49 +1,19 @@
-# Scroll
-
-## Project Documentation
-
-Each folder (or the root) should contain a `.md` file describing each file and block of code it contains. It serves as a guide so other developers can quickly understand the structure and purpose of the project.
-
-## File Headers
-
-Each file should start with a header summarizing what it contains, what it is for, and what it connects to. This makes it easier to understand each file's role without reading all the code.
-
-## Layered Decoupling
-
-When building a system, divide it into as many independent layers as possible. Each layer should not have a direct dependency on the others. That way, any layer can be removed or switched off without breaking the rest — useful for debugging, scaling, or replacing parts independently.
-
-
+---
+title: Lessons from Historical Failures (Post-Mortems)
+description: The most expensive failures in computing history and the basic habits that would have caught them.
+category: practices
+tags:
+  - post-mortems
+  - reliability
+  - engineering
+level: all
+prerequisites: []
+applies_to: repository
+last_reviewed: 2026-12-03
+sources: []
 ---
 
-## Curiosities (C)
-
-# C
-
-Snippets and curiosities about C.
-
-## Index
-
-- [Curiosities](#curiosities)
-
-## Curiosities
-
-### printf() Return Value
-
-printf() returns an int with the number of characters written to the screen (excluding the \0 terminator). Almost nobody uses that value, but it comes in handy for:
-
-- Detecting write errors (negative return).
-- Counting bytes already written without strlen.
-- Aligning output without manual calculations.
-
-```c
-int n = printf("Hello\n");  // n == 6
-```
-
-If the output goes to a file/pipe and fails, printf returns a negative value — it is worth checking in code that runs outside the terminal.
-
----
-
-## Lessons from Historical Failures (Post-Mortems)
+# Lessons from Historical Failures (Post-Mortems)
 
 The most expensive failures in computing history were not caused by exotic bugs, but by basic mistakes any beginner can make.
 
