@@ -1,6 +1,6 @@
 # Security Checklist for Developers
 
-Practices for development, deployment, and code review. Complements [ARCHITECTURE.md](../architecture/ARCHITECTURE.md), [API_DESIGN.md](../web/API_DESIGN.md), [FRONTEND.md](../web/FRONTEND.md), and [ANDROID.md](../tools/ANDROID.md).
+Practices for development, deployment, and code review. Complements [ARCHITECTURE.md](../architecture/ARCHITECTURE.md), [API_DESIGN.md](../web/API_DESIGN.md), [FRONTEND.md](../web/FRONTEND.md), and [ANDROID.md](../platforms/android/ANDROID.md).
 
 ## Authentication & Authorization
 
@@ -37,7 +37,7 @@ Practices for development, deployment, and code review. Complements [ARCHITECTUR
 | Auth | Send the user token and validate it on the server; avoid static bearer |
 | Network | Block cleartext and set production URLs |
 
-See [ANDROID.md](../tools/ANDROID.md) for the complete guide.
+See [ANDROID.md](../platforms/android/ANDROID.md) for the complete guide.
 
 ## Firebase & Firestore
 
@@ -187,6 +187,6 @@ Reference of recent flaws and the corresponding fixes. Always confirm the curren
 - [ARCHITECTURE.md](../architecture/ARCHITECTURE.md) — layers and separation of concerns
 - [API_DESIGN.md](../web/API_DESIGN.md) — authentication and endpoint best practices
 - [FRONTEND.md](../web/FRONTEND.md) — frontend project structure, Next.js, caching, and headers
-- [ANDROID.md](../tools/ANDROID.md) — Android architecture and release
+- [ANDROID.md](../platforms/android/ANDROID.md) — Android architecture and release
 - [FIREBASE.md](../tools/FIREBASE.md) — Auth, Firestore Rules, and FCM
-- [CODE_REVIEW.md](../CODE_REVIEW.md) — PR review checklist
+- [CODE_REVIEW.md](../practices/CODE_REVIEW.md) — PR review checklist

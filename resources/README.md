@@ -17,7 +17,7 @@ Quick reference guides organized by category.
 - [API_DESIGN.md](./web/API_DESIGN.md) — REST conventions and Express API hardening
 
 ## Database
-- [SQLITE.md](./database/SQLITE.md) — SQLite best practices
+- [SQLITE.md](./databases/SQLITE.md) — SQLite best practices
 - [EF_CORE.md](./languages/dotnet/EF_CORE.md) — 10 Entity Framework performance pitfalls
 
 ## Security
@@ -27,7 +27,7 @@ Quick reference guides organized by category.
 - [GIT.md](./tools/GIT.md) — Git commands from basic to advanced
 - [TESTING.md](./tools/TESTING.md) — Unit tests, mocking, and integration
 - [FIREBASE.md](./tools/FIREBASE.md) — Auth, Firestore Rules, and FCM
-- [ANDROID.md](./tools/ANDROID.md) — Android architecture and release
+- [ANDROID.md](./platforms/android/ANDROID.md) — Android architecture and release
 
 ## Algorithms
 - [LINKED_LISTS.md](./algorithms/LINKED_LISTS.md) — 10 essential patterns
@@ -35,9 +35,9 @@ Quick reference guides organized by category.
 ## Career
 - [LEARNING.md](./career/LEARNING.md) — Roadmaps and resources
 - [DOTNET_INTERVIEW.md](./career/DOTNET_INTERVIEW.md) — Senior interview checklist
-- [DOTNET_DEPENDENCY_INJECTION.md](./career/DOTNET_DEPENDENCY_INJECTION.md) — 30 DI questions by level
+- [DOTNET_DEPENDENCY_INJECTION.md](./languages/dotnet/DOTNET_DEPENDENCY_INJECTION.md) — 30 DI questions by level
 - [JUNIOR_GUIDE.md](./career/JUNIOR_GUIDE.md) — Software development guide for juniors
 - [PROJECTS.md](./career/PROJECTS.md) — Project ideas
 
 ## Cross-cutting
-- [CODE_REVIEW.md](./CODE_REVIEW.md) — PR review checklist
+- [CODE_REVIEW.md](./practices/CODE_REVIEW.md) — PR review checklist

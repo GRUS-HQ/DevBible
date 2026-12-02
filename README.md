@@ -30,14 +30,14 @@ DevBible/
 | [Algorithms](./resources/algorithms/) | Algorithms and data structures (Linked Lists, etc.) |
 | [Career](./resources/career/) | Learning roadmaps and project ideas |
 | [.NET Interview Checklist](./resources/career/DOTNET_INTERVIEW.md) | 64 skills to test your Senior .NET level |
-| [.NET Dependency Injection](./resources/career/DOTNET_DEPENDENCY_INJECTION.md) | 30 DI questions by level |
+| [.NET Dependency Injection](./resources/languages/dotnet/DOTNET_DEPENDENCY_INJECTION.md) | 30 DI questions by level |
 | [Junior Developer Guide](./resources/career/JUNIOR_GUIDE.md) | Software development guide for juniors |
 | [Database](./resources/database/) | Database guides and best practices |
 | [Languages](./resources/languages/) | .NET, C#, PHP, and Python |
 | [Security](./resources/security/) | Security checklists |
 | [Tools](./resources/tools/) | Git commands, Android, Firebase, and Testing |
 | [Web](./resources/web/) | React, Next.js, API Design, and Accessibility |
-| [Code Review](./resources/CODE_REVIEW.md) | Pull request review checklist |
+| [Code Review](./resources/practices/CODE_REVIEW.md) | Pull request review checklist |
 | [Scroll](./SCROLL.md) | General principles and best practices |
 
 ---

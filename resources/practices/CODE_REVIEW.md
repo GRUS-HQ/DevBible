@@ -1,6 +1,6 @@
 # Code Review
 
-Checklist for pull request reviews. Complements [SECURITY.md](./security/SECURITY.md), [API_DESIGN.md](./web/API_DESIGN.md), [FRONTEND.md](./web/FRONTEND.md), and [ANDROID.md](./tools/ANDROID.md).
+Checklist for pull request reviews. Complements [SECURITY.md](../security/SECURITY.md), [API_DESIGN.md](../web/API_DESIGN.md), [FRONTEND.md](../web/FRONTEND.md), and [ANDROID.md](../platforms/android/ANDROID.md).
 
 ## Index
 

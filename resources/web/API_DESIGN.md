@@ -100,7 +100,7 @@ This guide covers everything from REST conventions to Express API hardening.
 
 # API Node.js / Express
 
-Express API structure, configuration, and hardening in production. Complements the REST rules above, [SECURITY.md](../security/SECURITY.md), and [CODE_REVIEW.md](../CODE_REVIEW.md).
+Express API structure, configuration, and hardening in production. Complements the REST rules above, [SECURITY.md](../security/SECURITY.md), and [CODE_REVIEW.md](../practices/CODE_REVIEW.md).
 
 ## Index
 
