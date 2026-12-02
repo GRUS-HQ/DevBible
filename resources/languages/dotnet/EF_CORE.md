@@ -1,6 +1,6 @@
 # EF Core Performance (Common Pitfalls)
 
-![Image](../images/ef_core_mistakes.jfif)
+![Image](../../images/ef_core_mistakes.jfif)
 
 Mistakes that silently destroy an application's performance.
 

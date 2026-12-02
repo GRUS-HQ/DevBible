@@ -8,7 +8,7 @@ Quick reference guides organized by category.
 - [DISTRIBUTED_SYSTEMS.md](./architecture/DISTRIBUTED_SYSTEMS.md) — Patterns, algorithms, and Kafka problems
 
 ## Languages
-- [DOTNET.md](./languages/DOTNET.md) — .NET roadmap, EF Core, and performance
+- [DOTNET.md](./languages/dotnet/DOTNET.md) — .NET roadmap, EF Core, and performance
 - [PHP.md](./languages/PHP.md) — PHP 8.6 features and security fixes
 - [PYTHON.md](./languages/PYTHON.md) — Snippets and best practices
 
@@ -18,7 +18,7 @@ Quick reference guides organized by category.
 
 ## Database
 - [SQLITE.md](./database/SQLITE.md) — SQLite best practices
-- [EF_CORE.md](./database/EF_CORE.md) — 10 Entity Framework performance pitfalls
+- [EF_CORE.md](./languages/dotnet/EF_CORE.md) — 10 Entity Framework performance pitfalls
 
 ## Security
 - [SECURITY.md](./security/SECURITY.md) — Security and pre-deploy checklist

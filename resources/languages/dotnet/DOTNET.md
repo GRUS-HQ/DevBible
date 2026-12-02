@@ -1,6 +1,6 @@
 # .NET Developer Growth Path
 
-![Image](../images/dotnet-growth-path.jfif)
+![Image](../../images/dotnet-growth-path.jfif)
 
 What to expect and what to learn at each stage of a .NET career.
 
@@ -121,7 +121,7 @@ var clientsWithOrders = context.Clients
 
 # AI Agents & Microsoft .NET Skills
 
-![Image](../images/dotnet_skills.jfif)
+![Image](../../images/dotnet_skills.jfif)
 
 Microsoft published an open-source repository (dotnet/skills) with **99 skills** and 14 plugins for AI Agents (GitHub Copilot, Cursor, Claude Code, etc.).
 

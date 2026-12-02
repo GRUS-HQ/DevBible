@@ -31,5 +31,5 @@ On the same day, the versions 8.5.13, 8.4.28, 8.3.37, and 8.2.36 were released w
 ## See also
 
 - [SECURITY.md](../security/SECURITY.md) - security checklist and recent critical vulnerabilities
-- [DOTNET.md](./DOTNET.md) - .NET roadmap, EF Core, and performance
+- [DOTNET.md](./dotnet/DOTNET.md) - .NET roadmap, EF Core, and performance
 - [PYTHON.md](./PYTHON.md) - Python snippets and best practices
