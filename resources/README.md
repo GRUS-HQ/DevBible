@@ -9,6 +9,7 @@ Quick reference guides organized by category.
 
 ## Languages
 - [DOTNET.md](./languages/DOTNET.md) — .NET roadmap, EF Core, and performance
+- [PHP.md](./languages/PHP.md) — PHP 8.6 features and security fixes
 - [PYTHON.md](./languages/PYTHON.md) — Snippets and best practices
 
 ## Web
@@ -35,6 +36,7 @@ Quick reference guides organized by category.
 - [LEARNING.md](./career/LEARNING.md) — Roadmaps and resources
 - [DOTNET_INTERVIEW.md](./career/DOTNET_INTERVIEW.md) — Senior interview checklist
 - [DOTNET_DEPENDENCY_INJECTION.md](./career/DOTNET_DEPENDENCY_INJECTION.md) — 30 DI questions by level
+- [JUNIOR_GUIDE.md](./career/JUNIOR_GUIDE.md) — Software development guide for juniors
 - [PROJECTS.md](./career/PROJECTS.md) — Project ideas
 
 ## Cross-cutting

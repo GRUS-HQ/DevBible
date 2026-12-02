@@ -136,6 +136,18 @@ See [FIREBASE.md](../tools/FIREBASE.md) for the complete guide.
 | Incident Response | Have a defined plan: detection → containment → eradication → recovery |
 | Post-mortem | Document incidents and learn from them |
 
+## Recent Critical Vulnerabilities (2026)
+
+Reference of recent flaws and the corresponding fixes. Always confirm the current status in the official advisory before acting.
+
+| Vulnerability | Impact | Fix / Mitigation |
+|---------------|--------|------------------|
+| Java4Shell (OpenJDK) | Flaw in the Base64 decoder. Allows unauthenticated remote code execution, a Java Virtual Machine crash, or reading sensitive data from memory (session tokens, private keys). Affects the HotSpot JVM on x86-64 with AVX-512 support; ARM64 is not affected. Rated 9.2 on CVSS 4.0 | Update Java SE 17, 21, 25, and 27, plus the Java 8 Enterprise and GraalVM builds. If you cannot update, restart the JVM with Base64 optimizations or AVX-512 support disabled on x86-64, and check embedded copies inside containers |
+| phpAfterShell (PHP) | Flaw in session storage that can lead to remote code execution under certain conditions | Update to 8.5.13, 8.4.28, 8.3.37, or 8.2.36, and restart the PHP-FPM workers |
+| HTTPS scheme bug (CVE-2026-128064) | A capital `S` in the `HTTPS://` scheme could make functions like `file_get_contents()` send the first request without TLS, exposing authentication tokens and form data in clear text. Affected FTPS as well | Same patch releases as phpAfterShell |
+
+**AI-driven exploits:** the Google Threat Intelligence Group reported the first agent that turns security patches into working exploits without human help. It compares the code before and after an update (differential analysis) to find the flaw, build the exploit, and run it on its own. Similar offensive frameworks (exploit_agent, ARTEX, CAIRN, CyberStrikeAI, HexStrike AI, PentAGI) are appearing. The practical lesson is that the window between a patch and an exploit is shrinking, so critical updates should not wait.
+
 ## Quick Pre-Deploy Checklist
 
 - [ ] No secrets in code

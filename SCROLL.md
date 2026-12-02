@@ -67,5 +67,9 @@ The most expensive failures in computing history were not caused by exotic bugs,
 **What happened:** PSY's video (Gangnam Style) was about to hit 2,147,483,647 views (the maximum value of a 32-bit integer). Engineers saw the problem coming and upgraded the system to 64 bits before the collapse.
 **The lesson:** Mathematical limits of data types are real. The best bug is the one you prevent.
 
+### Microsoft 365 (2026) - The Underpowered Test Lab
+**What happened:** A fix applied to network gateway servers ran for more than three months without incidents. The load tests did not catch the problem because the lab used weaker machines with fewer cores, while the contention bug got worse on the newer, high-core hardware used in production. The trigger came when Teams failed over to the gateway shared with Exchange Online, raising the traffic while almost 14% of the server capacity was already down from another incident. The servers stopped responding, automatic routing moved traffic to the remaining healthy nodes, and in less than two hours more than 80% were unreachable. Recovery was slow because the backlog of traffic took the servers down again as they came back, and the usual rollback or feature flags could not quickly revert code deployed months before.
+**The lesson:** Test on hardware that matches production. An older fix is hard to revert, so rollback only helps when it is fast and recent. Automation can hide isolated failures for hours before the real alert fires.
+
 **The Pattern:**
 None of these failures required a PhD to cause, nor a PhD to catch. What was missing were **habits**: reading code carefully, knowing data types, testing the unhappy path, deleting dead code, and verifying deploys.
