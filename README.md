@@ -7,16 +7,23 @@ Collection of commands, snippets, and quick references for developers.
 ```
 DevBible/
 ├── guides/                      # Orientation and the development path
+├── meta/                        # Documentation conventions and policies
 ├── resources/
-│   ├── architecture/            # Concepts, patterns, and distributed systems
-│   ├── algorithms/              # Algorithm and data structure patterns
-│   ├── career/                  # Roadmaps, projects, and learning
+│   ├── architecture/            # Concepts, patterns, and system design
+│   ├── distributed-systems/     # Patterns, algorithms, and Kafka
+│   ├── languages/               # C, .NET, PHP, Python
 │   ├── databases/               # Database best practices
-│   ├── languages/               # C#, Python, C, PHP
-│   ├── security/                # Security and accessibility
-│   ├── tools/                   # Git, Android, Firebase
+│   ├── security/                # Security guidance
 │   ├── web/                     # Frontend, REST APIs, Node.js
-│   ├── CODE_REVIEW.md           # PR review checklist
+│   ├── practices/               # Code review, Git, post-mortems
+│   ├── platforms/               # Android, Firebase
+│   ├── career/                  # Roadmaps, projects, and interviews
+│   ├── tools/                   # App and tool recommendations
+│   ├── fundamentals/            # Core computer science patterns
+│   ├── algorithms/              # Algorithm and data structure patterns
+│   ├── devops/                  # DevOps topics
+│   ├── reliability/             # Reliability topics
+│   ├── testing/                 # Testing topics
 │   └── images/                  # Visual assets for the guides
 ├── toBeOrganized/               # Drafts under review
 └── README.md
@@ -36,7 +43,9 @@ DevBible/
 | [Database](./resources/databases/) | Database guides and best practices |
 | [Languages](./resources/languages/) | .NET, C#, PHP, and Python |
 | [Security](./resources/security/) | Security checklists |
-| [Tools](./resources/tools/) | Git commands, Android, Firebase, and Testing |
+| [Tools](./resources/tools/) | App and tool recommendations |
+| [Practices](./resources/practices/) | Code review, Git, and post-mortems |
+| [Platforms](./resources/platforms/) | Android and Firebase |
 | [Web](./resources/web/) | React, Next.js, API Design, and Accessibility |
 | [Code Review](./resources/practices/CODE_REVIEW.md) | Pull request review checklist |
 | [Documentation Principles](./meta/DOCUMENTATION_PRINCIPLES.md) | How the repository documents itself |

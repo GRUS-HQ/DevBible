@@ -4,17 +4,25 @@ Quick reference guides organized by category.
 
 ## Architecture & Systems
 - [ARCHITECTURE.md](./architecture/ARCHITECTURE.md) — Concepts, patterns, and progression
+- [ARCHITECTURE_PATTERNS.md](./architecture/ARCHITECTURE_PATTERNS.md) — Patterns by experience level
 - [SYSTEM_DESIGN.md](./architecture/SYSTEM_DESIGN.md) — Scalability fundamentals
-- [DISTRIBUTED_SYSTEMS.md](./architecture/DISTRIBUTED_SYSTEMS.md) — Patterns, algorithms, and Kafka problems
+- [PATTERNS.md](./distributed-systems/PATTERNS.md) — Distributed systems patterns
+- [ALGORITHMS.md](./distributed-systems/ALGORITHMS.md) — Distributed algorithms and data structures
+- [MESSAGING_KAFKA.md](./distributed-systems/MESSAGING_KAFKA.md) — Apache Kafka real problems
 
 ## Languages
 - [DOTNET.md](./languages/dotnet/DOTNET.md) — .NET roadmap, EF Core, and performance
+- [DOTNET_AI_SKILLS.md](./languages/dotnet/DOTNET_AI_SKILLS.md) — AI agents and .NET skills
+- [C.md](./languages/C/C.md) — C snippets and curiosities
 - [PHP.md](./languages/PHP.md) — PHP 8.6 features and security fixes
 - [PYTHON.md](./languages/PYTHON.md) — Snippets and best practices
 
 ## Web
 - [FRONTEND.md](./web/FRONTEND.md) — React, Next.js, and Accessibility (A11Y)
+- [NEXTJS.md](./web/NEXTJS.md) — Next.js guide
 - [API_DESIGN.md](./web/API_DESIGN.md) — REST conventions and Express API hardening
+- [EXPRESS.md](./web/EXPRESS.md) — Node.js / Express API
+- [ACCESSIBILITY.md](./web/ACCESSIBILITY.md) — Accessibility checklist
 
 ## Database
 - [SQLITE.md](./databases/SQLITE.md) — SQLite best practices
@@ -23,11 +31,18 @@ Quick reference guides organized by category.
 ## Security
 - [SECURITY.md](./security/SECURITY.md) — Security and pre-deploy checklist
 
-## Tools
-- [GIT.md](./practices/GIT.md) — Git commands from basic to advanced
-- [TESTING.md](./languages/dotnet/TESTING.md) — Unit tests, mocking, and integration
-- [FIREBASE.md](./platforms/firebase/FIREBASE.md) — Auth, Firestore Rules, and FCM
+## Platforms
 - [ANDROID.md](./platforms/android/ANDROID.md) — Android architecture and release
+- [FIREBASE.md](./platforms/firebase/FIREBASE.md) — Auth, Firestore Rules, and FCM
+
+## Practices
+- [GIT.md](./practices/GIT.md) — Git commands from basic to advanced
+- [CODE_REVIEW.md](./practices/CODE_REVIEW.md) — PR review checklist
+- [POST_MORTEMS.md](./practices/POST_MORTEMS.md) — Historical failures and the habits that prevent them
+- [TESTING.md](./languages/dotnet/TESTING.md) — Unit tests, mocking, and integration
+
+## Tools
+- [APPS.md](./tools/APPS.md) — Apps that can help a developer
 
 ## Algorithms
 - [LINKED_LISTS.md](./fundamentals/LINKED_LISTS.md) — 10 essential patterns
@@ -35,10 +50,8 @@ Quick reference guides organized by category.
 ## Career
 - [LEARNING.md](./career/LEARNING.md) — Roadmaps and resources
 - [DOTNET_INTERVIEW.md](./career/DOTNET_INTERVIEW.md) — Senior interview checklist
+- [NODEJS_INTERVIEW.md](./career/NODEJS_INTERVIEW.md) — Node.js interview questions
 - [DOTNET_DEPENDENCY_INJECTION.md](./languages/dotnet/DOTNET_DEPENDENCY_INJECTION.md) — 30 DI questions by level
 - [START_HERE.md](../guides/START_HERE.md) — Orientation and how to use the library
 - [SOFTWARE_DEVELOPMENT_PATH.md](../guides/SOFTWARE_DEVELOPMENT_PATH.md) — The ordered path through the topics to learn
 - [PROJECTS.md](./career/PROJECTS.md) — Project ideas
-
-## Cross-cutting
-- [CODE_REVIEW.md](./practices/CODE_REVIEW.md) — PR review checklist

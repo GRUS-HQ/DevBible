@@ -135,7 +135,7 @@ Translation layer between your domain and an external or legacy system.
 
 - [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md) — fundamentals (CAP, caching, queues, idempotency)
 - [ARCHITECTURE.md](../architecture/ARCHITECTURE.md) — layers, MVC, and microservices
-- [PROJECTS.md](../../career/PROJECTS.md) — projects where to apply these patterns
+- [PROJECTS.md](../career/PROJECTS.md) — projects where to apply these patterns
 
 
 ---

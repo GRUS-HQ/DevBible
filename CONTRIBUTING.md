@@ -27,15 +27,17 @@ Choose the category that already matches the topic.
 
 | Category | Location | Examples |
 |---|---|---|
-| Architecture and system design | `resources/architecture/` | patterns, distributed systems |
-| Algorithms and data structures | `resources/algorithms/` | linked lists, sorting |
-| Languages and runtimes | `resources/languages/` | .NET, PHP, Python |
+| Architecture and system design | `resources/architecture/`, `resources/distributed-systems/` | patterns, distributed systems |
+| Algorithms and data structures | `resources/algorithms/`, `resources/fundamentals/` | linked lists, sorting |
+| Languages and runtimes | `resources/languages/` | .NET, PHP, Python, C |
 | Databases and data | `resources/databases/` | SQL, indexes, EF Core |
 | Security | `resources/security/` | checklists, vulnerabilities |
 | Web | `resources/web/` | frontend, APIs |
-| Tools | `resources/tools/` | Git, testing, Firebase |
+| Platforms | `resources/platforms/` | Android, Firebase |
+| Practices | `resources/practices/` | code review, Git, post-mortems |
+| Tools | `resources/tools/` | app recommendations |
 | Career | `resources/career/` | learning, interviews |
-| Cross cutting | `resources/` | code review |
+| Guides | `guides/` | orientation, learning path |
 
 Rules:
 
