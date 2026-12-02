@@ -43,4 +43,4 @@ for i, fruit in enumerate(fruits, start=1):
 
 - [LEARNING.md](../career/LEARNING.md) — roadmaps and free courses
 - [PROJECTS.md](../career/PROJECTS.md) — projects to practice
-- [GIT.md](../tools/GIT.md) — version your code from the start
+- [GIT.md](../practices/GIT.md) — version your code from the start

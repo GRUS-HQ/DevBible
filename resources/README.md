@@ -24,13 +24,13 @@ Quick reference guides organized by category.
 - [SECURITY.md](./security/SECURITY.md) — Security and pre-deploy checklist
 
 ## Tools
-- [GIT.md](./tools/GIT.md) — Git commands from basic to advanced
-- [TESTING.md](./tools/TESTING.md) — Unit tests, mocking, and integration
-- [FIREBASE.md](./tools/FIREBASE.md) — Auth, Firestore Rules, and FCM
+- [GIT.md](./practices/GIT.md) — Git commands from basic to advanced
+- [TESTING.md](./languages/dotnet/TESTING.md) — Unit tests, mocking, and integration
+- [FIREBASE.md](./platforms/firebase/FIREBASE.md) — Auth, Firestore Rules, and FCM
 - [ANDROID.md](./platforms/android/ANDROID.md) — Android architecture and release
 
 ## Algorithms
-- [LINKED_LISTS.md](./algorithms/LINKED_LISTS.md) — 10 essential patterns
+- [LINKED_LISTS.md](./fundamentals/LINKED_LISTS.md) — 10 essential patterns
 
 ## Career
 - [LEARNING.md](./career/LEARNING.md) — Roadmaps and resources

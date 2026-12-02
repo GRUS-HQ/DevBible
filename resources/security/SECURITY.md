@@ -49,7 +49,7 @@ See [ANDROID.md](../platforms/android/ANDROID.md) for the complete guide.
 | Admin SDK | Server only; service account outside Git |
 | FCM | Validate the recipient and remove invalid tokens |
 
-See [FIREBASE.md](../tools/FIREBASE.md) for the complete guide.
+See [FIREBASE.md](../platforms/firebase/FIREBASE.md) for the complete guide.
 
 ## Input & Validation
 
@@ -188,5 +188,5 @@ Reference of recent flaws and the corresponding fixes. Always confirm the curren
 - [API_DESIGN.md](../web/API_DESIGN.md) — authentication and endpoint best practices
 - [FRONTEND.md](../web/FRONTEND.md) — frontend project structure, Next.js, caching, and headers
 - [ANDROID.md](../platforms/android/ANDROID.md) — Android architecture and release
-- [FIREBASE.md](../tools/FIREBASE.md) — Auth, Firestore Rules, and FCM
+- [FIREBASE.md](../platforms/firebase/FIREBASE.md) — Auth, Firestore Rules, and FCM
 - [CODE_REVIEW.md](../practices/CODE_REVIEW.md) — PR review checklist

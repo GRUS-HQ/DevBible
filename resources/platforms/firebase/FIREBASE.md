@@ -1,6 +1,6 @@
 # Firebase
 
-Authentication, Firestore, Security Rules, FCM, and Admin SDK. Complements [SECURITY.md](../security/SECURITY.md), [ANDROID.md](../platforms/android/ANDROID.md), and [API_DESIGN.md](../web/API_DESIGN.md).
+Authentication, Firestore, Security Rules, FCM, and Admin SDK. Complements [SECURITY.md](../../security/SECURITY.md), [ANDROID.md](../android/ANDROID.md), and [API_DESIGN.md](../../web/API_DESIGN.md).
 
 ## Index
 

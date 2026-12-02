@@ -93,7 +93,7 @@ This guide covers everything from REST conventions to Express API hardening.
 
 - [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md) — rate limiting, idempotency, and API Gateways
 - [SECURITY.md](../security/SECURITY.md) — authentication, authorization, and input validation
-- [DISTRIBUTED_SYSTEMS.md](../architecture/DISTRIBUTED_SYSTEMS.md) — API Gateway and integration patterns
+- [PATTERNS.md](../distributed-systems/PATTERNS.md) — API Gateway and integration patterns
 
 
 ---

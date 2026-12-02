@@ -191,7 +191,7 @@ Technique to trace and monitor requests across multiple services in microservice
 
 ## See also
 
-- [DISTRIBUTED_SYSTEMS.md](./DISTRIBUTED_SYSTEMS.md) — distributed systems patterns and algorithms behind these concepts (Raft, LSM, Bloom filter, etc.)
+- [PATTERNS.md](../distributed-systems/PATTERNS.md) / [ALGORITHMS.md](../distributed-systems/ALGORITHMS.md) — distributed systems patterns and algorithms behind these concepts (Raft, LSM, Bloom filter, etc.)
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — layers, MVC, and microservices
 
 ---

@@ -1,6 +1,6 @@
 # Android (Kotlin + Compose)
 
-Architecture, build configuration, and security for native Android apps. Complements [ARCHITECTURE.md](../../architecture/ARCHITECTURE.md), [SECURITY.md](../../security/SECURITY.md), and [FIREBASE.md](../../tools/FIREBASE.md).
+Architecture, build configuration, and security for native Android apps. Complements [ARCHITECTURE.md](../../architecture/ARCHITECTURE.md), [SECURITY.md](../../security/SECURITY.md), and [FIREBASE.md](../firebase/FIREBASE.md).
 
 ## Index
 
