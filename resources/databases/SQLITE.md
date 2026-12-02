@@ -1,4 +1,4 @@
-﻿# SQLite
+# SQLite
 
 Patterns and best practices when using SQLite, especially in .NET apps (WPF/CLI).
 

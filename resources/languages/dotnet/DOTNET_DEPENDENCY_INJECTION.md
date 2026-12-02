@@ -1,4 +1,4 @@
-﻿# 🚀 Dependency Injection (DI) Guide for .NET Developers
+# Dependency Injection (DI) Guide for .NET Developers
 
 Dependency Injection is one of the most important concepts in ASP.NET Core. However, knowing what the acronym means is not enough to demonstrate real-world experience.
 
@@ -6,7 +6,7 @@ Below are 30 interview questions organized by three experience levels.
 
 ---
 
-## 🟢 Junior (0–2 Years)
+## Junior (0–2 Years)
 **Focus:** Fundamentals, registration, lifetimes, and usage.
 
 1. What is Dependency Injection (DI)?
@@ -22,7 +22,7 @@ Below are 30 interview questions organized by three experience levels.
 
 ---
 
-## 🟠 Mid-Level (2–5 Years)
+## Mid-Level (2–5 Years)
 **Focus:** Design, patterns, configuration, and real-world usage.
 
 1. How do you choose the correct lifetime for a service (Transient, Scoped, Singleton)?
@@ -38,7 +38,7 @@ Below are 30 interview questions organized by three experience levels.
 
 ---
 
-## 🔵 Senior (5+ Years)
+## Senior (5+ Years)
 **Focus:** Architecture, scalability, performance, and advanced scenarios.
 
 1. How do you design a clean, maintainable DI configuration for a large application?
@@ -54,7 +54,7 @@ Below are 30 interview questions organized by three experience levels.
 
 ---
 
-## 💡 Interview Tip
+## Interview Tip
 
 Don't just ask candidates to explain service lifetimes. Give them a practical scenario:
 

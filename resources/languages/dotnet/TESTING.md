@@ -1,4 +1,4 @@
-﻿# Testing in .NET
+# Testing in .NET
 
 Guide to unit and integration testing for .NET applications.
 

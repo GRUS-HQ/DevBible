@@ -1,4 +1,4 @@
-﻿# Resources
+# Resources
 
 Quick reference guides organized by category.
 

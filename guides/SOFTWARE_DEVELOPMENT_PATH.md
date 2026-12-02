@@ -10,7 +10,7 @@ level: all
 prerequisites:
   - guides/START_HERE.md
 applies_to: repository
-last_reviewed: 2026-12-03
+last_reviewed: 2026-12-02
 sources: []
 ---
 
@@ -1608,7 +1608,7 @@ Official documentation should be the main reference for confirming APIs, version
 - [MDN Web Docs](https://developer.mozilla.org/)
 - [HTTP Semantics — RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)
 - [OWASP Top 10](https://owasp.org/www-project-top-ten/)
-- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/)
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/index.html)
 
 ### Cloud and observability
 

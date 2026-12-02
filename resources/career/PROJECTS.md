@@ -1,6 +1,6 @@
 # Projects to Build
 
-15 practical projects to improve your Backend Engineering skills. 💻
+15 practical projects to improve your Backend Engineering skills.
 
 Don't build another basic to-do app.
 Pick a project → Build it → Deploy it → Document what you learned.
@@ -9,7 +9,7 @@ Here are 15 ideas divided by System Design, Distributed Systems, DSA, and Backen
 
 ---
 
-## ⚙️ System Design
+## System Design
 
 ### 1. URL Shortener
 - Hashing, caching, database scaling, rate limiting
@@ -33,7 +33,7 @@ Here are 15 ideas divided by System Design, Distributed Systems, DSA, and Backen
 
 ---
 
-## 🧠 DSA & Algorithms
+## DSA & Algorithms
 
 ### 6. Pathfinding Visualizer
 - BFS, DFS, Dijkstra, A*, graph visualization
@@ -57,7 +57,7 @@ Here are 15 ideas divided by System Design, Distributed Systems, DSA, and Backen
 
 ---
 
-## 🔥 Backend & Distributed Systems
+## Backend & Distributed Systems
 
 ### 11. Event-Driven Order Processing
 - Kafka, event streaming, retries, idempotency
@@ -81,7 +81,7 @@ Here are 15 ideas divided by System Design, Distributed Systems, DSA, and Backen
 
 ---
 
-## 💡 Tip
+## Tip
 
 You don't need to build all 15 projects.
 Pick one that is slightly outside your comfort zone.
@@ -94,4 +94,4 @@ Deploy it.
 
 That is how a project stops being just another repository on GitHub and becomes something you can talk about in an interview.
 
-📌 Save this list for your next project.
+Save this list for your next project.

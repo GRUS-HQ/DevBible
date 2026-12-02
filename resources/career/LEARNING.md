@@ -52,7 +52,7 @@ Original source: post "Learn DevOps by Playing Games" by Jaspinder Kumar (Linked
 |----------|-------------|
 | [Tech Interview Handbook](https://www.techinterviewhandbook.org/) | Technical interview preparation |
 | [Path to Senior Engineer](https://github.com/jordan-cutler/path-to-senior-engineer-handbook) | Practical knowledge for senior engineers |
-| [Engineering Leadership](https://github.com/ryanburgess/engineer-leadership) | Leadership and technical management |
+| [Engineering Leadership](https://github.com/ryanburgess/engineer-manager) | Leadership and technical management |
 
 ## Free Books
 

@@ -1,6 +1,6 @@
 # Apps
 
-Here I list apps that can be useful for a developer.
+This file lists apps that can be useful for a developer.
 
 - Reports:
   - Typst (Online);

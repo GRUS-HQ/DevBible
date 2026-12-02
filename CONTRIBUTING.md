@@ -28,7 +28,7 @@ Choose the category that already matches the topic.
 | Category | Location | Examples |
 |---|---|---|
 | Architecture and system design | `resources/architecture/`, `resources/distributed-systems/` | patterns, distributed systems |
-| Algorithms and data structures | `resources/algorithms/`, `resources/fundamentals/` | linked lists, sorting |
+| Algorithms and data structures | `resources/fundamentals/`, `resources/distributed-systems/` | linked lists, sorting |
 | Languages and runtimes | `resources/languages/` | .NET, PHP, Python, C |
 | Databases and data | `resources/databases/` | SQL, indexes, EF Core |
 | Security | `resources/security/` | checklists, vulnerabilities |
