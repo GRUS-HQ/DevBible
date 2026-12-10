@@ -39,6 +39,7 @@ Quick reference guides organized by category.
 - [GIT.md](./practices/GIT.md) — Git commands from basic to advanced
 - [CODE_REVIEW.md](./practices/CODE_REVIEW.md) — PR review checklist
 - [POST_MORTEMS.md](./practices/POST_MORTEMS.md) — Historical failures and the habits that prevent them
+- [AI_AGENTIC_WORKFLOWS.md](./practices/AI_AGENTIC_WORKFLOWS.md) — Configuring AI coding agents as an engineering team
 - [TESTING.md](./languages/dotnet/TESTING.md) — Unit tests, mocking, and integration
 
 ## Tools
