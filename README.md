@@ -47,7 +47,10 @@ DevBible/
 | [Fundamentals](./resources/fundamentals/) | Algorithms and data structures (Linked Lists, etc.) |
 | [Career](./resources/career/) | Learning roadmaps and project ideas |
 | [.NET Interview Checklist](./resources/career/DOTNET_INTERVIEW.md) | 64 skills to test your Senior .NET level |
-| [.NET Dependency Injection](./resources/languages/dotnet/DOTNET_DEPENDENCY_INJECTION.md) | 30 DI questions by level |
+| [.NET Dependency Injection](./resources/languages/dotnet/DOTNET_DEPENDENCY_INJECTION.md) | 30 DI questions by level, lifetimes, and captive dependencies |
+| [LINQ Pitfalls](./resources/languages/dotnet/LINQ.md) | Common LINQ patterns and their cost |
+| [C# Union Types](./resources/languages/dotnet/UNION_TYPES.md) | Union types in C# 15 and .NET 11 |
+| [DevOps Levels](./resources/practices/DEVOPS.md) | From version control to error budgets |
 | [Start Here](./guides/START_HERE.md) | Orientation and how to use the library |
 | [Software Development Path](./guides/SOFTWARE_DEVELOPMENT_PATH.md) | The ordered path through the topics to learn |
 | [Database](./resources/databases/) | Database guides and best practices |

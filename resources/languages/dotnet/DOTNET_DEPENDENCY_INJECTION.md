@@ -2,7 +2,7 @@
 
 Dependency Injection is one of the most important concepts in ASP.NET Core. However, knowing what the acronym means is not enough to demonstrate real-world experience.
 
-Below are 30 interview questions organized by three experience levels.
+Below are 30 interview questions organized by three experience levels. The final section explains service lifetimes and captive dependencies in practice.
 
 ---
 
@@ -51,6 +51,86 @@ Below are 30 interview questions organized by three experience levels.
 8. How do you handle multi-tenant scenarios using DI?
 9. How do you refactor a tightly coupled system to use DI effectively?
 10. What are common DI anti-patterns and how do you avoid them?
+
+---
+
+## Service lifetimes in practice
+
+The container offers three lifetimes:
+
+| Lifetime | Instance | Typical use |
+|---|---|---|
+| Transient | A new instance every time it is resolved | Lightweight, stateless services |
+| Scoped | One instance per scope, usually one HTTP request | `DbContext`, request-scoped state |
+| Singleton | One instance for the container lifetime | Configuration, caches, stateless shared services |
+
+`AddDbContext` registers `DbContext` as Scoped by default.
+
+### Captive dependency
+
+A captive dependency occurs when a longer-lived service captures a shorter-lived one. The classic case is a Singleton that depends on a Scoped service:
+
+```csharp
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(connectionString));
+
+// Wrong: the Singleton keeps the Scoped DbContext alive for the container lifetime.
+builder.Services.AddSingleton<ReportService>();
+```
+
+The Singleton is created once and holds the `AppDbContext` reference. The context is no longer disposed at the end of each request, is shared between concurrent requests, and is not thread-safe. The mistake is easy to miss because the code compiles and may work in light testing.
+
+### Validate scopes
+
+The default container can validate scopes. Validation is enabled by default in the Development environment. To enable it explicitly in other environments:
+
+```csharp
+builder.Host.UseDefaultServiceProvider(options =>
+{
+    options.ValidateScopes = true;
+    options.ValidateOnBuild = true;
+});
+```
+
+Validation catches a Singleton that resolves a Scoped service at build or resolve time. It does not catch every case, so the lifetime choice still needs review.
+
+### Resolve a Scoped service from a Singleton
+
+When a Singleton genuinely needs a Scoped service, create a scope explicitly with `IServiceScopeFactory`, resolve the dependency inside it, and dispose the scope when the work is done:
+
+```csharp
+public sealed class ReportService
+{
+    private readonly IServiceScopeFactory _scopeFactory;
+
+    public ReportService(IServiceScopeFactory scopeFactory)
+    {
+        _scopeFactory = scopeFactory;
+    }
+
+    public async Task<int> CountUsersAsync(CancellationToken cancellationToken)
+    {
+        await using var scope = _scopeFactory.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        return await db.Users.CountAsync(cancellationToken);
+    }
+}
+```
+
+Each call gets its own scope and its own `DbContext`. Do not store the resolved service in a field, or the same problem returns.
+
+### Choosing a lifetime
+
+- Default to Scoped for services that depend on request state or on a `DbContext`.
+- Use Transient for lightweight, stateless services that should not share state.
+- Use Singleton only for state that is safe to share and thread-safe, or for stateless services with no Scoped dependencies.
+- Do not register everything as Singleton to reduce allocations. Lifetime is a correctness decision before a performance one.
+
+## See also
+
+- [EF_CORE.md](./EF_CORE.md) - `DbContext` lifetime and query performance
+- [SOFTWARE_DEVELOPMENT_PATH.md](../../../guides/SOFTWARE_DEVELOPMENT_PATH.md) - dependency injection in the learning path
 
 ---
 

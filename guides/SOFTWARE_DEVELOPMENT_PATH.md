@@ -312,6 +312,8 @@ Know:
 
 Note: LINQ over in-memory collections and LINQ translated by a provider such as EF Core do not necessarily have the same behavior or cost.
 
+**See also:** [LINQ.md](../resources/languages/dotnet/LINQ.md).
+
 ### Modern C# features
 
 Know progressively:
@@ -325,10 +327,11 @@ Know progressively:
 - Collection expressions.
 - Primary constructors, when appropriate.
 - `Span<T>` and `Memory<T>` in scenarios that justify optimization.
+- Union types, introduced in C# 15 and .NET 11.
 
 Do not use recent features just because they are recent. Readability and compatibility also count.
 
-**See also:** [DOTNET.md](../resources/languages/dotnet/DOTNET.md).
+**See also:** [DOTNET.md](../resources/languages/dotnet/DOTNET.md), [UNION_TYPES.md](../resources/languages/dotnet/UNION_TYPES.md).
 
 ---
 
@@ -535,6 +538,8 @@ Watch out:
 - Singleton services should be safe for concurrent use, if they are shared between operations.
 - Do not register everything as Singleton for convenience.
 - Understand the lifecycle of objects and resources.
+
+**See also:** [DOTNET_DEPENDENCY_INJECTION.md](../resources/languages/dotnet/DOTNET_DEPENDENCY_INJECTION.md).
 
 ### Monolith vs microservices
 
@@ -1213,6 +1218,8 @@ Know how to distinguish:
 - Production.
 
 A release should consider configuration, secrets, migrations, backups, logs, health checks, and a recovery plan.
+
+**See also:** [DEVOPS.md](../resources/practices/DEVOPS.md).
 
 ---
 

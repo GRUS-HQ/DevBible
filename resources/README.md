@@ -13,6 +13,8 @@ Quick reference guides organized by category.
 ## Languages
 - [DOTNET.md](./languages/dotnet/DOTNET.md) — .NET roadmap, EF Core, and performance
 - [DOTNET_AI_SKILLS.md](./languages/dotnet/DOTNET_AI_SKILLS.md) — AI agents and .NET skills
+- [LINQ.md](./languages/dotnet/LINQ.md) — Common LINQ pitfalls and their cost
+- [UNION_TYPES.md](./languages/dotnet/UNION_TYPES.md) — Union types in C# 15
 - [CURIOSITIES.md](./languages/C/CURIOSITIES.md) — C snippets and curiosities
 - [PHP.md](./languages/PHP.md) — PHP 8.6 features and security fixes
 - [PYTHON.md](./languages/PYTHON.md) — Snippets and best practices
@@ -38,6 +40,7 @@ Quick reference guides organized by category.
 ## Practices
 - [GIT.md](./practices/GIT.md) — Git commands from basic to advanced
 - [CODE_REVIEW.md](./practices/CODE_REVIEW.md) — PR review checklist
+- [DEVOPS.md](./practices/DEVOPS.md) — Seven-level DevOps learning model
 - [POST_MORTEMS.md](./practices/POST_MORTEMS.md) — Historical failures and the habits that prevent them
 - [AI_AGENTIC_WORKFLOWS.md](./practices/AI_AGENTIC_WORKFLOWS.md) — Configuring AI coding agents as an engineering team
 - [TESTING.md](./languages/dotnet/TESTING.md) — Unit tests, mocking, and integration
