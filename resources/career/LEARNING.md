@@ -54,8 +54,32 @@ Original source: post "Learn DevOps by Playing Games" by Jaspinder Kumar (Linked
 | [Path to Senior Engineer](https://github.com/jordan-cutler/path-to-senior-engineer-handbook) | Practical knowledge for senior engineers |
 | [Engineering Leadership](https://github.com/ryanburgess/engineer-manager) | Leadership and technical management |
 
+## Engineering Case Studies
+
+Supplementary reading about how real teams design, scale, and operate systems. Company engineering blogs are primary sources for those systems; opinion essays and news articles are included only as context. Do not treat any single case study as a universal rule.
+
+| Resource | Area | What to look for |
+|---|---|---|
+| [Google SRE Book](https://sre.google/sre-book/table-of-contents/) | Reliability | SLOs, toil, on-call, incident response, and postmortem culture |
+| [Latency Numbers Every Programmer Should Know](https://gist.github.com/jboner/2841832) | Performance | Orders of magnitude for memory, disk, and network operations |
+| [Stripe API Reference](https://docs.stripe.com/api) | API design | Resource-oriented REST, versioning, errors, and idempotency |
+| [Cloudflare incident reports](https://blog.cloudflare.com/tag/post-mortem/) | Reliability / Postmortems | Public root-cause analyses of production outages |
+| [Netflix: ChAP, Chaos Automation Platform](https://netflixtechblog.com/chap-chaos-automation-platform-53e6d528371f) | Resilience | Controlled failure experiments in production |
+| [Discord: How Discord Stores Trillions of Messages](https://discord.com/blog/how-discord-stores-trillions-of-messages/) | Databases / Migration | Migrating a huge dataset with no downtime |
+| [Figma: How Figma's Databases Team Lived to Tell the Scale](https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/) | Databases / Sharding | Vertical partitioning and horizontal sharding of Postgres |
+| [Shopify: Deconstructing the Monolith](https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity) | Architecture | Keeping a modular monolith and clear component boundaries |
+| [Zerodha: Scaling with Common Sense](https://zerodha.tech/blog/scaling-with-common-sense/) | Architecture / Scaling | Boring technology and simple scaling decisions |
+| [Wired: Why WhatsApp Only Needs 50 Engineers for Its 900M Users](https://www.wired.com/2015/09/whatsapp-serves-900-million-users-50-engineers/) | Scaling | Small team, Erlang, and minimal operations (2015 article) |
+| [37signals: We stand to save $7m over five years from our cloud exit](https://world.hey.com/dhh/we-stand-to-save-7m-over-five-years-from-our-cloud-exit-53996caa) | Cloud cost | Opinion essay on leaving the cloud; context and workloads matter |
+
 ## Free Books
 
 | Resource | Description |
 |----------|-------------|
 | [Free Programming Books](https://github.com/EbookFoundation/free-programming-books) | Free programming books |
+
+## See also
+
+- [PROJECTS.md](./PROJECTS.md) — projects to apply these concepts
+- [POST_MORTEMS.md](../practices/POST_MORTEMS.md) — historical failures and the habits that prevent them
+- [DEVOPS.md](../practices/DEVOPS.md) — delivery, SRE, and operations levels

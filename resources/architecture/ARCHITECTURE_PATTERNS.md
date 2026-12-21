@@ -63,4 +63,5 @@ Most systems do not need microservices. Start simple, extract modules with clear
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — layers, MVC, microservices
 - [PATTERNS.md](../distributed-systems/PATTERNS.md) — 12 distributed systems patterns
+- [EVENT_DRIVEN_ARCHITECTURE.md](../distributed-systems/EVENT_DRIVEN_ARCHITECTURE.md) — the four pillars of event-driven architecture
 - [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md) — scalability fundamentals

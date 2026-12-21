@@ -46,3 +46,10 @@ The 10 most common challenges in event-driven systems with Kafka and how to solv
 ### 10. Schema Evolution
 **Problem:** The producer changes the event structure, but old consumers are still running.
 **Solution:** Use a **Schema Registry** (with Avro or Protobuf). Define compatibility rules (Backward/Forward) to ensure the change does not break old consumers.
+
+---
+
+## See also
+
+- [EVENT_DRIVEN_ARCHITECTURE.md](./EVENT_DRIVEN_ARCHITECTURE.md) — messaging models, delivery guarantees, patterns, and operational controls
+- [PATTERNS.md](./PATTERNS.md) — distributed systems patterns

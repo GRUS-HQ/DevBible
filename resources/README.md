@@ -9,6 +9,7 @@ Quick reference guides organized by category.
 - [PATTERNS.md](./distributed-systems/PATTERNS.md) — Distributed systems patterns
 - [ALGORITHMS.md](./distributed-systems/ALGORITHMS.md) — Distributed algorithms and data structures
 - [MESSAGING_KAFKA.md](./distributed-systems/MESSAGING_KAFKA.md) — Apache Kafka real problems
+- [EVENT_DRIVEN_ARCHITECTURE.md](./distributed-systems/EVENT_DRIVEN_ARCHITECTURE.md) — The four pillars of event-driven architecture
 
 ## Languages
 - [DOTNET.md](./languages/dotnet/DOTNET.md) — .NET roadmap, EF Core, and performance

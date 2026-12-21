@@ -133,6 +133,7 @@ Translation layer between your domain and an external or legacy system.
 
 ## See also
 
+- [EVENT_DRIVEN_ARCHITECTURE.md](./EVENT_DRIVEN_ARCHITECTURE.md) — messaging models, delivery guarantees, and operational controls
 - [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md) — fundamentals (CAP, caching, queues, idempotency)
 - [ARCHITECTURE.md](../architecture/ARCHITECTURE.md) — layers, MVC, and microservices
 - [PROJECTS.md](../career/PROJECTS.md) — projects where to apply these patterns

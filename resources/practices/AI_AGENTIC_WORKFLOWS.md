@@ -59,6 +59,18 @@ A skill is a `SKILL.md` file that packages a procedure: steps, checklists or ref
 - Write a clear description in the front matter. The agent uses it to decide when to load the skill.
 - Every skill adds its description to the context. Install only what you use; a large collection of unused skills degrades decision quality and increases token cost.
 
+Common skill patterns worth encoding, whatever the agent or product:
+
+- **Test-first implementation:** start from a failing test, then write the smallest change that makes it pass.
+- **Challenge assumptions:** ask clarifying questions about requirements and constraints before editing code.
+- **Minimal diff:** change only what the task needs; do not refactor unrelated files.
+- **Diff review before merge:** run the tests and review the change before proposing a commit or pull request.
+- **Codebase mapping:** trace how a request flows through modules and list the files involved.
+- **Output compression:** report results in a few factual lines instead of a long explanation.
+- **UI polish:** check spacing, alignment, and the primary action on a screen before calling it done.
+
+These are behaviors, not products. Implement them as project-specific skills with clear descriptions so the agent knows when to load them.
+
 ### Subagents
 
 Subagents are specialized workers that run in their own context window and return only a summary to the main conversation.
