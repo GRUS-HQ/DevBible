@@ -51,6 +51,7 @@ Quick reference guides organized by category.
 
 ## Algorithms
 - [LINKED_LISTS.md](./fundamentals/LINKED_LISTS.md) — 10 essential patterns
+- [DATE_EDGE_CASES.md](./fundamentals/DATE_EDGE_CASES.md) — Dates that break software and a test checklist
 
 ## Career
 - [LEARNING.md](./career/LEARNING.md) — Roadmaps and resources

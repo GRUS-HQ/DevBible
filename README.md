@@ -46,6 +46,7 @@ DevBible/
 | [Architecture](./resources/architecture/) | Architecture patterns, System Design, and Distributed Systems |
 | [Event-Driven Architecture](./resources/distributed-systems/EVENT_DRIVEN_ARCHITECTURE.md) | Messaging models, delivery guarantees, patterns, and operational controls |
 | [Fundamentals](./resources/fundamentals/) | Algorithms and data structures (Linked Lists, etc.) |
+| [Date Edge Cases](./resources/fundamentals/DATE_EDGE_CASES.md) | Dates that break software: ISO weeks, leap years, 2038 |
 | [Career](./resources/career/) | Learning roadmaps and project ideas |
 | [.NET Interview Checklist](./resources/career/DOTNET_INTERVIEW.md) | 64 skills to test your Senior .NET level |
 | [.NET Dependency Injection](./resources/languages/dotnet/DOTNET_DEPENDENCY_INJECTION.md) | 30 DI questions by level, lifetimes, and captive dependencies |
