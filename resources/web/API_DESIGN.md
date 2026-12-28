@@ -57,6 +57,9 @@
 
 - `GET`, `PUT`, and `DELETE` are idempotent by definition. `POST` is not.
 - Accept the `Idempotency-Key` header on `POST` and repeat the first response on retry.
+- While the first request is still running, answer retries with `409` instead of starting duplicate work; replay the stored response when it finishes.
+- If the same key arrives with a different body, reject with `422`.
+- Idempotency at your server does not cover a crash after a payment provider accepted the charge. Use the provider's own idempotency mechanism for that case.
 
 ## 8. A single error format
 
