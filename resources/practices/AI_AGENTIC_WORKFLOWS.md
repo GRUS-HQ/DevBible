@@ -12,7 +12,7 @@ level: intermediate
 prerequisites:
   - Software development fundamentals
 applies_to: AI coding agents (Claude Code, Devin, GitHub Copilot); features are tool and version specific
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-28
 sources:
   - Claude Code documentation, Memory
   - Claude Code documentation, Skills
@@ -20,6 +20,7 @@ sources:
   - Claude Code documentation, Hooks
   - Claude Code documentation, MCP
   - AGENTS.md open format
+  - The .NET Insider Issue 40, dotnet.news
 ---
 
 # AI agentic workflows
@@ -105,6 +106,7 @@ The Model Context Protocol connects agents to external tools: databases, APIs, i
 - Add an MCP server only when the agent has a recurring need for that system.
 - Each server exposes tools whose descriptions occupy context. An unused server is pure overhead.
 - Prefer read-only access where possible, and apply the same secret-handling rules as for any credential.
+- When a tool exposes tenant or user data, authorize inside the tool on every call: check the requested tenant or resource against the signed-in identity, not just that a user is authenticated. Treat the same data reachable through an API and through MCP as two surfaces that need the same tests.
 
 ### Context management
 
@@ -113,6 +115,18 @@ The context window is finite. Long sessions degrade: early instructions fade, an
 - Start a new session for a new task instead of stretching one session across unrelated work.
 - Use compaction deliberately: summarize progress before context pressure peaks, not after the agent starts forgetting.
 - Persistent memory features (for example auto memory) let the agent save learnings across sessions. Review what it saves; agents can record wrong or stale assumptions.
+
+## Verifying agent work
+
+Agents optimize for what they can test, not always for the behavior you asked for. In one reported experiment, 70 agent runs added cancellation to a small C# API. Every agent wrote unit tests against the domain class; none sent an HTTP request to the new endpoint, and seven implementations still let a canceled order ship.
+
+Practical rules that follow from this:
+
+- **Put the highest-level test in the definition of done.** If the change adds an endpoint, require a test that calls it over HTTP (for example `WebApplicationFactory` in .NET). Unit tests alone can pass while the route, serialization or middleware is broken.
+- **Give each agent a task small enough for one pull request** and an isolated workspace, such as a Git worktree.
+- **Review the PR against the spec or the failing test that started the job**, not against the agent's own summary of what it did.
+- **Inspect changes to the tests themselves.** A green build can hide a test the agent decided to skip, weaken or delete.
+- **Treat "flagged but not fixed" as unfinished work.** Agents sometimes detect a problem, describe it in their handoff and ask whether to fix it. Answer that before merging, or record it as a follow-up issue.
 
 ## Practical examples
 
