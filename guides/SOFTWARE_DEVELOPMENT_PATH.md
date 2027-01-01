@@ -1426,7 +1426,7 @@ A portfolio project should demonstrate the ability to solve a problem, not just 
 A good project can include:
 
 - A well-defined problem and goal.
-- A clear README.
+- A clear [README](../resources/practices/PROJECT_DOCUMENTATION.md).
 - An explained architecture.
 - Organized code.
 - Data persistence.

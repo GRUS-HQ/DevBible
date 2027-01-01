@@ -63,6 +63,7 @@ DevBible/
 | [Platforms](./resources/platforms/) | Android and Firebase |
 | [Web](./resources/web/) | React, Next.js, API Design, and Accessibility |
 | [Code Review](./resources/practices/CODE_REVIEW.md) | Pull request review checklist |
+| [Project Documentation](./resources/practices/PROJECT_DOCUMENTATION.md) | README contents, decision records, and tradeoffs |
 | [Documentation Principles](./meta/DOCUMENTATION_PRINCIPLES.md) | How the repository documents itself |
 
 ---

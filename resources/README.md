@@ -41,6 +41,7 @@ Quick reference guides organized by category.
 ## Practices
 - [GIT.md](./practices/GIT.md) — Git commands from basic to advanced
 - [CODE_REVIEW.md](./practices/CODE_REVIEW.md) — PR review checklist
+- [PROJECT_DOCUMENTATION.md](./practices/PROJECT_DOCUMENTATION.md) — README content, decision records, and tradeoffs
 - [DEVOPS.md](./practices/DEVOPS.md) — Seven-level DevOps learning model
 - [POST_MORTEMS.md](./practices/POST_MORTEMS.md) — Historical failures and the habits that prevent them
 - [AI_AGENTIC_WORKFLOWS.md](./practices/AI_AGENTIC_WORKFLOWS.md) — Configuring AI coding agents as an engineering team

@@ -89,7 +89,7 @@ Pick one that is slightly outside your comfort zone.
 Build it properly.
 Think about failure cases.
 Add observability.
-Document your decisions.
+Document your decisions with [Project Documentation](../practices/PROJECT_DOCUMENTATION.md).
 Deploy it.
 
 That is how a project stops being just another repository on GitHub and becomes something you can talk about in an interview.
