@@ -8,6 +8,7 @@ This file is the entry point for contributors. The detailed rules live in `meta/
 
 Read these first:
 
+- `CODE_OF_CONDUCT.md` for expected behavior and how to report incidents.
 - `meta/DOCUMENTATION_PRINCIPLES.md` for the general documentation approach used in this repository.
 - `meta/DOCUMENT_TEMPLATE.md` for the document structure.
 - `meta/METADATA.md` for the file header fields.
