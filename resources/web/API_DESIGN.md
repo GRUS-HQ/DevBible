@@ -43,6 +43,8 @@
 ## 4. Pagination on all lists
 
 - Use cursors on large tables. Deep offsets get slow and inserts change rows between pages.
+- Offset pagination (page numbers, `Skip`/`Take`) is simple and supports direct navigation, but deep pages make the database process every skipped row.
+- Keyset pagination continues from the last record's sort value instead of skipping rows. It needs an indexed, stable sort and fits sequential navigation (feeds, infinite scroll) better than page numbers.
 - Filter and sort with query params: `?status=active&sort=-createdAt`.
 
 ## 5. DTOs, not the database schema

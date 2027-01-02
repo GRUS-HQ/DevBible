@@ -12,6 +12,7 @@ Express API structure, configuration, and hardening in production. Complements t
 - [Errors](#errors)
 - [Rate Limiting and Cache](#rate-limiting-and-cache)
 - [Logging and Observability](#logging-and-observability)
+- [Express vs NestJS](#express-vs-nestjs)
 - [Checklist](#checklist)
 
 ## Structure
@@ -99,6 +100,15 @@ app.use((err, req, res, next) => {
 - *Redact* `authorization`, cookies, tokens, and PII.
 - Do not use `console.log` with whole objects in production.
 - Measure latency and errors per route; alert on 5xx and authentication failures.
+
+## Express vs NestJS
+
+Both handle the same HTTP request differently:
+
+- **Express** passes the request through middleware to the route handler. You decide how to organize the rest of the application.
+- **NestJS** has a defined request lifecycle: guards handle authorization, interceptors run before and after the handler, and pipes take care of validation and transformation. It provides a module-based structure with built-in dependency injection.
+
+Note that NestJS uses Express by default, but it can also run on Fastify. Choosing NestJS is choosing structure and conventions, not a different HTTP layer.
 
 ## Checklist
 
