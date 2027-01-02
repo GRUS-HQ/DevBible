@@ -1507,7 +1507,7 @@ It is better to show honesty and reasoning ability than to fake mastery.
 
 This plan is a reference sequence, not a mandatory calendar. Adjust it to your current knowledge, the roles you are targeting, and the time you have.
 
-### Stage 1 — Fundamentals
+### Stage 1: Fundamentals
 
 - [ ] Basic and intermediate C#.
 - [ ] OOP and interfaces.
@@ -1520,7 +1520,7 @@ This plan is a reference sequence, not a mandatory calendar. Adjust it to your c
 
 **Expected outcome:** be able to develop a small application in C#, organize the code, and investigate common errors.
 
-### Stage 2 — Data and persistence
+### Stage 2: Data and persistence
 
 - [ ] SQL.
 - [ ] Relational modeling.
@@ -1532,7 +1532,7 @@ This plan is a reference sequence, not a mandatory calendar. Adjust it to your c
 
 **Expected outcome:** be able to model data, persist information, and explain the queries that are executed.
 
-### Stage 3 — Backend
+### Stage 3: Backend
 
 - [ ] HTTP.
 - [ ] REST.
@@ -1546,7 +1546,7 @@ This plan is a reference sequence, not a mandatory calendar. Adjust it to your c
 
 **Expected outcome:** develop a working, documented API with persistence.
 
-### Stage 4 — Professional quality
+### Stage 4: Professional quality
 
 - [ ] Unit testing.
 - [ ] Integration testing.
@@ -1559,7 +1559,7 @@ This plan is a reference sequence, not a mandatory calendar. Adjust it to your c
 
 **Expected outcome:** demonstrate that the application is testable, understandable, and ready for maintenance.
 
-### Stage 5 — Delivery and specialization
+### Stage 5: Delivery and specialization
 
 - [ ] Docker.
 - [ ] CI/CD.
@@ -1613,7 +1613,7 @@ Official documentation should be the main reference for confirming APIs, version
 ### Web and security
 
 - [MDN Web Docs](https://developer.mozilla.org/)
-- [HTTP Semantics — RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)
+- [HTTP Semantics: RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)
 - [OWASP Top 10](https://owasp.org/www-project-top-ten/)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/index.html)
 
@@ -1627,6 +1627,6 @@ Official documentation should be the main reference for confirming APIs, version
 
 ## See also
 
-- [START_HERE.md](./START_HERE.md) — how to use this library and how to investigate a problem.
-- [LEARNING.md](../resources/career/LEARNING.md) — roadmaps and learning resources.
-- [meta/DOCUMENTATION_PRINCIPLES.md](../meta/DOCUMENTATION_PRINCIPLES.md) — how the repository documents itself.
+- [START_HERE.md](./START_HERE.md): how to use this library and how to investigate a problem.
+- [LEARNING.md](../resources/career/LEARNING.md): roadmaps and learning resources.
+- [meta/DOCUMENTATION_PRINCIPLES.md](../meta/DOCUMENTATION_PRINCIPLES.md): how the repository documents itself.

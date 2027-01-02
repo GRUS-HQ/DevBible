@@ -45,7 +45,7 @@ lib/                  # utils and clients
 - Explicit cache: `export const revalidate = 60` or `fetch(url, { next: { revalidate: 60 } })`.
 - For data that changes little (statistics, catalog), cache instead of querying the database on every request.
 - Validate input and limit the response; do not return everything without pagination.
-- Do not return `200` with `{ error }` in the body — use the correct HTTP status.
+- Do not return `200` with `{ error }` in the body: use the correct HTTP status.
 - Protect routes that expose sensitive data and apply rate limiting when applicable.
 
 ## Configuration

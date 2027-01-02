@@ -184,9 +184,9 @@ Reference of recent flaws and the corresponding fixes. Always confirm the curren
 
 ## See also
 
-- [ARCHITECTURE.md](../architecture/ARCHITECTURE.md) — layers and separation of concerns
-- [API_DESIGN.md](../web/API_DESIGN.md) — authentication and endpoint best practices
-- [FRONTEND.md](../web/FRONTEND.md) — frontend project structure, Next.js, caching, and headers
-- [ANDROID.md](../platforms/android/ANDROID.md) — Android architecture and release
-- [FIREBASE.md](../platforms/firebase/FIREBASE.md) — Auth, Firestore Rules, and FCM
-- [CODE_REVIEW.md](../practices/CODE_REVIEW.md) — PR review checklist
+- [ARCHITECTURE.md](../architecture/ARCHITECTURE.md): layers and separation of concerns
+- [API_DESIGN.md](../web/API_DESIGN.md): authentication and endpoint best practices
+- [FRONTEND.md](../web/FRONTEND.md): frontend project structure, Next.js, caching, and headers
+- [ANDROID.md](../platforms/android/ANDROID.md): Android architecture and release
+- [FIREBASE.md](../platforms/firebase/FIREBASE.md): Auth, Firestore Rules, and FCM
+- [CODE_REVIEW.md](../practices/CODE_REVIEW.md): PR review checklist

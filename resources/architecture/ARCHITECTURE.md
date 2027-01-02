@@ -19,7 +19,7 @@ This architecture is a common choice in large-scale software because it allows e
 
 In this organization, code is arranged in stacked layers. In its strictest form, each layer only communicates with the layer immediately below it. In practice, however, many projects adopt a relaxed version where the presentation layer can call the data layer directly for read operations, bypassing business logic. The most common layers are:
 
-- **Presentation Layer**: where the user interface lives — web pages, desktop or mobile app screens. Its only responsibility is to display data and receive user input. It contains no business rules.
+- **Presentation Layer**: where the user interface lives (web pages, desktop or mobile app screens). Its only responsibility is to display data and receive user input. It contains no business rules.
 - **Business Logic Layer**: also known as the domain layer. All business rules live here, for example, *"a user can only take out a loan if they have no overdue books."* It is the heart of the application.
 - **Data Access Layer**: responsible for communicating with the database or external APIs. It contains the `queries`, SQL commands, or calls to external services. Business logic does not need to know the details of how data is stored.
 - **Infrastructure Layer (Cross-cutting)**: spans all of the above and provides cross-cutting functionality such as `logging`, authentication, authorization, and configuration management.
@@ -32,7 +32,7 @@ The main advantages are: separation of concerns (each layer has a specific funct
 
 ## Layered Decoupling
 
-When building a system, divide it into as many independent layers as possible. Each layer should not have a direct dependency on the others. That way, any layer can be removed or switched off without breaking the rest — useful for debugging, scaling, or replacing parts independently.
+When building a system, divide it into as many independent layers as possible. Each layer should not have a direct dependency on the others. That way, any layer can be removed or switched off without breaking the rest. This keeps debugging, scaling, or replacing parts independent.
 
 ---
 

@@ -144,8 +144,8 @@
 
 ## See also
 
-- [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md) — fundamentals (CAP, caching, queues, idempotency)
-- [ARCHITECTURE.md](../architecture/ARCHITECTURE.md) — layers, MVC, and microservices
+- [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md): fundamentals (CAP, caching, queues, idempotency)
+- [ARCHITECTURE.md](../architecture/ARCHITECTURE.md): layers, MVC, and microservices
 
 ---
 

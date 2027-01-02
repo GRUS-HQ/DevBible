@@ -35,12 +35,12 @@ for i, fruit in enumerate(fruits, start=1):
 **Notes:**
 
 - Works with any iterable (lists, tuples, strings, generators, files).
-- Returns an iterator of `(index, value)` tuples, not a list — it is lazy, with no extra memory cost.
+- Returns an iterator of `(index, value)` tuples, not a list: it is lazy, with no extra memory cost.
 - Replaces the `counter = 0` + `counter += 1` pattern, which is more error-prone.
 - `start` only sets the initial value of the index.
 
 ## See also
 
-- [LEARNING.md](../career/LEARNING.md) — roadmaps and free courses
-- [PROJECTS.md](../career/PROJECTS.md) — projects to practice
-- [GIT.md](../practices/GIT.md) — version your code from the start
+- [LEARNING.md](../career/LEARNING.md): roadmaps and free courses
+- [PROJECTS.md](../career/PROJECTS.md): projects to practice
+- [GIT.md](../practices/GIT.md): version your code from the start

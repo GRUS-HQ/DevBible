@@ -53,7 +53,7 @@ app.use(cors({ origin: ['https://app.example.com'], credentials: true }));
 app.use(express.json({ limit: '100kb' }));
 ```
 
-- `cors()` without options accepts any origin — use an *allowlist*.
+- `cors()` without options accepts any origin: use an *allowlist*.
 - Small body limit by default; increase it only on upload routes.
 - Prefer `multipart/form-data` for files instead of base64 in JSON.
 - Set `trust proxy` when behind a proxy/load balancer (needed for correct `req.ip`).
@@ -89,7 +89,7 @@ app.use((err, req, res, next) => {
 ## Rate Limiting and Cache
 
 - `express-rate-limit` per route; different limits for login and reads.
-- In multi-instance setups, use a shared store (Redis) — local memory does not sync.
+- In multi-instance setups, use a shared store (Redis). Local memory does not sync.
 - Cache with TTL and explicit invalidation; in-memory only works for one instance.
 - Avoid Maps without cleanup (memory leak) for rate limit/cache.
 

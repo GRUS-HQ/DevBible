@@ -213,6 +213,6 @@ The right level depends on team size, task repetition and how much the agent is 
 
 ## See also
 
-- [DOTNET_AI_SKILLS.md](../languages/dotnet/DOTNET_AI_SKILLS.md) — Microsoft's skills and plugins for .NET agents.
-- [START_HERE.md](../../guides/START_HERE.md) — how to ask an AI for help and evaluate its answers.
-- [CONTRIBUTING.md](../../CONTRIBUTING.md) — repository rules for AI-assisted contributions.
+- [DOTNET_AI_SKILLS.md](../languages/dotnet/DOTNET_AI_SKILLS.md): Microsoft's skills and plugins for .NET agents.
+- [START_HERE.md](../../guides/START_HERE.md): how to ask an AI for help and evaluate its answers.
+- [CONTRIBUTING.md](../../CONTRIBUTING.md): repository rules for AI-assisted contributions.

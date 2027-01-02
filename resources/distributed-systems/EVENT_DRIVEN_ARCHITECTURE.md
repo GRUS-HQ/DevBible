@@ -96,11 +96,11 @@ Related: [Apache Kafka (Real Problems)](./MESSAGING_KAFKA.md), [Message Queues](
 
 ## See also
 
-- [PATTERNS.md](./PATTERNS.md) — 12 distributed systems patterns, including Outbox, Saga and CQRS
-- [MESSAGING_KAFKA.md](./MESSAGING_KAFKA.md) — practical Kafka problems and their solutions
-- [ARCHITECTURE_PATTERNS.md](../architecture/ARCHITECTURE_PATTERNS.md) — patterns by experience level
-- [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md) — scalability, queues, idempotency and tracing
-- [ALGORITHMS.md](./ALGORITHMS.md) — algorithms behind distributed systems
+- [PATTERNS.md](./PATTERNS.md): 12 distributed systems patterns, including Outbox, Saga and CQRS
+- [MESSAGING_KAFKA.md](./MESSAGING_KAFKA.md): practical Kafka problems and their solutions
+- [ARCHITECTURE_PATTERNS.md](../architecture/ARCHITECTURE_PATTERNS.md): patterns by experience level
+- [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md): scalability, queues, idempotency and tracing
+- [ALGORITHMS.md](./ALGORITHMS.md): algorithms behind distributed systems
 
 ## Further reading
 

@@ -177,13 +177,13 @@ Some questions are useful in a portfolio or interview, such as the hardest probl
 
 ## See also
 
-- [Open source project health](./OPEN_SOURCE_PROJECTS.md) — files and policies for public repositories.
-- [Code Review](./CODE_REVIEW.md) — checklist that includes documentation updates.
-- [Testing in .NET](../languages/dotnet/TESTING.md) — test types and what they cover.
-- [Projects](../career/PROJECTS.md) — portfolio project ideas and documenting decisions.
-- [Software Development Path](../../guides/SOFTWARE_DEVELOPMENT_PATH.md) — portfolio project expectations and interview questions.
-- [Post-Mortems](./POST_MORTEMS.md) — recording failures and lessons.
+- [Open source project health](./OPEN_SOURCE_PROJECTS.md): files and policies for public repositories.
+- [Code Review](./CODE_REVIEW.md): checklist that includes documentation updates.
+- [Testing in .NET](../languages/dotnet/TESTING.md): test types and what they cover.
+- [Projects](../career/PROJECTS.md): portfolio project ideas and documenting decisions.
+- [Software Development Path](../../guides/SOFTWARE_DEVELOPMENT_PATH.md): portfolio project expectations and interview questions.
+- [Post-Mortems](./POST_MORTEMS.md): recording failures and lessons.
 
 ## Further reading
 
-- [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) — Michael Nygard, 2011. The original ADR proposal.
+- [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions): Michael Nygard, 2011. The original ADR proposal.

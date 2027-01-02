@@ -34,4 +34,4 @@ printf() returns an int with the number of characters written to the screen (exc
 int n = printf("Hello\n");  // n == 6
 ```
 
-If the output goes to a file/pipe and fails, printf returns a negative value — it is worth checking in code that runs outside the terminal.
+If the output goes to a file/pipe and fails, printf returns a negative value: it is worth checking in code that runs outside the terminal.

@@ -127,17 +127,17 @@ Larger or long lived projects may also need `GOVERNANCE.md`, `MAINTAINERS.md`, `
 
 ## See also
 
-- [Project Documentation](./PROJECT_DOCUMENTATION.md) — README content and decision records.
-- [Code Review](./CODE_REVIEW.md) — pull request review checklist.
-- [Security](../security/SECURITY.md) — secrets, public files, and deployment safeguards.
-- [Post-Mortems](./POST_MORTEMS.md) — learning from failures and recording lessons.
-- [Contributing](../../CONTRIBUTING.md) — this repository's contribution rules.
-- [Code of Conduct](../../CODE_OF_CONDUCT.md) — this repository's community rules.
+- [Project Documentation](./PROJECT_DOCUMENTATION.md): README content and decision records.
+- [Code Review](./CODE_REVIEW.md): pull request review checklist.
+- [Security](../security/SECURITY.md): secrets, public files, and deployment safeguards.
+- [Post-Mortems](./POST_MORTEMS.md): learning from failures and recording lessons.
+- [Contributing](../../CONTRIBUTING.md): this repository's contribution rules.
+- [Code of Conduct](../../CODE_OF_CONDUCT.md): this repository's community rules.
 
 ## Further reading
 
-- [About community profiles for public repositories](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/about-community-profiles-for-public-repositories) — GitHub Docs.
-- [Adding a security policy to your repository](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy) — GitHub Docs.
-- [Contributor Covenant](https://www.contributor-covenant.org/) — code of conduct templates and FAQ.
-- [Choose a License](https://choosealicense.com/) — comparison of common open source licenses.
-- [Open Source Guides](https://opensource.guide/) — practical guides on starting and maintaining projects.
+- [About community profiles for public repositories](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/about-community-profiles-for-public-repositories): GitHub Docs.
+- [Adding a security policy to your repository](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy): GitHub Docs.
+- [Contributor Covenant](https://www.contributor-covenant.org/): code of conduct templates and FAQ.
+- [Choose a License](https://choosealicense.com/): comparison of common open source licenses.
+- [Open Source Guides](https://opensource.guide/): practical guides on starting and maintaining projects.

@@ -40,7 +40,7 @@ app/src/main/java/com/example/app/
 
 | Configuration | Debug | Release |
 |---------------|-------|---------|
-| `applicationIdSuffix` | `.debug` | — |
+| `applicationIdSuffix` | `.debug` | none |
 | `isMinifyEnabled` | `false` | `true` |
 | `isShrinkResources` | `false` | `true` |
 | `buildConfigField("boolean", "DEBUG", ...)` | `true` | `false` |

@@ -30,9 +30,9 @@ This library does not replace official documentation, books, courses, or hands-o
 
 ## Where to go next
 
-- [SOFTWARE_DEVELOPMENT_PATH.md](./SOFTWARE_DEVELOPMENT_PATH.md) — the ordered path through the topics to learn, from fundamentals to delivery.
-- `resources/` — the reference guides, grouped by topic.
-- `meta/` — the conventions used across the repository.
+- [SOFTWARE_DEVELOPMENT_PATH.md](./SOFTWARE_DEVELOPMENT_PATH.md): the ordered path through the topics to learn, from fundamentals to delivery.
+- `resources/`: the reference guides, grouped by topic.
+- `meta/`: the conventions used across the repository.
 
 ---
 
@@ -202,5 +202,5 @@ A convincing answer is not necessarily a correct answer.
 
 ## See also
 
-- [SOFTWARE_DEVELOPMENT_PATH.md](./SOFTWARE_DEVELOPMENT_PATH.md) — the ordered path through the topics to learn.
-- [meta/DOCUMENTATION_PRINCIPLES.md](../meta/DOCUMENTATION_PRINCIPLES.md) — how the repository documents itself.
+- [SOFTWARE_DEVELOPMENT_PATH.md](./SOFTWARE_DEVELOPMENT_PATH.md): the ordered path through the topics to learn.
+- [meta/DOCUMENTATION_PRINCIPLES.md](../meta/DOCUMENTATION_PRINCIPLES.md): how the repository documents itself.

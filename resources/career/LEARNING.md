@@ -80,6 +80,6 @@ Supplementary reading about how real teams design, scale, and operate systems. C
 
 ## See also
 
-- [PROJECTS.md](./PROJECTS.md) — projects to apply these concepts
-- [POST_MORTEMS.md](../practices/POST_MORTEMS.md) — historical failures and the habits that prevent them
-- [DEVOPS.md](../practices/DEVOPS.md) — delivery, SRE, and operations levels
+- [PROJECTS.md](./PROJECTS.md): projects to apply these concepts
+- [POST_MORTEMS.md](../practices/POST_MORTEMS.md): historical failures and the habits that prevent them
+- [DEVOPS.md](../practices/DEVOPS.md): delivery, SRE, and operations levels

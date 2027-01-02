@@ -63,6 +63,7 @@ Search before you write.
 - Use technical terms in a consistent way. If a term has several names, pick one and keep it.
 - Prefer short sentences and active voice.
 - Avoid emojis, marketing language and exaggeration.
+- Avoid em dashes (—) and en dashes (–). Use a colon, comma, period or parentheses instead; in numeric ranges use a hyphen (-).
 - Mark clearly what is a fact, a recommendation or an opinion.
 
 ## Examples and code

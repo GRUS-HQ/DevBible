@@ -6,7 +6,7 @@ Below are 30 interview questions organized by three experience levels. The final
 
 ---
 
-## Junior (0–2 Years)
+## Junior (0-2 Years)
 **Focus:** Fundamentals, registration, lifetimes, and usage.
 
 1. What is Dependency Injection (DI)?
@@ -22,7 +22,7 @@ Below are 30 interview questions organized by three experience levels. The final
 
 ---
 
-## Mid-Level (2–5 Years)
+## Mid-Level (2-5 Years)
 **Focus:** Design, patterns, configuration, and real-world usage.
 
 1. How do you choose the correct lifetime for a service (Transient, Scoped, Singleton)?

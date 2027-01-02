@@ -51,5 +51,5 @@ The 10 most common challenges in event-driven systems with Kafka and how to solv
 
 ## See also
 
-- [EVENT_DRIVEN_ARCHITECTURE.md](./EVENT_DRIVEN_ARCHITECTURE.md) — messaging models, delivery guarantees, patterns, and operational controls
-- [PATTERNS.md](./PATTERNS.md) — distributed systems patterns
+- [EVENT_DRIVEN_ARCHITECTURE.md](./EVENT_DRIVEN_ARCHITECTURE.md): messaging models, delivery guarantees, patterns, and operational controls
+- [PATTERNS.md](./PATTERNS.md): distributed systems patterns

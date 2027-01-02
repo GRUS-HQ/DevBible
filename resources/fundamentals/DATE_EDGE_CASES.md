@@ -53,4 +53,4 @@ Dates are a frequent source of production incidents because most of the year eve
 
 ## See also
 
-- [TESTING.md](../languages/dotnet/TESTING.md) — how to structure tests, including parameterized cases for the checklist dates
+- [TESTING.md](../languages/dotnet/TESTING.md): how to structure tests, including parameterized cases for the checklist dates
