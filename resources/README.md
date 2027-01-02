@@ -30,6 +30,7 @@ Quick reference guides organized by category.
 - [API_DESIGN.md](./web/API_DESIGN.md): REST conventions and Express API hardening
 - [EXPRESS.md](./web/EXPRESS.md): Node.js / Express API
 - [ACCESSIBILITY.md](./web/ACCESSIBILITY.md): Accessibility checklist
+- [CROSS_CUTTING_CONCEPTS.md](./web/CROSS_CUTTING_CONCEPTS.md): Field guide to engineering concepts with frontend examples
 
 ## Database
 - [SQLITE.md](./databases/SQLITE.md): SQLite best practices
