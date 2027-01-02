@@ -20,6 +20,8 @@
 - [10. OpenAPI documentation](#10-openapi-documentation)
 - [11. Health checks](#11-health-checks)
 - [12. Observability from day 1](#12-observability-from-day-1)
+- [13. Timeouts and retries](#13-timeouts-and-retries)
+- [14. Async jobs](#14-async-jobs)
 
 ---
 
@@ -51,6 +53,7 @@
 ## 6. Rate limiting
 
 - One noisy client cannot take down the API for everyone else.
+- A token bucket allows short bursts while blocking sustained floods.
 - Return `429` with `Retry-After`. With more than one instance, store counters in Redis.
 
 ## 7. Idempotent writes
@@ -86,10 +89,19 @@
 - Structured JSON logs with request ID, user ID, and duration on every request.
 - Pass a correlation ID between services. Measure latency and error rate per endpoint.
 
+## 13. Timeouts and retries
+
+- Every outbound call needs a timeout. Without one, a hung dependency hangs your request forever.
+- Every retry needs exponential backoff and jitter. Without them, all clients retry at the same instant and keep a recovering server down.
+
+## 14. Async jobs
+
+- If work takes more than a few seconds, do not hold the request open. Return `202 Accepted` with a job ID and let the client poll for status or receive a webhook when the job finishes.
+
 ---
 
 ## See also
 
-- [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md) — rate limiting, idempotency, and API Gateways
-- [SECURITY.md](../security/SECURITY.md) — authentication, authorization, and input validation
-- [PATTERNS.md](../distributed-systems/PATTERNS.md) — API Gateway and integration patterns
+- [SYSTEM_DESIGN.md](../architecture/SYSTEM_DESIGN.md): rate limiting, idempotency, and API Gateways
+- [SECURITY.md](../security/SECURITY.md): authentication, authorization, and input validation
+- [PATTERNS.md](../distributed-systems/PATTERNS.md): API Gateway and integration patterns
