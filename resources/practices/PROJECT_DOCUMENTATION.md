@@ -177,6 +177,7 @@ Some questions are useful in a portfolio or interview, such as the hardest probl
 
 ## See also
 
+- [Open source project health](./OPEN_SOURCE_PROJECTS.md) — files and policies for public repositories.
 - [Code Review](./CODE_REVIEW.md) — checklist that includes documentation updates.
 - [Testing in .NET](../languages/dotnet/TESTING.md) — test types and what they cover.
 - [Projects](../career/PROJECTS.md) — portfolio project ideas and documenting decisions.

@@ -68,6 +68,7 @@ DevBible/
 | [Web](./resources/web/) | React, Next.js, API Design, and Accessibility |
 | [Code Review](./resources/practices/CODE_REVIEW.md) | Pull request review checklist |
 | [Project Documentation](./resources/practices/PROJECT_DOCUMENTATION.md) | README contents, decision records, and tradeoffs |
+| [Open Source Project Health](./resources/practices/OPEN_SOURCE_PROJECTS.md) | Recommended files, policies, and maintenance practices |
 | [Documentation Principles](./meta/DOCUMENTATION_PRINCIPLES.md) | How the repository documents itself |
 
 ---
